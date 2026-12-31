@@ -3,14 +3,15 @@
 Pairs of behaviourally equal code, written before any of them was scored. Each has
 an expression to evaluate against both versions, checking that they agree.
 
-    python evals/known_pairs.py
+    python evals/known_pairs.py [ngram]
 """
 import re
 import sys
 import types
 from collections import defaultdict
+from importlib import import_module
 
-from mdlscore import get_backend
+from mdlscore import TOKEN
 
 PAIRS = []  # (category, name, context, worse, better, check)
 
@@ -482,14 +483,14 @@ def main():
     for category, name, context, worse, better, check in PAIRS:
         assert evaluate(worse, context, check) == evaluate(better, context, check), name
 
-    scorer = get_backend("local-lm")()
+    model = import_module("mdlscore." + (sys.argv[1] if len(sys.argv) > 1 else "llm")).bits
     agrees = defaultdict(list)
     print(f"{'category':10}{'pair':22}{'bits':>7}{'tokens':>8}   (better minus worse)")
     for category, name, context, worse, better, _ in PAIRS:
-        old = scorer.score(worse.lstrip(), context and context + "\n\n")
-        new = scorer.score(better.lstrip(), context and context + "\n\n")
-        bits = new.total_bits - old.total_bits
-        tokens = new.num_tokens - old.num_tokens
+        old, new = worse.lstrip(), better.lstrip()
+        shared = context and context + "\n\n"
+        bits = model(new, shared) - model(old, shared)
+        tokens = len(TOKEN.findall(new)) - len(TOKEN.findall(old))
         agrees[category].append((bits < 0, tokens < 0))
         print(f"{category:10}{name:22}{bits:+7.0f}{tokens:+8d}")
     for category, results in agrees.items():
