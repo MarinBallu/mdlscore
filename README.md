@@ -1,96 +1,81 @@
 # mdlscore
 
-Score code's description length under a code LM, conditioned on context:
+**Did your change make the code simpler to describe?**
 
-    Σ −log p(token | context, preceding tokens)
+```
+$ mdlscore
+-38 bits, +0 tokens since HEAD
+```
 
-This is a proxy for Kolmogorov complexity: how many bits it takes a model to
-describe code, *given what already exists* around it. Lower means more
-predictable. It's meant as a signal an agent can check after an edit: did this
-change make the codebase simpler to describe?
+`mdlscore` measures how many bits a language model needs to describe the code you
+changed, given the rest of your codebase. Fewer bits means the code is more
+predictable: clearer names, plainer code, more use of what already exists.
+
+It's made for coding agents, which can run it after each refactor to check that the
+change helped. It runs locally, so your code never leaves your machine.
 
 ## Install
 
 ```
-pip install -e .
+pip install git+https://github.com/MarinBallu/mdlscore
 ```
 
-Requires `torch` and `transformers` (the `local-lm` backend runs a real,
-open-weight causal LM locally — no API key, but the first run downloads
-model weights).
+This installs PyTorch, and the first run downloads a 1 GB model.
 
-## Usage
-
-Score your uncommitted changes, or everything since a revision:
+## Use
 
 ```
-mdlscore diff src/
-mdlscore diff src/ --since main
+mdlscore                  # uncommitted changes
+mdlscore main             # everything since main
+mdlscore main src tests   # only these paths
 ```
 
-This prints the change in bits (negative is simpler) and in tokens. All changed
-files under the given paths are scored together, given the unchanged ones, so
-code moved between files mostly cancels out. The totals it shows start at the
-first changed line.
+To have your agent use it, add this to your `CLAUDE.md` or `AGENTS.md`:
 
-Score a single file:
+> After a refactor, run `mdlscore`. Keep the change if both bits and tokens go down.
+> If both go up, undo it. Otherwise use your judgement.
 
-```
-mdlscore file path/to/file.py --context src/ shared/utils.py
-```
+## What the numbers can and can't tell you
 
-- `--context PATH [PATH ...]` (`file` only) — files/directories to condition on
-  (walked recursively; binaries, hidden files and noise directories like
-  `node_modules` and `__pycache__` are skipped). The scored file is left out, so
-  it's fine to pass the directory it lives in.
-- `--model NAME` — override the default model for the `local-lm` backend
-  (any causal LM on the Hugging Face Hub).
-- `--unit {bits,nats}` — default `bits`.
-- `--json` — machine-readable output, for driving an agent loop.
-
-If the context doesn't fit in the model's window, only its end is used.
-
-## What the score can and can't tell you
-
-Read bits and tokens together. On pairs of equivalent code where one version is
-clearly better (`python evals/known_pairs.py`), the better one had:
+**Read bits and tokens together.** We compared pairs of equivalent code where one
+version is clearly better (`python evals/known_pairs.py`). The better one had:
 
 | Improvement | fewer bits | fewer tokens |
 | --- | --- | --- |
-| Descriptive names instead of misleading ones | 5/5 | 1/5 |
+| Descriptive names instead of misleading ones | 5/5 | 0/5 |
 | Plain code instead of a clever one-liner | 5/5 | 1/5 |
 | Calling an existing helper instead of rewriting it | 3/4 | 4/4 |
 | Merging duplicated code into a helper | **0/5** | 5/5 |
 
-**Bits don't reward removing duplication.** Once the model has seen a block of
-code, a copy of it is almost free, while a new helper and its calls are not. An
-agent told only to minimise bits would be pushed towards copy-paste. If bits and
-tokens move in opposite directions, don't trust either on its own.
+**Bits don't reward removing duplication.** Once the model has seen some code, a copy
+of it is almost free. An agent told only to minimise bits would copy and paste.
 
-These are small, hand-written examples run with the default model, so treat them
-as a rough guide.
+These are small, hand-written examples, so treat them as a rough guide. Comments cost
+bits too: don't delete useful ones to improve the number.
 
-## As a library
+## Models
+
+A complexity model is a function: the bits needed to describe `text` to someone who has
+just read `context`.
 
 ```python
-from mdlscore import score_change, score_file
-
-change = score_change(["src/"], since="main")
-change.after.total_bits - change.before.total_bits
-
-score_file("path/to/file.py", context_paths=["src/"]).total_bits
+def bits(text: str, context: str) -> float: ...
 ```
 
-## Backends
+- `--model llm` (default) runs
+  [Qwen2.5-Coder-0.5B](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B). Small changes take
+  seconds. To stay fast it reads only the last 512 tokens of the context, mostly the
+  files you changed, so it won't notice that you rewrote a helper from another file.
+- `--model ngram` learns from your repository alone, in a second or two. **Experimental:**
+  it got only 5 of the 19 comparisons above right, where the default gets 13.
 
-`local-lm` (`mdlscore/backends/local_lm.py`) is the only backend today: it
-computes real teacher-forced cross-entropy under a local Hugging Face causal
-LM, with sliding-window context truncation for files/context that don't fit
-the model's window in one pass.
+You can also pass your own:
 
-Scoring is defined by the `Scorer` interface in `mdlscore/scorer.py` —
-`score(target_text, context_text) -> ScoreResult` — so an alternative backend
-(a compression-based proxy, an API-based scorer) is a drop-in.
+```python
+from mdlscore import compare
+
+bits, tokens = compare(my_model, since="main")  # None if nothing changed
+```
 
 ## Development
 
@@ -99,12 +84,4 @@ pip install -e ".[dev]"
 pytest
 ```
 
-`tests/test_local_lm_offline.py` runs the real `transformers`/`torch`
-plumbing against a tiny, randomly-initialized GPT-2 built entirely in
-memory (only the network boundary, `from_pretrained`, is faked), so it
-exercises the real API on every run without needing network access.
-
-`tests/test_local_lm_integration.py` additionally downloads the
-default model from the Hub and checks that relevant context lowers the score.
-It skips if the model can't be loaded, except in CI
-(`.github/workflows/tests.yml`), where that is a failure.
+One test uses the real model. It's skipped if the model can't be downloaded, except in CI.

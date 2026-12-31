@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mdlscore"
-version = "0.1.0"
-description = "Score a file's description length under a code LM, conditioned on repo context — a Kolmogorov-complexity proxy an agent can use to steer refactors."
+version = "0.2.0"
+description = "Did your change make the code simpler to describe? A complexity check for coding agents."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
-    "torch>=2.0",
+    "torch>=2.7",
     "transformers>=5.24",
 ]
 
