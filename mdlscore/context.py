@@ -25,6 +25,12 @@ def _iter_files(path: Path) -> Iterator[Path]:
                 yield Path(dirpath) / name
 
 
+def format_files(files: Iterable[tuple[str | Path, str]]) -> str:
+    """Join (label, text) pairs, each preceded by a path header so the model sees
+    filenames as part of the signal."""
+    return "\n\n".join(f"# --- {label} ---\n{text}" for label, text in files)
+
+
 def gather_context(
     paths: Iterable[str | Path],
     root: Path | None = None,
@@ -32,14 +38,13 @@ def gather_context(
 ) -> str:
     """Concatenate every file under `paths` (files or directories) into one context string.
 
-    Each file is preceded by a path header so the model sees filenames as part of
-    the signal. Files that aren't valid UTF-8 (binaries, etc.) are skipped, since
+    Files that aren't valid UTF-8 (binaries, etc.) are skipped, since
     they carry no text signal a code LM can condition on. Hidden files are skipped
     unless named directly. Paths are deduplicated if they overlap, and files in
     `exclude` are left out.
     """
     root = root or Path.cwd()
-    parts = []
+    files = []
     seen = {Path(p).resolve() for p in exclude}
     for raw in paths:
         for f in _iter_files(Path(raw)):
@@ -55,5 +60,5 @@ def gather_context(
                 label = resolved.relative_to(root.resolve())
             except ValueError:
                 label = f
-            parts.append(f"# --- {label} ---\n{text}")
-    return "\n\n".join(parts)
+            files.append((label, text))
+    return format_files(files)

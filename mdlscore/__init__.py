@@ -12,10 +12,19 @@ from pathlib import Path
 from typing import Iterable
 
 from .backends import get_backend
+from .change import Change, score_change
 from .context import gather_context
 from .scorer import ScoreResult, Scorer
 
-__all__ = ["Scorer", "ScoreResult", "gather_context", "get_backend", "score_file"]
+__all__ = [
+    "Change",
+    "ScoreResult",
+    "Scorer",
+    "gather_context",
+    "get_backend",
+    "score_change",
+    "score_file",
+]
 
 
 def score_file(

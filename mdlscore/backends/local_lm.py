@@ -41,7 +41,8 @@ class LocalLMScorer(Scorer):
             raise ValueError(f"{model_name}: tokenizer has no BOS or EOS token")
 
     def _encode(self, text: str) -> list[int]:
-        return self.tokenizer.encode(text, add_special_tokens=False)
+        # verbose=False: text longer than the window is expected, and handled below
+        return self.tokenizer.encode(text, add_special_tokens=False, verbose=False)
 
     @torch.no_grad()
     def _nats(self, ids: list[int], start: int) -> float:
