@@ -90,3 +90,13 @@ def test_unknown_backend_returns_error(tmp_path: Path, capsys, monkeypatch):
 
     assert code == 1
     assert "unknown backend" in capsys.readouterr().err
+
+
+def test_missing_context_path_returns_error(tmp_path: Path, capsys):
+    f = tmp_path / "a.py"
+    f.write_text("ab")
+
+    code = cli.main([str(f), "--context", str(tmp_path / "typo")])
+
+    assert code == 1
+    assert "typo: no such file" in capsys.readouterr().err

@@ -31,17 +31,16 @@ model weights).
 mdlscore path/to/file.py --context src/ shared/utils.py
 ```
 
-```
-file: path/to/file.py
-tokens: 214
-bits: 1305.42
-bits/token: 6.10
-```
+This prints the token count, total bits and bits per token. Compare **total
+bits** before and after an edit: bits/token can fall just because a file got
+longer.
 
 - `--context PATH [PATH ...]` — files/directories to condition on (walked
-  recursively; binaries and noise directories like `.git`, `node_modules`,
-  `__pycache__` are skipped). Not scored themselves, only used as left
-  context for the model.
+  recursively; binaries, hidden files and noise directories like
+  `node_modules` and `__pycache__` are skipped). Not scored themselves, only
+  used as left context for the model. The scored file is left out, so it's
+  fine to pass the directory it lives in. If the context doesn't fit in the
+  model's window, its end is kept, so list the most relevant paths last.
 - `--model NAME` — override the default model for the `local-lm` backend
   (any causal LM on the Hugging Face Hub).
 - `--unit {bits,nats}` — default `bits`.
@@ -80,7 +79,7 @@ plumbing against a tiny, randomly-initialized GPT-2 built entirely in
 memory (only the network boundary, `from_pretrained`, is faked), so it
 exercises the real API on every run without needing network access.
 
-`tests/test_local_lm_integration.py` additionally downloads a real
-checkpoint from the Hub and skips automatically if there's no network
-access — CI (`.github/workflows/tests.yml`) has internet, so it runs there
-on every push/PR.
+`tests/test_local_lm_integration.py` additionally downloads the
+default model from the Hub and checks that relevant context lowers the score.
+It skips if the model can't be loaded, except in CI
+(`.github/workflows/tests.yml`), where that is a failure.

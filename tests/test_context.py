@@ -1,5 +1,8 @@
 from pathlib import Path
 
+import pytest
+
+import mdlscore
 from mdlscore.context import gather_context
 
 
@@ -50,3 +53,36 @@ def test_overlapping_paths_are_deduplicated(tmp_path: Path):
 
 def test_no_paths_yields_empty_string():
     assert gather_context([]) == ""
+
+
+def test_missing_path_is_an_error(tmp_path: Path):
+    with pytest.raises(FileNotFoundError):
+        gather_context([tmp_path / "typo"])
+
+
+def test_hidden_files_and_egg_info_are_skipped_unless_named(tmp_path: Path):
+    (tmp_path / "pkg.egg-info").mkdir()
+    (tmp_path / "pkg.egg-info" / "SOURCES.txt").write_text("generated")
+    env = tmp_path / ".env"
+    env.write_text("SECRET=1")
+
+    assert gather_context([tmp_path]) == ""
+    assert "SECRET=1" in gather_context([env])
+
+
+def test_score_file_leaves_the_target_out_of_its_own_context(tmp_path: Path, monkeypatch):
+    target = tmp_path / "target.py"
+    target.write_text("TARGET")
+    (tmp_path / "other.py").write_text("OTHER")
+    seen = {}
+
+    class Spy:
+        def score(self, target_text, context_text):
+            seen.update(target=target_text, context=context_text)
+
+    monkeypatch.setattr(mdlscore, "get_backend", lambda name: Spy)
+    mdlscore.score_file(target, [tmp_path])
+
+    assert seen["target"] == "TARGET"
+    assert "OTHER" in seen["context"]
+    assert "TARGET" not in seen["context"]

@@ -24,8 +24,11 @@ def score_file(
     backend: str = "local-lm",
     **backend_kwargs,
 ) -> ScoreResult:
-    """Score the file at `target_path`, conditioned on the text under `context_paths`."""
+    """Score the file at `target_path`, conditioned on the text under `context_paths`.
+
+    The target is left out of its own context, so `context_paths` may contain it.
+    """
     target_text = Path(target_path).read_text(encoding="utf-8")
-    context_text = gather_context(context_paths) if context_paths else ""
+    context_text = gather_context(context_paths, exclude=[target_path])
     scorer = get_backend(backend)(**backend_kwargs)
     return scorer.score(target_text, context_text)

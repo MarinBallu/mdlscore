@@ -55,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         result = score_file(
             args.file, args.context, backend=args.backend, **backend_kwargs
         )
-    except ValueError as exc:
+    except (OSError, ValueError) as exc:
         print(f"mdlscore: {exc}", file=sys.stderr)
         return 1
 
