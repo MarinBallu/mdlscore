@@ -7,13 +7,15 @@ $ mdlscore
 -38 bits, +0 tokens since HEAD
 ```
 
+> **An experiment, not a quality check.** On real commits the score couldn't tell
+> clarifying edits from ordinary ones. See [the results](#what-the-numbers-can-and-cant-tell-you).
+
 `mdlscore` measures how many bits a language model needs to describe the code you
 changed, given the rest of your codebase. Fewer bits means the code is more predictable.
 That can come from clearer names, plainer code or reusing what already exists, but it
 isn't proof of any of them.
 
-It's made for coding agents, which can run it after each refactor as a quick
-second opinion. It runs locally, so your code never leaves your machine.
+It runs locally, so your code never leaves your machine.
 
 ## Install
 
@@ -31,11 +33,6 @@ mdlscore main             # everything since main
 mdlscore main src tests   # only these paths
 ```
 
-To have your agent use it, add this to your `CLAUDE.md` or `AGENTS.md`:
-
-> After a refactor, run `mdlscore`. If bits and tokens both went up, look again at
-> whether the change was worth it. Never change code just to lower the numbers.
-
 ## What the numbers can and can't tell you
 
 **Read bits and tokens together.** We compared pairs of equivalent code where one
@@ -51,12 +48,12 @@ version is clearly better (`python evals/known_pairs.py`). The better one had:
 **Bits don't reward removing duplication.** Once the model has seen some code, a copy
 of it is almost free. An agent told only to minimise bits would copy and paste.
 
-**The evidence from real code is weaker.** Those pairs are small, hand-written examples.
-We also took 35 commits from click, rich, requests and httpx whose messages mention
-renaming, simplifying or clarifying, and which barely changed the code's length. Bits
-fell in 21 of them, against 13 of 35 other commits of the same size: a hint, but one that
-could be chance. Where the token count didn't change at all, bits fell in 8 of 15, no
-better than a coin flip. Use the number as a second opinion, never as the decision.
+**It didn't work on real commits.** Those pairs are small, hand-written examples. We also
+took 112 commits from 12 Python projects whose messages mention renaming, simplifying or
+clarifying, and which barely changed the code's length. Bits fell in 61 of them, and in 54
+of 112 other commits of the same size, so the score couldn't tell the two apart. Ignoring
+small changes in the score didn't help. Commit messages are only a rough guide to
+quality, but so far there's no evidence that the score can judge real edits.
 
 Comments cost bits too: don't delete useful ones to improve the number.
 
