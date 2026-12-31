@@ -12,10 +12,19 @@ from pathlib import Path
 from typing import Iterable
 
 from .backends import get_backend
+from .change import Change, score_change
 from .context import gather_context
 from .scorer import ScoreResult, Scorer
 
-__all__ = ["Scorer", "ScoreResult", "gather_context", "get_backend", "score_file"]
+__all__ = [
+    "Change",
+    "ScoreResult",
+    "Scorer",
+    "gather_context",
+    "get_backend",
+    "score_change",
+    "score_file",
+]
 
 
 def score_file(
@@ -24,8 +33,11 @@ def score_file(
     backend: str = "local-lm",
     **backend_kwargs,
 ) -> ScoreResult:
-    """Score the file at `target_path`, conditioned on the text under `context_paths`."""
+    """Score the file at `target_path`, conditioned on the text under `context_paths`.
+
+    The target is left out of its own context, so `context_paths` may contain it.
+    """
     target_text = Path(target_path).read_text(encoding="utf-8")
-    context_text = gather_context(context_paths) if context_paths else ""
+    context_text = gather_context(context_paths, exclude=[target_path])
     scorer = get_backend(backend)(**backend_kwargs)
     return scorer.score(target_text, context_text)

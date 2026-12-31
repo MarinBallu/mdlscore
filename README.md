@@ -1,19 +1,13 @@
 # mdlscore
 
-Score a file's description length under a code LM, conditioned on context:
+Score code's description length under a code LM, conditioned on context:
 
     Σ −log p(token | context, preceding tokens)
 
 This is a proxy for Kolmogorov complexity: how many bits it takes a model to
-describe a file, *given what already exists* around it. Lower means more
-predictable/compressible relative to the context — the file reuses patterns
-already established in the repo rather than introducing new ones. It's meant
-as a signal an agent can check before/after an edit: does this change reduce
-the file's description length given the rest of the codebase, or does it add
-entropy?
-
-It is not line count, character count, or a cyclomatic-complexity score —
-those don't know what's already been said elsewhere in the repo.
+describe code, *given what already exists* around it. Lower means more
+predictable. It's meant as a signal an agent can check after an edit: did this
+change make the codebase simpler to describe?
 
 ## Install
 
@@ -27,34 +21,64 @@ model weights).
 
 ## Usage
 
-```
-mdlscore path/to/file.py --context src/ shared/utils.py
-```
+Score your uncommitted changes, or everything since a revision:
 
 ```
-file: path/to/file.py
-tokens: 214
-bits: 1305.42
-bits/token: 6.10
+mdlscore diff src/
+mdlscore diff src/ --since main
 ```
 
-- `--context PATH [PATH ...]` — files/directories to condition on (walked
-  recursively; binaries and noise directories like `.git`, `node_modules`,
-  `__pycache__` are skipped). Not scored themselves, only used as left
-  context for the model.
+This prints the change in bits (negative is simpler) and in tokens. All changed
+files under the given paths are scored together, given the unchanged ones, so
+code moved between files mostly cancels out. The totals it shows start at the
+first changed line.
+
+Score a single file:
+
+```
+mdlscore file path/to/file.py --context src/ shared/utils.py
+```
+
+- `--context PATH [PATH ...]` (`file` only) — files/directories to condition on
+  (walked recursively; binaries, hidden files and noise directories like
+  `node_modules` and `__pycache__` are skipped). The scored file is left out, so
+  it's fine to pass the directory it lives in.
 - `--model NAME` — override the default model for the `local-lm` backend
   (any causal LM on the Hugging Face Hub).
 - `--unit {bits,nats}` — default `bits`.
 - `--json` — machine-readable output, for driving an agent loop.
 
+If the context doesn't fit in the model's window, only its end is used.
+
+## What the score can and can't tell you
+
+Read bits and tokens together. On pairs of equivalent code where one version is
+clearly better (`python evals/known_pairs.py`), the better one had:
+
+| Improvement | fewer bits | fewer tokens |
+| --- | --- | --- |
+| Descriptive names instead of misleading ones | 5/5 | 1/5 |
+| Plain code instead of a clever one-liner | 5/5 | 1/5 |
+| Calling an existing helper instead of rewriting it | 3/4 | 4/4 |
+| Merging duplicated code into a helper | **0/5** | 5/5 |
+
+**Bits don't reward removing duplication.** Once the model has seen a block of
+code, a copy of it is almost free, while a new helper and its calls are not. An
+agent told only to minimise bits would be pushed towards copy-paste. If bits and
+tokens move in opposite directions, don't trust either on its own.
+
+These are small, hand-written examples run with the default model, so treat them
+as a rough guide.
+
 ## As a library
 
 ```python
-from mdlscore import score_file
+from mdlscore import score_change, score_file
 
-result = score_file("path/to/file.py", context_paths=["src/"])
-result.total_bits
-result.bits_per_token
+change = score_change(["src/"], since="main")
+change.after.total_bits - change.before.total_bits
+
+score_file("path/to/file.py", context_paths=["src/"]).total_bits
 ```
 
 ## Backends
@@ -80,7 +104,7 @@ plumbing against a tiny, randomly-initialized GPT-2 built entirely in
 memory (only the network boundary, `from_pretrained`, is faked), so it
 exercises the real API on every run without needing network access.
 
-`tests/test_local_lm_integration.py` additionally downloads a real
-checkpoint from the Hub and skips automatically if there's no network
-access — CI (`.github/workflows/tests.yml`) has internet, so it runs there
-on every push/PR.
+`tests/test_local_lm_integration.py` additionally downloads the
+default model from the Hub and checks that relevant context lowers the score.
+It skips if the model can't be loaded, except in CI
+(`.github/workflows/tests.yml`), where that is a failure.

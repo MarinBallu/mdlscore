@@ -16,6 +16,7 @@ import torch
 from tokenizers import Tokenizer
 from tokenizers.models import BPE
 from tokenizers.pre_tokenizers import Whitespace
+from tokenizers.processors import TemplateProcessing
 from tokenizers.trainers import BpeTrainer
 from transformers import GPT2Config, GPT2LMHeadModel, PreTrainedTokenizerFast
 
@@ -36,9 +37,9 @@ CORPUS = [
 def _build_tokenizer() -> PreTrainedTokenizerFast:
     tok = Tokenizer(BPE(unk_token="[UNK]"))
     tok.pre_tokenizer = Whitespace()
-    trainer = BpeTrainer(vocab_size=256, special_tokens=["[UNK]", "[PAD]"])
+    trainer = BpeTrainer(vocab_size=256, special_tokens=["[UNK]", "[EOS]"])
     tok.train_from_iterator(CORPUS, trainer)
-    return PreTrainedTokenizerFast(tokenizer_object=tok, unk_token="[UNK]", pad_token="[PAD]")
+    return PreTrainedTokenizerFast(tokenizer_object=tok, unk_token="[UNK]", eos_token="[EOS]")
 
 
 def _build_model(vocab_size: int) -> GPT2LMHeadModel:
@@ -99,3 +100,25 @@ def test_sliding_window_engages_for_a_target_longer_than_the_window(scorer):
 
     assert result.num_tokens > 0
     assert result.total_nats > 0
+
+
+def test_matches_the_models_own_loss_with_and_without_chunking(scorer, monkeypatch):
+    target, context = "def multiply(a, b):", "def add(a, b):"
+    target_ids = scorer._encode(target)
+    ids = torch.tensor([[scorer.start_id, *scorer._encode(context), *target_ids]])
+    labels = ids.clone()
+    labels[0, : -len(target_ids)] = -100
+    expected = scorer.model(ids, labels=labels).loss.item() * len(target_ids)
+
+    assert scorer.score(target, context).total_nats == pytest.approx(expected, rel=1e-4)
+    monkeypatch.setattr(local_lm, "_CHUNK", 3)
+    assert scorer.score(target, context).total_nats == pytest.approx(expected, rel=1e-4)
+
+
+def test_special_tokens_added_by_the_tokenizer_are_not_scored(scorer):
+    scorer.tokenizer.backend_tokenizer.post_processor = TemplateProcessing(
+        single="[EOS] $A", special_tokens=[("[EOS]", scorer.start_id)]
+    )
+    assert scorer.tokenizer.encode("a")[0] == scorer.start_id
+
+    assert scorer.start_id not in scorer._encode("a")

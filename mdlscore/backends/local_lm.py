@@ -7,28 +7,17 @@ one-off model download. Any causal LM on the Hugging Face Hub works via
 from __future__ import annotations
 
 import torch
+from torch.nn.functional import cross_entropy
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from ..scorer import ScoreResult, Scorer
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-Coder-0.5B"
 
-
-def cross_entropy_sum(
-    logits: torch.Tensor, input_ids: torch.Tensor, target_start: int
-) -> tuple[float, int]:
-    """Sum of -log p(token) in nats for input_ids[target_start:].
-
-    `logits[i]` are the model's predictions for `input_ids[i + 1]`, so the very
-    first token of the whole sequence is never scored (nothing precedes it to
-    condition on) — the standard convention for causal-LM perplexity.
-    """
-    log_probs = torch.log_softmax(logits[:-1].float(), dim=-1)
-    next_ids = input_ids[1:]
-    token_logp = log_probs.gather(-1, next_ids.unsqueeze(-1)).squeeze(-1)
-    start = max(target_start - 1, 0)
-    target_logp = token_logp[start:]
-    return float(-target_logp.sum().item()), int(target_logp.shape[0])
+# Tokens per forward pass. Logits take (tokens x vocabulary) floats, so running a
+# whole 32k-token window at once would need tens of GB.
+_CHUNK = 512
+_IGNORE = -100
 
 
 class LocalLMScorer(Scorer):
@@ -44,45 +33,44 @@ class LocalLMScorer(Scorer):
         self.window = max_context_tokens or getattr(
             self.model.config, "max_position_embeddings", 2048
         )
+        # Stands before the text so that its first token is predicted from something.
+        self.start_id = self.tokenizer.bos_token_id
+        if self.start_id is None:
+            self.start_id = self.tokenizer.eos_token_id
+        if self.start_id is None:
+            raise ValueError(f"{model_name}: tokenizer has no BOS or EOS token")
 
     def _encode(self, text: str) -> list[int]:
-        return self.tokenizer.encode(text) if text else []
+        # verbose=False: text longer than the window is expected, and handled below
+        return self.tokenizer.encode(text, add_special_tokens=False, verbose=False)
 
-    def _logits(self, input_ids: list[int]) -> torch.Tensor:
-        ids = torch.tensor([input_ids], dtype=torch.long, device=self.device)
-        with torch.no_grad():
-            return self.model(ids).logits[0]
-
-    def _tail(self, ids: list[int]) -> list[int]:
-        """The most recent half-window of `ids`, carried forward as left-context."""
-        keep = min(len(ids), self.window // 2)
-        return ids[len(ids) - keep :] if keep else []
+    @torch.no_grad()
+    def _nats(self, ids: list[int], start: int) -> float:
+        """Sum of -log p(token) over ids[start:], each given all of `ids` before it."""
+        inputs = torch.tensor([ids[:-1]], device=self.device)
+        labels = torch.tensor(ids[1:], device=self.device)
+        labels[: start - 1] = _IGNORE
+        total, cache = 0.0, None
+        for chunk, chunk_labels in zip(inputs.split(_CHUNK, dim=1), labels.split(_CHUNK)):
+            out = self.model(chunk, cache=cache, use_cache=True)
+            cache = out.cache
+            total += cross_entropy(
+                out.logits[0].float(), chunk_labels, ignore_index=_IGNORE, reduction="sum"
+            ).item()
+        return total
 
     def score(self, target_text: str, context_text: str = "") -> ScoreResult:
-        context_ids = self._encode(context_text)
         target_ids = self._encode(target_text)
-        if not target_ids:
-            return ScoreResult(num_tokens=0, total_nats=0.0)
-
-        # Left-context carried into each window: the tail of `context_ids`
-        # initially, then the tail of the previous window once we're deep
-        # enough into `target_ids` that a single window can't hold it all.
-        buffer = self._tail(context_ids)
+        ids = [self.start_id, *self._encode(context_text), *target_ids]
 
         total_nats = 0.0
-        total_tokens = 0
-        pos = 0
-        while pos < len(target_ids):
-            space = max(self.window - len(buffer), 1)
-            chunk = target_ids[pos : pos + space]
-            input_ids = buffer + chunk
-            logits = self._logits(input_ids)
-            nats, n = cross_entropy_sum(
-                logits, torch.tensor(input_ids), target_start=len(buffer)
-            )
-            total_nats += nats
-            total_tokens += n
-            pos += len(chunk)
-            buffer = self._tail(input_ids)
+        pos = len(ids) - len(target_ids)
+        while pos < len(ids):
+            # Reach back as far as the window allows if the rest of the target fits
+            # in it; otherwise advance, keeping half a window of left-context.
+            begin = max(0, min(len(ids) - self.window, pos - self.window // 2))
+            end = min(begin + self.window, len(ids))
+            total_nats += self._nats(ids[begin:end], pos - begin)
+            pos = end
 
-        return ScoreResult(num_tokens=total_tokens, total_nats=total_nats)
+        return ScoreResult(num_tokens=len(target_ids), total_nats=total_nats)
