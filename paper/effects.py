@@ -5,6 +5,7 @@ Usage: effects.py programs.json readings.jsonl [measures.json]
 import json
 import sys
 from collections import defaultdict
+from itertools import combinations
 from math import exp, log
 from statistics import fmean as mean, median
 
@@ -81,20 +82,36 @@ def report(functions):
 
 def measures_report(functions):
     """How each measure ranks the versions of a function, against cost and effort."""
-    def correlations(measure, outcome):
-        return [spearman([v[measure] for v in f.values()], [v[outcome] for v in f.values()]) for f in functions]
+    def correlations(measure, outcome, styles):
+        return [spearman([f[s][measure] for s in styles], [f[s][outcome] for s in styles]) for f in functions]
 
-    names = [k for k in functions[0]["original"] if k not in ("length", "effort", "cost", "correct", "tokens")]
-    print(f"\n{'rank correlation':18}{'cost':>22}{'effort':>22}")
-    for name in ("length", *names):
-        print(f"{name:18}{show(interval(correlations(name, 'cost'))):>22}{show(interval(correlations(name, 'effort'))):>22}")
-    print("\nbits minus length, in rank correlation with cost")
-    for price in (1, 2, 3, PRICE, 10, 20):
-        for f in functions:
-            for v in f.values():
-                v["priced"] = v["length"] + price * v["effort"]
-        difference = [b - t for b, t in zip(correlations("bits", "priced"), correlations("length", "priced"))]
-        print(f"  a written token costs {price:2}", show(interval(difference)))
+    def advantage(other, outcome, styles):
+        """Of bits over another measure."""
+        pairs = zip(correlations("bits", outcome, styles), correlations(other, outcome, styles))
+        return show(interval([b - o for b, o in pairs]), "{:+.2f}")
+
+    for f in functions:
+        for v in f.values():
+            v["length x nesting"] = v["length"] * v["nesting"]
+            v.update({price: v["length"] + price * v["effort"] for price in (1, 2, 3, 10, 20)})
+    styles = list(functions[0])
+    names = ["bits", "length", "characters", "lines", "gzip", "halstead", "cyclomatic", "nesting", "bits per token",
+             "length x nesting"]
+    print(f"\n{'rank correlation':18}{'cost':>22}{'effort':>22}   picks the cheaper of two versions")
+    for name in names:
+        picks = mean((f[a][name] < f[b][name]) == (f[a]["cost"] < f[b]["cost"])
+                     for f in functions for a, b in combinations(styles, 2) if f[a][name] != f[b][name])
+        print(f"{name:18}{show(interval(correlations(name, 'cost', styles))):>22}"
+              f"{show(interval(correlations(name, 'effort', styles))):>22}{picks:7.0%}")
+    print("\nadvantage of bits over length, in rank correlation with cost")
+    for price in (1, 2, 3, 10, 20):
+        print(f"  a written token costs {price:2}   ", advantage("length", price, styles))
+    for left_out in styles:
+        print(f"  without {left_out:20}", advantage("length", "cost", [s for s in styles if s != left_out]))
+    print("  without any packed version  ", advantage("length", "cost", [s for s in styles if "packed" not in s]))
+    print("advantage of bits over")
+    for name in ("halstead", "nesting", "length x nesting"):
+        print(f"  {name:28}", advantage(name, "cost", styles))
     print("\nratio of              bits               nesting")
     for name, pairs in CONTRASTS.items():
         if all(style in functions[0] for pair in pairs for style in pair):

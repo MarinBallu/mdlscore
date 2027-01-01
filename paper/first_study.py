@@ -39,6 +39,9 @@ def main():
         for style, base in (("short", "original"), ("packed", "original"), ("renamed", "original"),
                             ("clear", "original"), ("packed", "clear")):
             print(f"  {style} / {base}", ratio([g[style]["effort"] / g[base]["effort"] for g in by_style]))
+        print("  short / original, tokens", ratio([g["short"]["tokens"] / g["original"]["tokens"] for g in by_style]))
+        print("  short / original, cost", ratio([(g["short"]["tokens"] + 5 * g["short"]["effort"])
+                                                 / (g["original"]["tokens"] + 5 * g["original"]["effort"]) for g in by_style]))
         print("  rank correlation with cost, bits minus tokens")
         for price in (1, 2, 5, 10):
             for g in groups:

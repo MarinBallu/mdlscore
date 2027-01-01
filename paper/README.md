@@ -10,7 +10,7 @@ python effects.py data/twins.json data/twins_haiku.jsonl data/twins_measures.jso
 python effects.py data/twins.json data/twins_sonnet.jsonl data/twins_measures.json
 python effects.py data/bugs.json data/bugs_haiku.jsonl      # prediction 5
 python effects.py data/bugs.json data/bugs_sonnet.jsonl
-python ordinary_effects.py                                  # ordinary folds
+python folds_effects.py                                     # each kind of fold
 python operations.py data/twins.json                        # operations and statements
 python first_study.py                                       # the first study
 python figure.py
@@ -25,7 +25,7 @@ Repeat the second study:
 | Choose the functions | `select_functions.py` |
 | Simplify them with a model, then pack and spread them | `twins.py`, with `pack.py` |
 | Plant bugs, and judge the fixes | `bugs.py` |
-| Pack with ordinary folds only | `folds.py` |
+| Pack with one kind of fold only | `folds.py` |
 | Compute the measures (needs `mdlscore`) | `measures.py` |
 | Ask a model about each program | `read.py` |
 
