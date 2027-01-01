@@ -12,6 +12,7 @@ import pack
 from slice import show
 from versions import ASK, STYLES, ask
 
+EMPTY = {"id": "empty", "group": "empty", "style": "empty", "code": "", "answer": ""}  # to measure the overhead
 TRIES = 3
 FEWER = 0.9  # packing must remove at least a tenth of the statements
 
@@ -73,7 +74,7 @@ def main(functions, out, limit):
     with ProcessPoolExecutor(3) as pool:
         made = list(pool.map(versions, zip(functions, commented)))
     kept = [(f, m) for f, m in zip(functions, made) if m][:int(limit)]
-    programs = [
+    programs = [EMPTY] + [
         {"id": f"{f['id']}-{style}", "group": f["id"], "style": style, "answer": str(ast.literal_eval(f["result"])),
          "code": f"{code.rstrip()}\n\n\nprint({f['name']}({f['args']}))\n"}
         for f, m in kept for style, code in m.items()

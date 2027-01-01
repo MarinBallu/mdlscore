@@ -24,6 +24,7 @@ Fix the bug with one small replacement. Reply with just this, where the old text
 
 <old>text to replace</old>
 <new>new text</new>"""
+EMPTY = {"id": "empty", "group": "empty", "style": "empty", "code": "", "answer": ""}  # to measure the overhead
 SWAPS = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq,
          ast.Is: ast.IsNot, ast.IsNot: ast.Is, ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Add: ast.Sub, ast.Sub: ast.Add,
          ast.Mult: ast.Add, ast.FloorDiv: ast.Mult, ast.And: ast.Or, ast.Or: ast.And}
@@ -118,12 +119,12 @@ if __name__ == "__main__":
         rows = [json.loads(line) for line in open(sys.argv[2])]
         for row in rows:
             program = programs[row["id"]]
-            row["correct"] = fixed(program, checks[program["group"]], row["answer"])
+            row["correct"] = fixed(program, checks.get(program["group"], []), row["answer"])
         with open(sys.argv[2], "w") as file:
             file.writelines(json.dumps(row) + "\n" for row in rows)
         print(sum(row["correct"] for row in rows), "of", len(rows), "fixed")
     else:
         with ProcessPoolExecutor(3) as pool:
             tasks = list(pool.map(plant, json.load(open(sys.argv[1]))))
-        json.dump([p for versions in tasks for p in versions], open(sys.argv[2], "w"), indent=1)
+        json.dump([EMPTY] + [p for versions in tasks for p in versions], open(sys.argv[2], "w"), indent=1)
         print(sum(map(bool, tasks)), "functions with a bug, of", len(tasks))

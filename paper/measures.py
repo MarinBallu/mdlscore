@@ -57,4 +57,4 @@ def measure(code):
 
 if __name__ == "__main__":
     programs = json.load(open(sys.argv[1]))
-    json.dump({p["id"]: measure(p["code"]) for p in programs}, open(sys.argv[2], "w"), indent=1)
+    json.dump({p["id"]: measure(p["code"]) for p in programs if p["code"]}, open(sys.argv[2], "w"), indent=1)
