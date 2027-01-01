@@ -1,0 +1,2292 @@
+{
+ "opt_einsum:can_blas-original named": {
+  "bits": 751.4638674781561,
+  "bits per token": 1.9775364933635686,
+  "characters": 1291,
+  "lines": 36,
+  "gzip": 463,
+  "cyclomatic": 20,
+  "halstead": 1542.1382202629786,
+  "nesting": 12
+ },
+ "opt_einsum:can_blas-simplified named": {
+  "bits": 750.7636531858496,
+  "bits per token": 2.151185252681518,
+  "characters": 1349,
+  "lines": 34,
+  "gzip": 498,
+  "cyclomatic": 16,
+  "halstead": 1352.7378894720832,
+  "nesting": 12
+ },
+ "pypinyin:_remove_dup_and_empty-original named": {
+  "bits": 271.42639870680875,
+  "bits per token": 2.0255701396030505,
+  "characters": 556,
+  "lines": 17,
+  "gzip": 243,
+  "cyclomatic": 7,
+  "halstead": 335.0,
+  "nesting": 9
+ },
+ "twisted:stringyString-original named": {
+  "bits": 595.1892809249874,
+  "bits per token": 1.7302013980377542,
+  "characters": 1276,
+  "lines": 34,
+  "gzip": 484,
+  "cyclomatic": 13,
+  "halstead": 1554.0452370109745,
+  "nesting": 15
+ },
+ "twisted:stringyString-simplified named": {
+  "bits": 570.9870677857385,
+  "bits per token": 1.7787759121051046,
+  "characters": 1330,
+  "lines": 31,
+  "gzip": 485,
+  "cyclomatic": 13,
+  "halstead": 1395.2005138052875,
+  "nesting": 15
+ },
+ "opt_einsum:ssa_to_linear-original named": {
+  "bits": 375.22169836222065,
+  "bits per token": 2.4207851507240044,
+  "characters": 450,
+  "lines": 13,
+  "gzip": 264,
+  "cyclomatic": 5,
+  "halstead": 536.156400069231,
+  "nesting": 12
+ },
+ "opt_einsum:ssa_to_linear-simplified named": {
+  "bits": 389.028432552818,
+  "bits per token": 2.4467197015900504,
+  "characters": 568,
+  "lines": 11,
+  "gzip": 295,
+  "cyclomatic": 5,
+  "halstead": 527.7827253468296,
+  "nesting": 13
+ },
+ "xarray:_element_formatter-original named": {
+  "bits": 1653.9805539950378,
+  "bits per token": 2.5328951822282355,
+  "characters": 2242,
+  "lines": 30,
+  "gzip": 908,
+  "cyclomatic": 8,
+  "halstead": 2138.495775391261,
+  "nesting": 12
+ },
+ "xarray:_element_formatter-simplified named": {
+  "bits": 595.7173474630862,
+  "bits per token": 1.9990515015539805,
+  "characters": 1103,
+  "lines": 25,
+  "gzip": 483,
+  "cyclomatic": 8,
+  "halstead": 1191.162269071743,
+  "nesting": 10
+ },
+ "passlib:group_string-original named": {
+  "bits": 449.94232100714896,
+  "bits per token": 2.8658746560964903,
+  "characters": 511,
+  "lines": 16,
+  "gzip": 274,
+  "cyclomatic": 6,
+  "halstead": 465.1153952598779,
+  "nesting": 10
+ },
+ "coloraide:_pretty_array-original named": {
+  "bits": 758.0160487521154,
+  "bits per token": 2.5183257433625097,
+  "characters": 943,
+  "lines": 21,
+  "gzip": 438,
+  "cyclomatic": 10,
+  "halstead": 1274.890867524553,
+  "nesting": 13
+ },
+ "coloraide:_pretty_array-simplified named": {
+  "bits": 657.8668693501122,
+  "bits per token": 2.0558339667191006,
+  "characters": 1109,
+  "lines": 25,
+  "gzip": 470,
+  "cyclomatic": 8,
+  "halstead": 1301.1157092937501,
+  "nesting": 10
+ },
+ "mido:expand_alsa_port_name-original named": {
+  "bits": 370.72771739867034,
+  "bits per token": 2.3463779582194326,
+  "characters": 584,
+  "lines": 15,
+  "gzip": 240,
+  "cyclomatic": 7,
+  "halstead": 330.3427076686749,
+  "nesting": 11
+ },
+ "mido:expand_alsa_port_name-simplified named": {
+  "bits": 378.4507675665932,
+  "bits per token": 2.441617855268343,
+  "characters": 570,
+  "lines": 14,
+  "gzip": 240,
+  "cyclomatic": 7,
+  "halstead": 330.3427076686749,
+  "nesting": 11
+ },
+ "sqlglot:_alias-simplified named": {
+  "bits": 325.6559351562006,
+  "bits per token": 2.412266186342227,
+  "characters": 491,
+  "lines": 12,
+  "gzip": 279,
+  "cyclomatic": 5,
+  "halstead": 428.11757972784216,
+  "nesting": 10
+ },
+ "falcon:_parse_header_old_stdlib-original named": {
+  "bits": 527.3949857471786,
+  "bits per token": 2.0362740762439326,
+  "characters": 853,
+  "lines": 22,
+  "gzip": 402,
+  "cyclomatic": 9,
+  "halstead": 1060.281787574243,
+  "nesting": 16
+ },
+ "falcon:_parse_header_old_stdlib-simplified named": {
+  "bits": 443.48999423614185,
+  "bits per token": 1.7810843142013728,
+  "characters": 944,
+  "lines": 25,
+  "gzip": 432,
+  "cyclomatic": 9,
+  "halstead": 960.7088832009218,
+  "nesting": 12
+ },
+ "click:join_options-original named": {
+  "bits": 353.35844927470595,
+  "bits per token": 2.2651182645814485,
+  "characters": 532,
+  "lines": 16,
+  "gzip": 286,
+  "cyclomatic": 6,
+  "halstead": 544.3964285428116,
+  "nesting": 10
+ },
+ "click:join_options-simplified named": {
+  "bits": 332.5871276685477,
+  "bits per token": 2.4100516497720847,
+  "characters": 574,
+  "lines": 15,
+  "gzip": 254,
+  "cyclomatic": 4,
+  "halstead": 422.8321775089799,
+  "nesting": 9
+ },
+ "mistune:_clean_list_item_text-original named": {
+  "bits": 583.7851306083314,
+  "bits per token": 1.30018960046399,
+  "characters": 1770,
+  "lines": 57,
+  "gzip": 531,
+  "cyclomatic": 20,
+  "halstead": 1772.0671786825556,
+  "nesting": 13
+ },
+ "mistune:_clean_list_item_text-simplified named": {
+  "bits": 355.4806216277909,
+  "bits per token": 2.594749062976576,
+  "characters": 576,
+  "lines": 13,
+  "gzip": 286,
+  "cyclomatic": 5,
+  "halstead": 439.44362512259653,
+  "nesting": 13
+ },
+ "pychord:notes_to_positions-original named": {
+  "bits": 347.31011938160407,
+  "bits per token": 1.4411208273095604,
+  "characters": 790,
+  "lines": 22,
+  "gzip": 386,
+  "cyclomatic": 6,
+  "halstead": 759.1145502844894,
+  "nesting": 11
+ },
+ "pychord:notes_to_positions-simplified named": {
+  "bits": 340.40408861900886,
+  "bits per token": 1.246901423512853,
+  "characters": 934,
+  "lines": 25,
+  "gzip": 417,
+  "cyclomatic": 7,
+  "halstead": 774.0455203502937,
+  "nesting": 9
+ },
+ "xarray:align_nd_chunks-original named": {
+  "bits": 1273.0028467151785,
+  "bits per token": 1.9859638794308556,
+  "characters": 2851,
+  "lines": 48,
+  "gzip": 826,
+  "cyclomatic": 16,
+  "halstead": 2144.0920843291374,
+  "nesting": 14
+ },
+ "xarray:align_nd_chunks-simplified named": {
+  "bits": 1071.193230954621,
+  "bits per token": 2.1169826698707923,
+  "characters": 2091,
+  "lines": 36,
+  "gzip": 759,
+  "cyclomatic": 16,
+  "halstead": 1734.5870937954255,
+  "nesting": 11
+ },
+ "jc:_unquoted_problem-simplified named": {
+  "bits": 506.0875405596939,
+  "bits per token": 2.300397911634972,
+  "characters": 988,
+  "lines": 26,
+  "gzip": 370,
+  "cyclomatic": 16,
+  "halstead": 626.0712529815829,
+  "nesting": 12
+ },
+ "dask:_validate_normalize_axes-original named": {
+  "bits": 1329.1558921662681,
+  "bits per token": 1.613053267192073,
+  "characters": 3128,
+  "lines": 52,
+  "gzip": 920,
+  "cyclomatic": 41,
+  "halstead": 2595.803329135769,
+  "nesting": 12
+ },
+ "dask:_validate_normalize_axes-simplified named": {
+  "bits": 1299.910630379908,
+  "bits per token": 1.6644182207169118,
+  "characters": 3072,
+  "lines": 50,
+  "gzip": 935,
+  "cyclomatic": 36,
+  "halstead": 2408.4774987383094,
+  "nesting": 11
+ },
+ "twisted:unparseEndpoint-simplified named": {
+  "bits": 302.17735897044446,
+  "bits per token": 2.2720102178228907,
+  "characters": 601,
+  "lines": 12,
+  "gzip": 287,
+  "cyclomatic": 3,
+  "halstead": 442.80353607846075,
+  "nesting": 11
+ },
+ "tornado:_normalize_url_like_browser-original named": {
+  "bits": 201.16200339391344,
+  "bits per token": 3.1930476729192607,
+  "characters": 230,
+  "lines": 3,
+  "gzip": 152,
+  "cyclomatic": 2,
+  "halstead": 185.8429080801566,
+  "nesting": 20
+ },
+ "tornado:_normalize_url_like_browser-simplified named": {
+  "bits": 247.34182720419483,
+  "bits per token": 2.9800220145083713,
+  "characters": 317,
+  "lines": 4,
+  "gzip": 177,
+  "cyclomatic": 2,
+  "halstead": 231.89044416913947,
+  "nesting": 20
+ },
+ "faker:company_id_checksum-original named": {
+  "bits": 336.7486565369518,
+  "bits per token": 1.675366450432596,
+  "characters": 459,
+  "lines": 7,
+  "gzip": 236,
+  "cyclomatic": 5,
+  "halstead": 670.0060777522203,
+  "nesting": 18
+ },
+ "faker:company_id_checksum-simplified named": {
+  "bits": 320.3680492555985,
+  "bits per token": 1.6950690436804154,
+  "characters": 571,
+  "lines": 9,
+  "gzip": 280,
+  "cyclomatic": 3,
+  "halstead": 544.3497074644085,
+  "nesting": 11
+ },
+ "deepdiff:stringify_path-original named": {
+  "bits": 757.4501185136025,
+  "bits per token": 2.075205804146856,
+  "characters": 1449,
+  "lines": 41,
+  "gzip": 579,
+  "cyclomatic": 18,
+  "halstead": 1406.742900328847,
+  "nesting": 12
+ },
+ "deepdiff:stringify_path-simplified named": {
+  "bits": 779.6777837038222,
+  "bits per token": 2.183971382923872,
+  "characters": 1424,
+  "lines": 38,
+  "gzip": 596,
+  "cyclomatic": 14,
+  "halstead": 1317.7958486431678,
+  "nesting": 14
+ },
+ "mistune:_build_list_item_source-original named": {
+  "bits": 733.0933631401494,
+  "bits per token": 1.3500798584533138,
+  "characters": 2108,
+  "lines": 67,
+  "gzip": 633,
+  "cyclomatic": 23,
+  "halstead": 2175.981882969043,
+  "nesting": 13
+ },
+ "mistune:_build_list_item_source-simplified named": {
+  "bits": 487.5743043800832,
+  "bits per token": 2.3668655552431224,
+  "characters": 790,
+  "lines": 17,
+  "gzip": 354,
+  "cyclomatic": 6,
+  "halstead": 705.43278416306,
+  "nesting": 15
+ },
+ "chempy:roman-original named": {
+  "bits": 137.72597423020613,
+  "bits per token": 1.0844564900016231,
+  "characters": 294,
+  "lines": 9,
+  "gzip": 203,
+  "cyclomatic": 2,
+  "halstead": 319.31568569324173,
+  "nesting": 9
+ },
+ "jc:unescape_backslashes-original named": {
+  "bits": 557.0799507614856,
+  "bits per token": 1.4935119323364225,
+  "characters": 1455,
+  "lines": 35,
+  "gzip": 483,
+  "cyclomatic": 17,
+  "halstead": 1446.8697034240106,
+  "nesting": 13
+ },
+ "jc:unescape_backslashes-simplified named": {
+  "bits": 745.2124824846948,
+  "bits per token": 1.7092029414786578,
+  "characters": 1729,
+  "lines": 45,
+  "gzip": 586,
+  "cyclomatic": 15,
+  "halstead": 1502.6970163674296,
+  "nesting": 11
+ },
+ "mistune:_parse_link_href-original named": {
+  "bits": 802.6066207857484,
+  "bits per token": 1.3157485586651614,
+  "characters": 2112,
+  "lines": 60,
+  "gzip": 624,
+  "cyclomatic": 33,
+  "halstead": 2514.8286130797246,
+  "nesting": 10
+ },
+ "mistune:_parse_link_href-simplified named": {
+  "bits": 859.1194484389983,
+  "bits per token": 1.317667865703985,
+  "characters": 2269,
+  "lines": 62,
+  "gzip": 660,
+  "cyclomatic": 29,
+  "halstead": 2391.866377150418,
+  "nesting": 10
+ },
+ "mistune:_strip_continuation_indent-original named": {
+  "bits": 431.47390488221436,
+  "bits per token": 1.4726071838983426,
+  "characters": 1142,
+  "lines": 36,
+  "gzip": 386,
+  "cyclomatic": 14,
+  "halstead": 1229.6214558612305,
+  "nesting": 13
+ },
+ "mistune:_strip_continuation_indent-simplified named": {
+  "bits": 396.1466321204072,
+  "bits per token": 2.176629846815424,
+  "characters": 684,
+  "lines": 19,
+  "gzip": 329,
+  "cyclomatic": 6,
+  "halstead": 718.0630542874117,
+  "nesting": 10
+ },
+ "coloraide:trace-original named": {
+  "bits": 978.6171933868814,
+  "bits per token": 1.7108692192078345,
+  "characters": 1966,
+  "lines": 56,
+  "gzip": 792,
+  "cyclomatic": 27,
+  "halstead": 2587.165834137354,
+  "nesting": 13
+ },
+ "coloraide:trace-simplified named": {
+  "bits": 466.44886911993717,
+  "bits per token": 1.6778736299278316,
+  "characters": 986,
+  "lines": 23,
+  "gzip": 472,
+  "cyclomatic": 11,
+  "halstead": 955.0142708586357,
+  "nesting": 9
+ },
+ "dask:expand_tuple-original named": {
+  "bits": 235.28030140977052,
+  "bits per token": 2.028278460429056,
+  "characters": 385,
+  "lines": 14,
+  "gzip": 209,
+  "cyclomatic": 5,
+  "halstead": 394.9547923047624,
+  "nesting": 9
+ },
+ "dask:expand_tuple-simplified named": {
+  "bits": 266.6634974152021,
+  "bits per token": 2.0997125780724573,
+  "characters": 496,
+  "lines": 15,
+  "gzip": 236,
+  "cyclomatic": 5,
+  "halstead": 403.2541501125003,
+  "nesting": 10
+ },
+ "prompt_toolkit:_get_closest_ansi_color-original named": {
+  "bits": 514.9369016684642,
+  "bits per token": 0.9960094809834897,
+  "characters": 1142,
+  "lines": 15,
+  "gzip": 474,
+  "cyclomatic": 6,
+  "halstead": 1313.3327582073064,
+  "nesting": 13
+ },
+ "jc:normalize_key-simplified named": {
+  "bits": 232.83034388275308,
+  "bits per token": 3.3261477697536157,
+  "characters": 313,
+  "lines": 8,
+  "gzip": 217,
+  "cyclomatic": 3,
+  "halstead": 236.83666567851094,
+  "nesting": 13
+ },
+ "dynaconf:skip_comments_and_array_ws-original named": {
+  "bits": 1246.5064675650922,
+  "bits per token": 2.23388255836038,
+  "characters": 1779,
+  "lines": 61,
+  "gzip": 749,
+  "cyclomatic": 14,
+  "halstead": 1979.2895444482463,
+  "nesting": 11
+ },
+ "dynaconf:skip_comments_and_array_ws-simplified named": {
+  "bits": 583.5205690085786,
+  "bits per token": 1.7366683601445791,
+  "characters": 1181,
+  "lines": 33,
+  "gzip": 542,
+  "cyclomatic": 10,
+  "halstead": 1178.4556752754816,
+  "nesting": 10
+ },
+ "black:_toggle_fexpr_quotes-simplified named": {
+  "bits": 569.5511970164358,
+  "bits per token": 1.7103639550043117,
+  "characters": 1455,
+  "lines": 40,
+  "gzip": 514,
+  "cyclomatic": 15,
+  "halstead": 1292.9007395887093,
+  "nesting": 14
+ },
+ "opt_einsum:_tree_to_sequence-simplified named": {
+  "bits": 351.07786576570305,
+  "bits per token": 1.8674354562005482,
+  "characters": 819,
+  "lines": 22,
+  "gzip": 332,
+  "cyclomatic": 9,
+  "halstead": 677.6598399046718,
+  "nesting": 11
+ },
+ "coverage:format_lines-simplified named": {
+  "bits": 541.5630100838189,
+  "bits per token": 1.6511067380604234,
+  "characters": 1237,
+  "lines": 31,
+  "gzip": 465,
+  "cyclomatic": 16,
+  "halstead": 1214.9232179910491,
+  "nesting": 13
+ },
+ "webob:_remove_dot_segments-original named": {
+  "bits": 325.93143760427074,
+  "bits per token": 1.680058956723045,
+  "characters": 913,
+  "lines": 29,
+  "gzip": 295,
+  "cyclomatic": 13,
+  "halstead": 771.6795737586676,
+  "nesting": 18
+ },
+ "webob:_remove_dot_segments-simplified named": {
+  "bits": 301.772987858291,
+  "bits per token": 1.840079194257872,
+  "characters": 745,
+  "lines": 22,
+  "gzip": 280,
+  "cyclomatic": 12,
+  "halstead": 686.5287242404697,
+  "nesting": 15
+ },
+ "coloraide:diag-original named": {
+  "bits": 967.1723272095295,
+  "bits per token": 1.714844551789946,
+  "characters": 1927,
+  "lines": 54,
+  "gzip": 773,
+  "cyclomatic": 27,
+  "halstead": 2549.7350633026012,
+  "nesting": 13
+ },
+ "coloraide:diag-simplified named": {
+  "bits": 596.1821463994469,
+  "bits per token": 1.402781520939875,
+  "characters": 1500,
+  "lines": 34,
+  "gzip": 616,
+  "cyclomatic": 17,
+  "halstead": 1706.9205856195879,
+  "nesting": 9
+ },
+ "faker:calculate_vin_str_weight-simplified named": {
+  "bits": 308.875073339425,
+  "bits per token": 1.9304692083714063,
+  "characters": 520,
+  "lines": 14,
+  "gzip": 253,
+  "cyclomatic": 5,
+  "halstead": 549.1853096329675,
+  "nesting": 10
+ },
+ "falcon:parse_header-original named": {
+  "bits": 656.4151926872645,
+  "bits per token": 1.8438629008069227,
+  "characters": 1298,
+  "lines": 34,
+  "gzip": 524,
+  "cyclomatic": 14,
+  "halstead": 1517.217077738041,
+  "nesting": 16
+ },
+ "xarray:dim_summary_limited-original named": {
+  "bits": 1712.4066542426062,
+  "bits per token": 2.4817487742646467,
+  "characters": 2403,
+  "lines": 33,
+  "gzip": 949,
+  "cyclomatic": 9,
+  "halstead": 2359.5155851775608,
+  "nesting": 12
+ },
+ "faker:luhn_checksum-original named": {
+  "bits": 184.46193214720714,
+  "bits per token": 1.8084503151686975,
+  "characters": 341,
+  "lines": 8,
+  "gzip": 189,
+  "cyclomatic": 3,
+  "halstead": 355.0,
+  "nesting": 11
+ },
+ "dask:_smooth_chunks-original named": {
+  "bits": 925.5858174143532,
+  "bits per token": 1.9777474731075924,
+  "characters": 1823,
+  "lines": 35,
+  "gzip": 563,
+  "cyclomatic": 14,
+  "halstead": 1685.030710744283,
+  "nesting": 17
+ },
+ "dask:_smooth_chunks-simplified named": {
+  "bits": 843.9378546684572,
+  "bits per token": 2.038497233498689,
+  "characters": 1578,
+  "lines": 36,
+  "gzip": 550,
+  "cyclomatic": 13,
+  "halstead": 1533.2396386513205,
+  "nesting": 14
+ },
+ "sqlglot:_redact-original named": {
+  "bits": 651.0993052593795,
+  "bits per token": 1.8982487033801152,
+  "characters": 1296,
+  "lines": 37,
+  "gzip": 501,
+  "cyclomatic": 16,
+  "halstead": 1500.4574702174925,
+  "nesting": 17
+ },
+ "sqlglot:_redact-simplified named": {
+  "bits": 610.1047170967757,
+  "bits per token": 1.6900407675810962,
+  "characters": 1566,
+  "lines": 41,
+  "gzip": 542,
+  "cyclomatic": 15,
+  "halstead": 1499.569585444085,
+  "nesting": 12
+ },
+ "pexpect:split_command_line-original joined": {
+  "bits": 350.4428783014934,
+  "bits per token": 1.312520143451286,
+  "characters": 1254,
+  "lines": 35,
+  "gzip": 339,
+  "cyclomatic": 15,
+  "halstead": 845.6643550179598,
+  "nesting": 14
+ },
+ "pexpect:split_command_line-simplified joined": {
+  "bits": 283.9998549390973,
+  "bits per token": 1.6228563139376988,
+  "characters": 958,
+  "lines": 27,
+  "gzip": 312,
+  "cyclomatic": 10,
+  "halstead": 494.3506236971284,
+  "nesting": 12
+ },
+ "opt_einsum:can_blas-original joined": {
+  "bits": 752.2359347461318,
+  "bits per token": 1.9743725321420782,
+  "characters": 1291,
+  "lines": 35,
+  "gzip": 462,
+  "cyclomatic": 20,
+  "halstead": 1542.1368443902006,
+  "nesting": 12
+ },
+ "opt_einsum:can_blas-simplified joined": {
+  "bits": 735.2471087562104,
+  "bits per token": 2.0711186162146773,
+  "characters": 1365,
+  "lines": 31,
+  "gzip": 494,
+  "cyclomatic": 16,
+  "halstead": 1378.1218592137275,
+  "nesting": 11
+ },
+ "twisted:stringyString-original joined": {
+  "bits": 573.3509514356521,
+  "bits per token": 1.65230821739381,
+  "characters": 1309,
+  "lines": 36,
+  "gzip": 488,
+  "cyclomatic": 13,
+  "halstead": 1571.645394454165,
+  "nesting": 15
+ },
+ "twisted:stringyString-simplified joined": {
+  "bits": 554.4362719765363,
+  "bits per token": 1.7007247606642217,
+  "characters": 1391,
+  "lines": 34,
+  "gzip": 491,
+  "cyclomatic": 13,
+  "halstead": 1408.3438298105195,
+  "nesting": 13
+ },
+ "opt_einsum:ssa_to_linear-original joined": {
+  "bits": 349.4438049412684,
+  "bits per token": 2.2400243906491566,
+  "characters": 454,
+  "lines": 13,
+  "gzip": 263,
+  "cyclomatic": 5,
+  "halstead": 544.3497074644085,
+  "nesting": 10
+ },
+ "opt_einsum:ssa_to_linear-simplified joined": {
+  "bits": 340.5596159698371,
+  "bits per token": 2.076583024206324,
+  "characters": 595,
+  "lines": 12,
+  "gzip": 300,
+  "cyclomatic": 5,
+  "halstead": 541.7413625699521,
+  "nesting": 10
+ },
+ "xarray:_element_formatter-original joined": {
+  "bits": 1629.6290764251744,
+  "bits per token": 2.4653995104768147,
+  "characters": 2269,
+  "lines": 31,
+  "gzip": 903,
+  "cyclomatic": 8,
+  "halstead": 2169.709248840705,
+  "nesting": 12
+ },
+ "xarray:_element_formatter-simplified joined": {
+  "bits": 621.0070853278295,
+  "bits per token": 2.0839163937175487,
+  "characters": 1095,
+  "lines": 22,
+  "gzip": 488,
+  "cyclomatic": 8,
+  "halstead": 1205.3176425675672,
+  "nesting": 11
+ },
+ "passlib:group_string-original joined": {
+  "bits": 451.66093675791495,
+  "bits per token": 2.8406348223768236,
+  "characters": 505,
+  "lines": 15,
+  "gzip": 271,
+  "cyclomatic": 6,
+  "halstead": 480.97160191646464,
+  "nesting": 10
+ },
+ "coloraide:_pretty_array-original joined": {
+  "bits": 797.6249135346857,
+  "bits per token": 2.6411420977969726,
+  "characters": 924,
+  "lines": 18,
+  "gzip": 437,
+  "cyclomatic": 10,
+  "halstead": 1305.5372826092778,
+  "nesting": 13
+ },
+ "coloraide:_pretty_array-simplified joined": {
+  "bits": 680.8466573242524,
+  "bits per token": 2.1343155402014182,
+  "characters": 1102,
+  "lines": 23,
+  "gzip": 468,
+  "cyclomatic": 8,
+  "halstead": 1320.9794365513235,
+  "nesting": 11
+ },
+ "sqlglot:_alias-original joined": {
+  "bits": 340.4901624961127,
+  "bits per token": 2.2699344166407514,
+  "characters": 565,
+  "lines": 17,
+  "gzip": 306,
+  "cyclomatic": 5,
+  "halstead": 498.2523364294818,
+  "nesting": 12
+ },
+ "falcon:_parse_header_old_stdlib-original joined": {
+  "bits": 476.92703182367876,
+  "bits per token": 1.8065417872109044,
+  "characters": 877,
+  "lines": 24,
+  "gzip": 402,
+  "cyclomatic": 9,
+  "halstead": 1089.105665658527,
+  "nesting": 14
+ },
+ "falcon:_parse_header_old_stdlib-simplified joined": {
+  "bits": 451.0977802555953,
+  "bits per token": 1.804391121022381,
+  "characters": 949,
+  "lines": 25,
+  "gzip": 432,
+  "cyclomatic": 9,
+  "halstead": 968.2597423513471,
+  "nesting": 12
+ },
+ "click:join_options-original joined": {
+  "bits": 371.1132667295133,
+  "bits per token": 2.348818143857679,
+  "characters": 549,
+  "lines": 17,
+  "gzip": 290,
+  "cyclomatic": 6,
+  "halstead": 556.28031642502,
+  "nesting": 9
+ },
+ "click:join_options-simplified joined": {
+  "bits": 326.3614987968795,
+  "bits per token": 2.3146205588431172,
+  "characters": 586,
+  "lines": 14,
+  "gzip": 257,
+  "cyclomatic": 4,
+  "halstead": 435.5779836158176,
+  "nesting": 10
+ },
+ "rfc3986:remove_dot_segments-original joined": {
+  "bits": 306.19689896229625,
+  "bits per token": 2.6625817301069237,
+  "characters": 490,
+  "lines": 15,
+  "gzip": 257,
+  "cyclomatic": 9,
+  "halstead": 383.37395307124245,
+  "nesting": 11
+ },
+ "mistune:_clean_list_item_text-original joined": {
+  "bits": 594.7760822873305,
+  "bits per token": 1.3187939740295576,
+  "characters": 1789,
+  "lines": 56,
+  "gzip": 534,
+  "cyclomatic": 20,
+  "halstead": 1801.6016316605983,
+  "nesting": 10
+ },
+ "pychord:notes_to_positions-original joined": {
+  "bits": 338.1738286095096,
+  "bits per token": 1.3746903602012586,
+  "characters": 812,
+  "lines": 23,
+  "gzip": 392,
+  "cyclomatic": 6,
+  "halstead": 777.0463900549892,
+  "nesting": 11
+ },
+ "pychord:notes_to_positions-simplified joined": {
+  "bits": 334.7599097002673,
+  "bits per token": 1.2085195296038531,
+  "characters": 953,
+  "lines": 25,
+  "gzip": 424,
+  "cyclomatic": 7,
+  "halstead": 797.8623055918413,
+  "nesting": 9
+ },
+ "xarray:align_nd_chunks-original joined": {
+  "bits": 1276.5208467730006,
+  "bits per token": 1.969939578353396,
+  "characters": 2890,
+  "lines": 47,
+  "gzip": 841,
+  "cyclomatic": 16,
+  "halstead": 2167.136771485121,
+  "nesting": 12
+ },
+ "xarray:align_nd_chunks-simplified joined": {
+  "bits": 1065.0739286370222,
+  "bits per token": 2.084293402420787,
+  "characters": 2118,
+  "lines": 37,
+  "gzip": 765,
+  "cyclomatic": 16,
+  "halstead": 1747.0379946385565,
+  "nesting": 10
+ },
+ "opt_einsum:convert_to_valid_einsum_chars-simplified joined": {
+  "bits": 457.44276783868463,
+  "bits per token": 2.675103905489384,
+  "characters": 600,
+  "lines": 14,
+  "gzip": 339,
+  "cyclomatic": 5,
+  "halstead": 480.42998244008214,
+  "nesting": 9
+ },
+ "jc:_unquoted_problem-original joined": {
+  "bits": 427.2311451681547,
+  "bits per token": 2.024792157195046,
+  "characters": 957,
+  "lines": 26,
+  "gzip": 336,
+  "cyclomatic": 17,
+  "halstead": 616.1184805310796,
+  "nesting": 13
+ },
+ "jc:_unquoted_problem-simplified joined": {
+  "bits": 536.0885353897816,
+  "bits per token": 2.425739979139283,
+  "characters": 989,
+  "lines": 25,
+  "gzip": 370,
+  "cyclomatic": 16,
+  "halstead": 631.5631060779126,
+  "nesting": 12
+ },
+ "dask:_validate_normalize_axes-original joined": {
+  "bits": 1361.750418392036,
+  "bits per token": 1.6406631546891999,
+  "characters": 3147,
+  "lines": 51,
+  "gzip": 928,
+  "cyclomatic": 41,
+  "halstead": 2620.8501433392917,
+  "nesting": 12
+ },
+ "dask:_validate_normalize_axes-simplified joined": {
+  "bits": 1328.022490724691,
+  "bits per token": 1.6895960441789961,
+  "characters": 3090,
+  "lines": 48,
+  "gzip": 946,
+  "cyclomatic": 36,
+  "halstead": 2441.351503474332,
+  "nesting": 10
+ },
+ "twisted:unparseEndpoint-simplified joined": {
+  "bits": 318.95883717304076,
+  "bits per token": 2.380289829649558,
+  "characters": 613,
+  "lines": 12,
+  "gzip": 290,
+  "cyclomatic": 3,
+  "halstead": 460.12332512836576,
+  "nesting": 9
+ },
+ "faker:company_id_checksum-original joined": {
+  "bits": 289.90287187497097,
+  "bits per token": 1.3546863171727614,
+  "characters": 476,
+  "lines": 12,
+  "gzip": 246,
+  "cyclomatic": 5,
+  "halstead": 704.2666788042113,
+  "nesting": 10
+ },
+ "deepdiff:stringify_path-original joined": {
+  "bits": 752.9309537865211,
+  "bits per token": 2.051582980344744,
+  "characters": 1455,
+  "lines": 40,
+  "gzip": 587,
+  "cyclomatic": 18,
+  "halstead": 1420.5915846055816,
+  "nesting": 11
+ },
+ "deepdiff:stringify_path-simplified joined": {
+  "bits": 733.7252961924798,
+  "bits per token": 2.032480044854515,
+  "characters": 1452,
+  "lines": 40,
+  "gzip": 599,
+  "cyclomatic": 14,
+  "halstead": 1337.766856034419,
+  "nesting": 10
+ },
+ "mistune:_build_list_item_source-original joined": {
+  "bits": 743.6762508955156,
+  "bits per token": 1.3620444155595524,
+  "characters": 2136,
+  "lines": 67,
+  "gzip": 639,
+  "cyclomatic": 23,
+  "halstead": 2212.2482476851937,
+  "nesting": 10
+ },
+ "chempy:roman-original joined": {
+  "bits": 152.43569163433835,
+  "bits per token": 1.209807076463003,
+  "characters": 295,
+  "lines": 8,
+  "gzip": 200,
+  "cyclomatic": 2,
+  "halstead": 322.4095353505972,
+  "nesting": 7
+ },
+ "chempy:roman-simplified joined": {
+  "bits": 111.72270373667361,
+  "bits per token": 0.7758521092824556,
+  "characters": 342,
+  "lines": 7,
+  "gzip": 207,
+  "cyclomatic": 2,
+  "halstead": 418.8721875540867,
+  "nesting": 7
+ },
+ "jc:unescape_backslashes-original joined": {
+  "bits": 568.5895030534799,
+  "bits per token": 1.524368640894048,
+  "characters": 1471,
+  "lines": 33,
+  "gzip": 496,
+  "cyclomatic": 17,
+  "halstead": 1446.8697034240106,
+  "nesting": 13
+ },
+ "jc:unescape_backslashes-simplified joined": {
+  "bits": 779.4554445327868,
+  "bits per token": 1.76347385640902,
+  "characters": 1776,
+  "lines": 44,
+  "gzip": 598,
+  "cyclomatic": 15,
+  "halstead": 1533.2396386513205,
+  "nesting": 11
+ },
+ "mistune:_parse_link_href-original joined": {
+  "bits": 787.2845901100964,
+  "bits per token": 1.2822224594626976,
+  "characters": 2134,
+  "lines": 63,
+  "gzip": 619,
+  "cyclomatic": 33,
+  "halstead": 2537.828069140807,
+  "nesting": 10
+ },
+ "mistune:_parse_link_href-simplified joined": {
+  "bits": 844.4838844504734,
+  "bits per token": 1.2873229945891362,
+  "characters": 2292,
+  "lines": 65,
+  "gzip": 657,
+  "cyclomatic": 29,
+  "halstead": 2415.4773592296615,
+  "nesting": 10
+ },
+ "mistune:_strip_continuation_indent-original joined": {
+  "bits": 421.26188877033593,
+  "bits per token": 1.4280064026113082,
+  "characters": 1163,
+  "lines": 36,
+  "gzip": 390,
+  "cyclomatic": 14,
+  "halstead": 1252.0802952376914,
+  "nesting": 10
+ },
+ "mistune:_strip_continuation_indent-simplified joined": {
+  "bits": 415.4701074613179,
+  "bits per token": 2.3081672636739885,
+  "characters": 684,
+  "lines": 17,
+  "gzip": 339,
+  "cyclomatic": 6,
+  "halstead": 735.9083149081764,
+  "nesting": 10
+ },
+ "coloraide:trace-original joined": {
+  "bits": 956.9654747047606,
+  "bits per token": 1.647100644930741,
+  "characters": 1992,
+  "lines": 58,
+  "gzip": 774,
+  "cyclomatic": 27,
+  "halstead": 2647.154925289905,
+  "nesting": 13
+ },
+ "dask:expand_tuple-simplified joined": {
+  "bits": 255.241185730615,
+  "bits per token": 1.9633937363893461,
+  "characters": 507,
+  "lines": 15,
+  "gzip": 237,
+  "cyclomatic": 5,
+  "halstead": 410.3426413555973,
+  "nesting": 9
+ },
+ "pdfminer_six:get_bound-original joined": {
+  "bits": 247.413107821602,
+  "bits per token": 1.4904404085638676,
+  "characters": 313,
+  "lines": 8,
+  "gzip": 194,
+  "cyclomatic": 2,
+  "halstead": 433.817894264827,
+  "nesting": 8
+ },
+ "pdfminer_six:get_bound-simplified joined": {
+  "bits": 208.89060103422256,
+  "bits per token": 1.3390423143219394,
+  "characters": 336,
+  "lines": 8,
+  "gzip": 193,
+  "cyclomatic": 2,
+  "halstead": 390.0,
+  "nesting": 8
+ },
+ "prompt_toolkit:_get_closest_ansi_color-original joined": {
+  "bits": 561.2364219640931,
+  "bits per token": 1.0855636788473755,
+  "characters": 1133,
+  "lines": 13,
+  "gzip": 480,
+  "cyclomatic": 6,
+  "halstead": 1333.1543622338243,
+  "nesting": 11
+ },
+ "prompt_toolkit:_get_closest_ansi_color-simplified joined": {
+  "bits": 566.9730728585158,
+  "bits per token": 1.100918588074788,
+  "characters": 1176,
+  "lines": 12,
+  "gzip": 484,
+  "cyclomatic": 5,
+  "halstead": 1317.7958486431678,
+  "nesting": 10
+ },
+ "coloraide:_cross_pad-original joined": {
+  "bits": 452.1133199227445,
+  "bits per token": 2.0834715203813112,
+  "characters": 720,
+  "lines": 23,
+  "gzip": 352,
+  "cyclomatic": 9,
+  "halstead": 868.9880128266838,
+  "nesting": 12
+ },
+ "coloraide:_cross_pad-simplified joined": {
+  "bits": 324.2983673999051,
+  "bits per token": 2.2999884212759225,
+  "characters": 535,
+  "lines": 15,
+  "gzip": 292,
+  "cyclomatic": 7,
+  "halstead": 516.2341910549894,
+  "nesting": 11
+ },
+ "jc:normalize_key-original joined": {
+  "bits": 277.95469503021616,
+  "bits per token": 2.316289125251801,
+  "characters": 464,
+  "lines": 12,
+  "gzip": 271,
+  "cyclomatic": 4,
+  "halstead": 294.3224868300616,
+  "nesting": 10
+ },
+ "dynaconf:skip_comments_and_array_ws-original joined": {
+  "bits": 1256.7363038313224,
+  "bits per token": 2.236185594005912,
+  "characters": 1790,
+  "lines": 61,
+  "gzip": 741,
+  "cyclomatic": 14,
+  "halstead": 2017.8471329764589,
+  "nesting": 11
+ },
+ "dynaconf:skip_comments_and_array_ws-simplified joined": {
+  "bits": 552.4693848227072,
+  "bits per token": 1.6345248071677727,
+  "characters": 1189,
+  "lines": 34,
+  "gzip": 539,
+  "cyclomatic": 10,
+  "halstead": 1196.9654502798085,
+  "nesting": 10
+ },
+ "black:_toggle_fexpr_quotes-original joined": {
+  "bits": 562.9261061054003,
+  "bits per token": 1.6222654354622488,
+  "characters": 1367,
+  "lines": 41,
+  "gzip": 454,
+  "cyclomatic": 17,
+  "halstead": 1463.4534403585162,
+  "nesting": 14
+ },
+ "black:_toggle_fexpr_quotes-simplified joined": {
+  "bits": 588.8346072790015,
+  "bits per token": 1.7629778661047948,
+  "characters": 1483,
+  "lines": 37,
+  "gzip": 516,
+  "cyclomatic": 15,
+  "halstead": 1305.4228216294825,
+  "nesting": 12
+ },
+ "dnspython:_generate_nibbles-original joined": {
+  "bits": 243.98855625695282,
+  "bits per token": 1.648571326060492,
+  "characters": 457,
+  "lines": 14,
+  "gzip": 244,
+  "cyclomatic": 9,
+  "halstead": 455.39192039253714,
+  "nesting": 8
+ },
+ "opt_einsum:_tree_to_sequence-original joined": {
+  "bits": 394.2415596588818,
+  "bits per token": 2.227353444400462,
+  "characters": 519,
+  "lines": 15,
+  "gzip": 270,
+  "cyclomatic": 11,
+  "halstead": 724.924608715517,
+  "nesting": 12
+ },
+ "opt_einsum:_tree_to_sequence-simplified joined": {
+  "bits": 364.8747377831693,
+  "bits per token": 1.9512018063271084,
+  "characters": 817,
+  "lines": 19,
+  "gzip": 336,
+  "cyclomatic": 9,
+  "halstead": 679.3981205950126,
+  "nesting": 12
+ },
+ "coverage:format_lines-original joined": {
+  "bits": 658.0185002620025,
+  "bits per token": 1.7832479681897087,
+  "characters": 1264,
+  "lines": 34,
+  "gzip": 495,
+  "cyclomatic": 16,
+  "halstead": 1348.4422637278926,
+  "nesting": 13
+ },
+ "coverage:format_lines-simplified joined": {
+  "bits": 549.9204093163513,
+  "bits per token": 1.6868724212158015,
+  "characters": 1239,
+  "lines": 30,
+  "gzip": 471,
+  "cyclomatic": 16,
+  "halstead": 1216.5182982317478,
+  "nesting": 13
+ },
+ "dask:_get_coord_mapping-original joined": {
+  "bits": 883.4433427433858,
+  "bits per token": 2.2422419866583394,
+  "characters": 1451,
+  "lines": 31,
+  "gzip": 548,
+  "cyclomatic": 13,
+  "halstead": 1563.7822609352113,
+  "nesting": 12
+ },
+ "dask:_get_coord_mapping-simplified joined": {
+  "bits": 844.1441678081546,
+  "bits per token": 2.1103604195203864,
+  "characters": 1726,
+  "lines": 35,
+  "gzip": 556,
+  "cyclomatic": 12,
+  "halstead": 1522.588386804901,
+  "nesting": 10
+ },
+ "coloraide:diag-original joined": {
+  "bits": 945.5141873831561,
+  "bits per token": 1.650112019865892,
+  "characters": 1953,
+  "lines": 56,
+  "gzip": 755,
+  "cyclomatic": 27,
+  "halstead": 2609.1243656321044,
+  "nesting": 13
+ },
+ "coloraide:diag-simplified joined": {
+  "bits": 620.1926195209019,
+  "bits per token": 1.4490481764507053,
+  "characters": 1518,
+  "lines": 33,
+  "gzip": 614,
+  "cyclomatic": 17,
+  "halstead": 1733.5397057487035,
+  "nesting": 10
+ },
+ "url_normalize:_remove_relative_dot_segments-original joined": {
+  "bits": 323.7396576810062,
+  "bits per token": 2.3290622854748646,
+  "characters": 626,
+  "lines": 19,
+  "gzip": 287,
+  "cyclomatic": 9,
+  "halstead": 507.3986130107759,
+  "nesting": 10
+ },
+ "url_normalize:_remove_relative_dot_segments-simplified joined": {
+  "bits": 308.6956170104863,
+  "bits per token": 1.7947419593632923,
+  "characters": 703,
+  "lines": 20,
+  "gzip": 294,
+  "cyclomatic": 9,
+  "halstead": 482.80933123680984,
+  "nesting": 10
+ },
+ "falcon:parse_header-original joined": {
+  "bits": 609.4417501190625,
+  "bits per token": 1.688204293958622,
+  "characters": 1322,
+  "lines": 36,
+  "gzip": 520,
+  "cyclomatic": 14,
+  "halstead": 1545.7158537536563,
+  "nesting": 14
+ },
+ "xarray:dim_summary_limited-original joined": {
+  "bits": 1685.3082202421585,
+  "bits per token": 2.4144816908913445,
+  "characters": 2430,
+  "lines": 34,
+  "gzip": 946,
+  "cyclomatic": 9,
+  "halstead": 2390.8284940993294,
+  "nesting": 12
+ },
+ "xarray:dim_summary_limited-simplified joined": {
+  "bits": 622.621707985133,
+  "bits per token": 2.2640789381277564,
+  "characters": 987,
+  "lines": 20,
+  "gzip": 469,
+  "cyclomatic": 9,
+  "halstead": 1207.4687543381583,
+  "nesting": 11
+ },
+ "sqlglot:flatten_schema-original joined": {
+  "bits": 307.9543029922072,
+  "bits per token": 1.8222148106047764,
+  "characters": 629,
+  "lines": 16,
+  "gzip": 319,
+  "cyclomatic": 9,
+  "halstead": 680.6910410365795,
+  "nesting": 12
+ },
+ "sqlglot:flatten_schema-simplified joined": {
+  "bits": 336.9118226692007,
+  "bits per token": 1.8613912854651973,
+  "characters": 688,
+  "lines": 18,
+  "gzip": 325,
+  "cyclomatic": 9,
+  "halstead": 673.765181293825,
+  "nesting": 11
+ },
+ "twisted:greedyWrap-original joined": {
+  "bits": 508.0111486233987,
+  "bits per token": 2.0905808585325047,
+  "characters": 910,
+  "lines": 25,
+  "gzip": 361,
+  "cyclomatic": 7,
+  "halstead": 792.2346541865063,
+  "nesting": 10
+ },
+ "faker:luhn_checksum-original joined": {
+  "bits": 186.69428346574088,
+  "bits per token": 1.812565858890688,
+  "characters": 347,
+  "lines": 8,
+  "gzip": 192,
+  "cyclomatic": 3,
+  "halstead": 365.0,
+  "nesting": 11
+ },
+ "faker:luhn_checksum-simplified joined": {
+  "bits": 196.83512902910863,
+  "bits per token": 1.6968545605957641,
+  "characters": 428,
+  "lines": 11,
+  "gzip": 241,
+  "cyclomatic": 4,
+  "halstead": 372.60285345449455,
+  "nesting": 10
+ },
+ "dask:_smooth_chunks-original joined": {
+  "bits": 910.1710647002456,
+  "bits per token": 1.8651046407791918,
+  "characters": 1923,
+  "lines": 38,
+  "gzip": 576,
+  "cyclomatic": 14,
+  "halstead": 1734.5870937954255,
+  "nesting": 11
+ },
+ "dask:_smooth_chunks-simplified joined": {
+  "bits": 814.3974761566612,
+  "bits per token": 1.9027978414875262,
+  "characters": 1643,
+  "lines": 40,
+  "gzip": 550,
+  "cyclomatic": 13,
+  "halstead": 1576.6528758838379,
+  "nesting": 11
+ },
+ "sqlglot:_redact-original joined": {
+  "bits": 618.6509065006745,
+  "bits per token": 1.7931910333352885,
+  "characters": 1320,
+  "lines": 37,
+  "gzip": 499,
+  "cyclomatic": 16,
+  "halstead": 1518.268758416099,
+  "nesting": 17
+ },
+ "sqlglot:_redact-simplified joined": {
+  "bits": 596.2732394182334,
+  "bits per token": 1.6471636448017497,
+  "characters": 1567,
+  "lines": 39,
+  "gzip": 538,
+  "cyclomatic": 15,
+  "halstead": 1518.0,
+  "nesting": 12
+ },
+ "coverage:_line_ranges-original joined": {
+  "bits": 300.39338430890575,
+  "bits per token": 1.5727402319837998,
+  "characters": 587,
+  "lines": 17,
+  "gzip": 265,
+  "cyclomatic": 7,
+  "halstead": 537.2002107155076,
+  "nesting": 10
+ },
+ "coverage:_line_ranges-simplified joined": {
+  "bits": 318.67076485698436,
+  "bits per token": 1.5775780438464573,
+  "characters": 733,
+  "lines": 18,
+  "gzip": 295,
+  "cyclomatic": 7,
+  "halstead": 523.0547900095398,
+  "nesting": 10
+ },
+ "pexpect:split_command_line-original branched": {
+  "bits": 396.358712870284,
+  "bits per token": 1.5362740808925737,
+  "characters": 985,
+  "lines": 14,
+  "gzip": 326,
+  "cyclomatic": 15,
+  "halstead": 883.4400637513022,
+  "nesting": 15
+ },
+ "pexpect:split_command_line-simplified branched": {
+  "bits": 372.7462488787618,
+  "bits per token": 2.070812493770899,
+  "characters": 840,
+  "lines": 11,
+  "gzip": 305,
+  "cyclomatic": 10,
+  "halstead": 559.6209125375373,
+  "nesting": 14
+ },
+ "pypinyin:_remove_dup_and_empty-original branched": {
+  "bits": 273.7134102393703,
+  "bits per token": 2.073586441207351,
+  "characters": 528,
+  "lines": 14,
+  "gzip": 245,
+  "cyclomatic": 7,
+  "halstead": 348.0631942357333,
+  "nesting": 9
+ },
+ "pypinyin:_remove_dup_and_empty-simplified branched": {
+  "bits": 249.88107262009538,
+  "bits per token": 2.9055938676755275,
+  "characters": 381,
+  "lines": 9,
+  "gzip": 204,
+  "cyclomatic": 6,
+  "halstead": 222.90509710918678,
+  "nesting": 10
+ },
+ "twisted:stringyString-original branched": {
+  "bits": 649.541258014904,
+  "bits per token": 1.8505448946293561,
+  "characters": 1223,
+  "lines": 27,
+  "gzip": 493,
+  "cyclomatic": 13,
+  "halstead": 1608.0,
+  "nesting": 15
+ },
+ "twisted:stringyString-simplified branched": {
+  "bits": 586.64560109193,
+  "bits per token": 1.7564239553650598,
+  "characters": 1367,
+  "lines": 30,
+  "gzip": 501,
+  "cyclomatic": 13,
+  "halstead": 1478.2629185403168,
+  "nesting": 13
+ },
+ "xarray:_element_formatter-original branched": {
+  "bits": 1673.5591360174874,
+  "bits per token": 2.4978494567425185,
+  "characters": 2287,
+  "lines": 30,
+  "gzip": 923,
+  "cyclomatic": 8,
+  "halstead": 2187.2562653838954,
+  "nesting": 14
+ },
+ "xarray:_element_formatter-simplified branched": {
+  "bits": 682.0066514112367,
+  "bits per token": 2.228779906572669,
+  "characters": 1111,
+  "lines": 21,
+  "gzip": 492,
+  "cyclomatic": 8,
+  "halstead": 1209.4878424420774,
+  "nesting": 12
+ },
+ "passlib:group_string-original branched": {
+  "bits": 481.4835319204708,
+  "bits per token": 2.953886698898594,
+  "characters": 513,
+  "lines": 15,
+  "gzip": 285,
+  "cyclomatic": 6,
+  "halstead": 490.70088547286724,
+  "nesting": 10
+ },
+ "virtualenv:_prompt_literal-original branched": {
+  "bits": 375.03629831286815,
+  "bits per token": 2.9299710805692825,
+  "characters": 469,
+  "lines": 7,
+  "gzip": 223,
+  "cyclomatic": 10,
+  "halstead": 423.72910602611006,
+  "nesting": 13
+ },
+ "virtualenv:_prompt_literal-simplified branched": {
+  "bits": 374.08248528290545,
+  "bits per token": 3.5969469738740907,
+  "characters": 351,
+  "lines": 6,
+  "gzip": 231,
+  "cyclomatic": 3,
+  "halstead": 264.54806774501765,
+  "nesting": 9
+ },
+ "coloraide:_pretty_array-original branched": {
+  "bits": 779.7732354509124,
+  "bits per token": 2.5735090278908,
+  "characters": 952,
+  "lines": 21,
+  "gzip": 444,
+  "cyclomatic": 10,
+  "halstead": 1291.4468950959833,
+  "nesting": 13
+ },
+ "coloraide:_pretty_array-simplified branched": {
+  "bits": 750.6198591793939,
+  "bits per token": 2.3456870599356057,
+  "characters": 1104,
+  "lines": 20,
+  "gzip": 481,
+  "cyclomatic": 8,
+  "halstead": 1328.3453778130113,
+  "nesting": 11
+ },
+ "sqlglot:_alias-original branched": {
+  "bits": 337.1039149074636,
+  "bits per token": 2.232476257665322,
+  "characters": 536,
+  "lines": 15,
+  "gzip": 301,
+  "cyclomatic": 5,
+  "halstead": 517.662472586761,
+  "nesting": 11
+ },
+ "falcon:_parse_header_old_stdlib-original branched": {
+  "bits": 519.335476976275,
+  "bits per token": 1.9450766927950374,
+  "characters": 875,
+  "lines": 23,
+  "gzip": 419,
+  "cyclomatic": 9,
+  "halstead": 1110.6932879175495,
+  "nesting": 14
+ },
+ "click:join_options-original branched": {
+  "bits": 371.6941663379572,
+  "bits per token": 2.3230885396122325,
+  "characters": 551,
+  "lines": 17,
+  "gzip": 297,
+  "cyclomatic": 6,
+  "halstead": 567.9005124895169,
+  "nesting": 9
+ },
+ "rfc3986:remove_dot_segments-original branched": {
+  "bits": 305.6062472496178,
+  "bits per token": 2.5049692397509657,
+  "characters": 489,
+  "lines": 12,
+  "gzip": 262,
+  "cyclomatic": 9,
+  "halstead": 400.08407532170736,
+  "nesting": 11
+ },
+ "rfc3986:remove_dot_segments-simplified branched": {
+  "bits": 361.34645729040926,
+  "bits per token": 2.581046123502923,
+  "characters": 563,
+  "lines": 9,
+  "gzip": 269,
+  "cyclomatic": 9,
+  "halstead": 418.68471190675166,
+  "nesting": 10
+ },
+ "mistune:_clean_list_item_text-original branched": {
+  "bits": 566.2939501745459,
+  "bits per token": 1.2612337420368505,
+  "characters": 1765,
+  "lines": 57,
+  "gzip": 525,
+  "cyclomatic": 20,
+  "halstead": 1789.787850469381,
+  "nesting": 10
+ },
+ "mistune:_clean_list_item_text-simplified branched": {
+  "bits": 409.2355409952497,
+  "bits per token": 2.923111007108927,
+  "characters": 568,
+  "lines": 10,
+  "gzip": 296,
+  "cyclomatic": 5,
+  "halstead": 458.4318961753476,
+  "nesting": 12
+ },
+ "pychord:notes_to_positions-original branched": {
+  "bits": 383.11658809144086,
+  "bits per token": 1.4965491722321909,
+  "characters": 816,
+  "lines": 20,
+  "gzip": 399,
+  "cyclomatic": 6,
+  "halstead": 809.770698212615,
+  "nesting": 13
+ },
+ "pychord:notes_to_positions-simplified branched": {
+  "bits": 343.71394839345066,
+  "bits per token": 1.2231813110087213,
+  "characters": 947,
+  "lines": 24,
+  "gzip": 423,
+  "cyclomatic": 7,
+  "halstead": 812.9100695959887,
+  "nesting": 9
+ },
+ "pypinyin:get_initials-original branched": {
+  "bits": 274.5776051737602,
+  "bits per token": 1.8428027192869814,
+  "characters": 409,
+  "lines": 9,
+  "gzip": 231,
+  "cyclomatic": 4,
+  "halstead": 336.9372793194778,
+  "nesting": 8
+ },
+ "pypinyin:get_initials-simplified branched": {
+  "bits": 281.2819677040925,
+  "bits per token": 2.0682497625300917,
+  "characters": 403,
+  "lines": 8,
+  "gzip": 229,
+  "cyclomatic": 4,
+  "halstead": 318.52747958712115,
+  "nesting": 8
+ },
+ "xarray:align_nd_chunks-original branched": {
+  "bits": 1270.7013281020513,
+  "bits per token": 1.9459438408913496,
+  "characters": 2911,
+  "lines": 49,
+  "gzip": 841,
+  "cyclomatic": 16,
+  "halstead": 2189.309974543667,
+  "nesting": 12
+ },
+ "xarray:align_nd_chunks-simplified branched": {
+  "bits": 1079.0886517662668,
+  "bits per token": 2.0872120923912316,
+  "characters": 2125,
+  "lines": 36,
+  "gzip": 774,
+  "cyclomatic": 16,
+  "halstead": 1783.1083254168282,
+  "nesting": 11
+ },
+ "dnspython:_escapify-original branched": {
+  "bits": 539.5056903245824,
+  "bits per token": 2.5813669393520686,
+  "characters": 593,
+  "lines": 13,
+  "gzip": 303,
+  "cyclomatic": 10,
+  "halstead": 683.7093590924643,
+  "nesting": 13
+ },
+ "jc:_unquoted_problem-original branched": {
+  "bits": 480.3300539121624,
+  "bits per token": 2.265707801472464,
+  "characters": 913,
+  "lines": 23,
+  "gzip": 339,
+  "cyclomatic": 17,
+  "halstead": 629.4467115454433,
+  "nesting": 13
+ },
+ "dask:_validate_normalize_axes-original branched": {
+  "bits": 1318.9831486366797,
+  "bits per token": 1.5949010261628533,
+  "characters": 3125,
+  "lines": 51,
+  "gzip": 923,
+  "cyclomatic": 41,
+  "halstead": 2608.6221110080446,
+  "nesting": 13
+ },
+ "dask:_validate_normalize_axes-simplified branched": {
+  "bits": 1285.9667943717652,
+  "bits per token": 1.6298691943875352,
+  "characters": 3102,
+  "lines": 51,
+  "gzip": 941,
+  "cyclomatic": 36,
+  "halstead": 2427.9530580272985,
+  "nesting": 10
+ },
+ "pypinyin:to_initials-original branched": {
+  "bits": 299.80427356077905,
+  "bits per token": 1.7845492473855895,
+  "characters": 487,
+  "lines": 11,
+  "gzip": 247,
+  "cyclomatic": 4,
+  "halstead": 390.9473750504809,
+  "nesting": 8
+ },
+ "deepdiff:stringify_path-original branched": {
+  "bits": 804.2802954060522,
+  "bits per token": 2.185544280994707,
+  "characters": 1409,
+  "lines": 32,
+  "gzip": 586,
+  "cyclomatic": 18,
+  "halstead": 1431.4226003346164,
+  "nesting": 12
+ },
+ "deepdiff:stringify_path-simplified branched": {
+  "bits": 778.1869225138021,
+  "bits per token": 2.173706487468721,
+  "characters": 1407,
+  "lines": 36,
+  "gzip": 595,
+  "cyclomatic": 14,
+  "halstead": 1352.94436629103,
+  "nesting": 11
+ },
+ "wasabi:_get_max_widths-original branched": {
+  "bits": 349.8981253186773,
+  "bits per token": 2.2720657488225795,
+  "characters": 497,
+  "lines": 7,
+  "gzip": 265,
+  "cyclomatic": 6,
+  "halstead": 482.17968041562756,
+  "nesting": 10
+ },
+ "wasabi:_get_max_widths-simplified branched": {
+  "bits": 338.86521537631256,
+  "bits per token": 2.1722129190789268,
+  "characters": 517,
+  "lines": 8,
+  "gzip": 272,
+  "cyclomatic": 6,
+  "halstead": 490.70088547286724,
+  "nesting": 9
+ },
+ "mistune:_build_list_item_source-original branched": {
+  "bits": 714.7465016011223,
+  "bits per token": 1.3138722455902982,
+  "characters": 2112,
+  "lines": 68,
+  "gzip": 627,
+  "cyclomatic": 23,
+  "halstead": 2200.159459446477,
+  "nesting": 10
+ },
+ "mistune:_build_list_item_source-simplified branched": {
+  "bits": 504.9477991496752,
+  "bits per token": 2.416018177749642,
+  "characters": 801,
+  "lines": 16,
+  "gzip": 366,
+  "cyclomatic": 6,
+  "halstead": 742.8000125959138,
+  "nesting": 11
+ },
+ "jc:unescape_backslashes-original branched": {
+  "bits": 602.0504916329065,
+  "bits per token": 1.5843433990339646,
+  "characters": 1408,
+  "lines": 30,
+  "gzip": 492,
+  "cyclomatic": 17,
+  "halstead": 1512.0,
+  "nesting": 15
+ },
+ "jc:unescape_backslashes-simplified branched": {
+  "bits": 858.3707928253193,
+  "bits per token": 1.9464190313499303,
+  "characters": 1658,
+  "lines": 33,
+  "gzip": 593,
+  "cyclomatic": 15,
+  "halstead": 1555.8860212346847,
+  "nesting": 12
+ },
+ "mistune:_parse_link_href-original branched": {
+  "bits": 810.9202015905635,
+  "bits per token": 1.3121686109879667,
+  "characters": 2122,
+  "lines": 61,
+  "gzip": 623,
+  "cyclomatic": 33,
+  "halstead": 2572.5021191747987,
+  "nesting": 11
+ },
+ "mistune:_parse_link_href-simplified branched": {
+  "bits": 882.7612127707829,
+  "bits per token": 1.3294596577873237,
+  "characters": 2300,
+  "lines": 63,
+  "gzip": 675,
+  "cyclomatic": 29,
+  "halstead": 2455.435512783329,
+  "nesting": 12
+ },
+ "mistune:_strip_continuation_indent-simplified branched": {
+  "bits": 417.9652372634804,
+  "bits per token": 2.247124931524088,
+  "characters": 682,
+  "lines": 17,
+  "gzip": 331,
+  "cyclomatic": 6,
+  "halstead": 749.8694949764811,
+  "nesting": 11
+ },
+ "coloraide:trace-original branched": {
+  "bits": 941.9179173329959,
+  "bits per token": 1.6046301828500782,
+  "characters": 2025,
+  "lines": 60,
+  "gzip": 782,
+  "cyclomatic": 27,
+  "halstead": 2653.1649625592254,
+  "nesting": 13
+ },
+ "dask:expand_tuple-original branched": {
+  "bits": 235.69424851592404,
+  "bits per token": 1.9974088857281698,
+  "characters": 389,
+  "lines": 14,
+  "gzip": 217,
+  "cyclomatic": 5,
+  "halstead": 408.42407511394265,
+  "nesting": 9
+ },
+ "dask:expand_tuple-simplified branched": {
+  "bits": 251.63204862644776,
+  "bits per token": 1.9208553330263187,
+  "characters": 510,
+  "lines": 15,
+  "gzip": 246,
+  "cyclomatic": 5,
+  "halstead": 416.756269250316,
+  "nesting": 9
+ },
+ "prompt_toolkit:_get_closest_ansi_color-original branched": {
+  "bits": 584.2992283715619,
+  "bits per token": 1.1193471807884328,
+  "characters": 1131,
+  "lines": 11,
+  "gzip": 486,
+  "cyclomatic": 6,
+  "halstead": 1354.5715467448376,
+  "nesting": 13
+ },
+ "prompt_toolkit:_get_closest_ansi_color-simplified branched": {
+  "bits": 577.8665406434221,
+  "bits per token": 1.1049073434864667,
+  "characters": 1200,
+  "lines": 12,
+  "gzip": 493,
+  "cyclomatic": 5,
+  "halstead": 1334.495124932516,
+  "nesting": 10
+ },
+ "coloraide:_cross_pad-original branched": {
+  "bits": 465.7300751978927,
+  "bits per token": 2.1073759058728174,
+  "characters": 730,
+  "lines": 25,
+  "gzip": 355,
+  "cyclomatic": 9,
+  "halstead": 884.548036169273,
+  "nesting": 12
+ },
+ "coloraide:_cross_pad-simplified branched": {
+  "bits": 327.3281018326216,
+  "bits per token": 2.289007705123228,
+  "characters": 537,
+  "lines": 15,
+  "gzip": 296,
+  "cyclomatic": 7,
+  "halstead": 516.2341910549894,
+  "nesting": 11
+ },
+ "jc:normalize_key-original branched": {
+  "bits": 290.80193663578865,
+  "bits per token": 2.271890129967099,
+  "characters": 480,
+  "lines": 12,
+  "gzip": 280,
+  "cyclomatic": 4,
+  "halstead": 307.60221301187687,
+  "nesting": 9
+ },
+ "dynaconf:skip_comments_and_array_ws-original branched": {
+  "bits": 1242.6789922942792,
+  "bits per token": 2.2072451017660377,
+  "characters": 1788,
+  "lines": 63,
+  "gzip": 752,
+  "cyclomatic": 14,
+  "halstead": 2016.6413142006518,
+  "nesting": 11
+ },
+ "dynaconf:skip_comments_and_array_ws-simplified branched": {
+  "bits": 581.1773342836582,
+  "bits per token": 1.7093451008342888,
+  "characters": 1195,
+  "lines": 34,
+  "gzip": 545,
+  "cyclomatic": 10,
+  "halstead": 1200.8259644227235,
+  "nesting": 10
+ },
+ "black:_toggle_fexpr_quotes-original branched": {
+  "bits": 565.242836240031,
+  "bits per token": 1.6012544935978215,
+  "characters": 1348,
+  "lines": 41,
+  "gzip": 457,
+  "cyclomatic": 17,
+  "halstead": 1469.888283569515,
+  "nesting": 14
+ },
+ "black:_toggle_fexpr_quotes-simplified branched": {
+  "bits": 589.5088453117216,
+  "bits per token": 1.74928440745318,
+  "characters": 1457,
+  "lines": 38,
+  "gzip": 519,
+  "cyclomatic": 15,
+  "halstead": 1315.8773845954993,
+  "nesting": 12
+ },
+ "dnspython:_generate_nibbles-original branched": {
+  "bits": 283.32453823119096,
+  "bits per token": 1.738187351111601,
+  "characters": 472,
+  "lines": 11,
+  "gzip": 256,
+  "cyclomatic": 9,
+  "halstead": 510.0688869419972,
+  "nesting": 11
+ },
+ "dnspython:_generate_nibbles-simplified branched": {
+  "bits": 290.1552158272065,
+  "bits per token": 1.7910815791802872,
+  "characters": 515,
+  "lines": 12,
+  "gzip": 261,
+  "cyclomatic": 9,
+  "halstead": 537.2002107155076,
+  "nesting": 11
+ },
+ "coverage:format_lines-original branched": {
+  "bits": 757.0292150531869,
+  "bits per token": 1.9817518718669815,
+  "characters": 1219,
+  "lines": 28,
+  "gzip": 500,
+  "cyclomatic": 16,
+  "halstead": 1420.5915846055816,
+  "nesting": 14
+ },
+ "coverage:format_lines-simplified branched": {
+  "bits": 652.151167662391,
+  "bits per token": 1.9409260942333066,
+  "characters": 1190,
+  "lines": 22,
+  "gzip": 475,
+  "cyclomatic": 16,
+  "halstead": 1275.3671591846337,
+  "nesting": 14
+ },
+ "faker:translit-original branched": {
+  "bits": 211.70845284107605,
+  "bits per token": 0.482251601004729,
+  "characters": 880,
+  "lines": 6,
+  "gzip": 486,
+  "cyclomatic": 3,
+  "halstead": 1117.6737484175908,
+  "nesting": 10
+ },
+ "faker:translit-simplified branched": {
+  "bits": 259.37581376070176,
+  "bits per token": 0.5542218242750038,
+  "characters": 981,
+  "lines": 9,
+  "gzip": 531,
+  "cyclomatic": 3,
+  "halstead": 1231.497869925883,
+  "nesting": 10
+ },
+ "dask:_get_coord_mapping-original branched": {
+  "bits": 878.6836994911171,
+  "bits per token": 2.2530351269003,
+  "characters": 1407,
+  "lines": 29,
+  "gzip": 544,
+  "cyclomatic": 13,
+  "halstead": 1569.8907853919895,
+  "nesting": 13
+ },
+ "dask:_get_coord_mapping-simplified branched": {
+  "bits": 817.0355194141071,
+  "bits per token": 2.0580239783730656,
+  "characters": 1684,
+  "lines": 35,
+  "gzip": 554,
+  "cyclomatic": 12,
+  "halstead": 1516.522297614443,
+  "nesting": 10
+ },
+ "webob:_remove_dot_segments-original branched": {
+  "bits": 437.69812487200664,
+  "bits per token": 2.21059659026266,
+  "characters": 741,
+  "lines": 6,
+  "gzip": 302,
+  "cyclomatic": 13,
+  "halstead": 814.2549985177665,
+  "nesting": 19
+ },
+ "webob:_remove_dot_segments-simplified branched": {
+  "bits": 418.2771284887507,
+  "bits per token": 2.48974481243304,
+  "characters": 626,
+  "lines": 6,
+  "gzip": 281,
+  "cyclomatic": 12,
+  "halstead": 722.5705346523539,
+  "nesting": 15
+ },
+ "coloraide:diag-original branched": {
+  "bits": 931.092267122839,
+  "bits per token": 1.6081040882950586,
+  "characters": 1986,
+  "lines": 58,
+  "gzip": 764,
+  "cyclomatic": 27,
+  "halstead": 2615.2809518193776,
+  "nesting": 13
+ },
+ "url_normalize:_remove_relative_dot_segments-original branched": {
+  "bits": 375.8598778244303,
+  "bits per token": 2.723622303075582,
+  "characters": 554,
+  "lines": 12,
+  "gzip": 282,
+  "cyclomatic": 9,
+  "halstead": 525.0400964525722,
+  "nesting": 11
+ },
+ "url_normalize:_remove_relative_dot_segments-simplified branched": {
+  "bits": 366.73177617823933,
+  "bits per token": 2.144630270048183,
+  "characters": 645,
+  "lines": 13,
+  "gzip": 296,
+  "cyclomatic": 9,
+  "halstead": 503.6098884340999,
+  "nesting": 11
+ },
+ "falcon:parse_header-original branched": {
+  "bits": 655.096699389245,
+  "bits per token": 1.7997162071133106,
+  "characters": 1320,
+  "lines": 35,
+  "gzip": 537,
+  "cyclomatic": 14,
+  "halstead": 1571.232898431866,
+  "nesting": 14
+ },
+ "falcon:parse_header-simplified branched": {
+  "bits": 433.84809098084526,
+  "bits per token": 1.9112250704001994,
+  "characters": 932,
+  "lines": 23,
+  "gzip": 433,
+  "cyclomatic": 9,
+  "halstead": 896.1107555963223,
+  "nesting": 12
+ },
+ "xarray:dim_summary_limited-original branched": {
+  "bits": 1731.8626965625244,
+  "bits per token": 2.449593630215735,
+  "characters": 2448,
+  "lines": 33,
+  "gzip": 964,
+  "cyclomatic": 9,
+  "halstead": 2408.67215986876,
+  "nesting": 14
+ },
+ "xarray:dim_summary_limited-simplified branched": {
+  "bits": 679.220631529266,
+  "bits per token": 2.326098053182418,
+  "characters": 1015,
+  "lines": 19,
+  "gzip": 481,
+  "cyclomatic": 9,
+  "halstead": 1236.0991710204412,
+  "nesting": 12
+ },
+ "sqlglot:flatten_schema-original branched": {
+  "bits": 299.5646535729849,
+  "bits per token": 1.7621450210175584,
+  "characters": 614,
+  "lines": 15,
+  "gzip": 324,
+  "cyclomatic": 9,
+  "halstead": 682.9065989627417,
+  "nesting": 12
+ },
+ "sqlglot:flatten_schema-simplified branched": {
+  "bits": 379.5613187052462,
+  "bits per token": 2.06283325383286,
+  "characters": 675,
+  "lines": 15,
+  "gzip": 327,
+  "cyclomatic": 9,
+  "halstead": 686.3634663785509,
+  "nesting": 11
+ },
+ "sh:_aggregate_keywords-original branched": {
+  "bits": 532.6057353650768,
+  "bits per token": 2.488811847500359,
+  "characters": 798,
+  "lines": 9,
+  "gzip": 369,
+  "cyclomatic": 12,
+  "halstead": 893.555590911859,
+  "nesting": 16
+ },
+ "sh:_aggregate_keywords-simplified branched": {
+  "bits": 413.3267578525363,
+  "bits per token": 2.3351794228956853,
+  "characters": 808,
+  "lines": 15,
+  "gzip": 367,
+  "cyclomatic": 11,
+  "halstead": 769.5593619490473,
+  "nesting": 12
+ },
+ "svgwrite:strlist-simplified branched": {
+  "bits": 329.3035083190439,
+  "bits per token": 2.335485874603148,
+  "characters": 556,
+  "lines": 15,
+  "gzip": 293,
+  "cyclomatic": 7,
+  "halstead": 404.09041853515606,
+  "nesting": 9
+ },
+ "twisted:greedyWrap-original branched": {
+  "bits": 504.2682337823619,
+  "bits per token": 2.092399310300257,
+  "characters": 891,
+  "lines": 26,
+  "gzip": 352,
+  "cyclomatic": 7,
+  "halstead": 790.8268458714732,
+  "nesting": 10
+ },
+ "twisted:greedyWrap-simplified branched": {
+  "bits": 348.142900652918,
+  "bits per token": 2.260668186057909,
+  "characters": 616,
+  "lines": 13,
+  "gzip": 271,
+  "cyclomatic": 7,
+  "halstead": 477.0233205758819,
+  "nesting": 12
+ },
+ "dask:_smooth_chunks-simplified branched": {
+  "bits": 799.5737493894802,
+  "bits per token": 1.88578714478651,
+  "characters": 1595,
+  "lines": 38,
+  "gzip": 551,
+  "cyclomatic": 13,
+  "halstead": 1581.3550183718014,
+  "nesting": 13
+ },
+ "sqlglot:_redact-simplified branched": {
+  "bits": 609.5185341812974,
+  "bits per token": 1.6653511862876977,
+  "characters": 1601,
+  "lines": 42,
+  "gzip": 541,
+  "cyclomatic": 15,
+  "halstead": 1517.6366888831706,
+  "nesting": 12
+ },
+ "coverage:_line_ranges-original branched": {
+  "bits": 351.6924024289333,
+  "bits per token": 1.7410514971729372,
+  "characters": 565,
+  "lines": 13,
+  "gzip": 270,
+  "cyclomatic": 7,
+  "halstead": 593.1201344036049,
+  "nesting": 11
+ },
+ "coverage:_line_ranges-simplified branched": {
+  "bits": 346.8135325479192,
+  "bits per token": 1.659394892573776,
+  "characters": 696,
+  "lines": 13,
+  "gzip": 293,
+  "cyclomatic": 7,
+  "halstead": 562.3214567196417,
+  "nesting": 11
+ }
+}
