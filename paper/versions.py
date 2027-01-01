@@ -1,5 +1,5 @@
 """Write each function in six equivalent styles. Usage: versions.py functions.json out.json"""
-import ast,json,re,subprocess,sys,tempfile,builtins; from concurrent.futures import ThreadPoolExecutor
+import ast,contextlib,io,json,re,subprocess,sys,tempfile,builtins; from concurrent.futures import ThreadPoolExecutor
 from slice import show
 MODEL="sonnet"
 STYLES=dict(
@@ -30,7 +30,7 @@ def rename(src,entry):
         elif isinstance(n,ast.Name): n.id=names.get(n.id,n.id)
         elif isinstance(n,ast.ExceptHandler) and n.name: n.name=names[n.name]
         elif isinstance(n,ast.Nonlocal): n.names=[names.get(x,x) for x in n.names]
-        elif isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id in names.values():
+        elif isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and (n.func.id in names or n.func.id in names.values()):
             for k in n.keywords: k.arg=names.get(k.arg,k.arg)
     return ast.unparse(t),names
 def kw(args,names):
@@ -40,13 +40,37 @@ def kw(args,names):
 def check(src,name,checks):
     try: return all(show(src,name,a)[0]==r for a,r in checks)
     except BaseException as e: return False
+def eval_print(code):
+    b=io.StringIO()
+    with contextlib.redirect_stdout(b): exec(compile(code,"p","exec"),{"__name__":"p"})
+    return b.getvalue().strip()
 def ask(prompt):
     with tempfile.TemporaryDirectory() as d: p=subprocess.run(["claude","-p","--model",MODEL,"--tools","","--output-format","json"],input=prompt,capture_output=True,text=True,cwd=d,timeout=600)
     r=json.loads(p.stdout); m=re.search(r"```(?:python)?\n(.*?)```",r["result"],re.S); return (m[1].strip() if m else ""),r["total_cost_usd"]
 def write(t):
     f,style=t
+    try: return f["id"],style,ask(ASK.format(f["src"]+"\n",STYLES[style],f["name"]))[0],1
+    except Exception as e: print(f["id"],style,"call failed",e,flush=True); return f["id"],style,"",1
+if __name__=="__main__":
+    F=json.load(open(sys.argv[1])); out=[]; log=[]
+    good={}; todo=[(f,s) for f in F for s in STYLES]; by={f["id"]:f for f in F}
+    for f in F:
+        src,names=rename(f["src"],f["name"]); f["renamed"]=names.get(f["name"],f["name"]); f["rargs"]=kw(f["args"],names)
+        ok=check(src,f["renamed"],[[kw(a,names),r] for a,r in f["checks"]]); print("renamed",f["id"],"ok" if ok else "FAILED")
+        if ok: good[f["id"],"renamed"]=src
+        good[f["id"],"original"]=f["src"]
     for attempt in(1,2,3):
-        try: code,usd=ask(ASK.format(f["src"]+"\n",STYLES[style],f["name"]))
-        except Exception as e: print(f["id"],style,"call failed",e,flush=True); continue
-        if code: return f["id"],style,code,attempt
-    return f["id"],style,"",attempt
+        with ThreadPoolExecutor(8) as ex: got=list(ex.map(write,todo))
+        bad=[]
+        for (f,s),(i,_,code,_) in zip(todo,got):
+            ok=bool(code) and check(code,f["name"],f["checks"]); log.append((i,s,attempt,ok))
+            if ok: good[i,s]=code
+            else: bad.append((f,s))
+        print("attempt",attempt,"failed",[(f["id"],s) for f,s in bad],flush=True); todo=bad
+    for f in F:
+        for s in("original","renamed",*STYLES):
+            if (f["id"],s) not in good: continue
+            call=f"{f['renamed']}({f['rargs']})" if s=="renamed" else f"{f['name']}({f['args']})"
+            code=good[f["id"],s].rstrip()+f"\n\n\nprint({call})\n"; out.append(dict(id=f"{f['id']}-{s}",group=f["id"],style=s,code=code,answer=eval_print(code)))
+        assert len({o["answer"] for o in out if o["group"]==f["id"]})==1,f["id"]
+    json.dump(out,open(sys.argv[2],"w"),indent=1); json.dump(log,open(sys.argv[2]+".log","w")); print(len(out),"versions of",len(F),"functions")
