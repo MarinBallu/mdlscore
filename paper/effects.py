@@ -93,7 +93,7 @@ def measures_report(functions):
     for f in functions:
         for v in f.values():
             v["length x nesting"] = v["length"] * v["nesting"]
-            v.update({price: v["length"] + price * v["effort"] for price in (1, 2, 3, 10, 20)})
+            v.update({price: v["length"] + price * v["effort"] for price in (1, 2, 3, PRICE, 10, 20)})
     styles = list(functions[0])
     names = ["bits", "length", "characters", "lines", "gzip", "halstead", "cyclomatic", "nesting", "bits per token",
              "length x nesting"]
@@ -104,7 +104,7 @@ def measures_report(functions):
         print(f"{name:18}{show(interval(correlations(name, 'cost', styles))):>22}"
               f"{show(interval(correlations(name, 'effort', styles))):>22}{picks:7.0%}")
     print("\nadvantage of bits over length, in rank correlation with cost")
-    for price in (1, 2, 3, 10, 20):
+    for price in (1, 2, 3, PRICE, 10, 20):
         print(f"  a written token costs {price:2}   ", advantage("length", price, styles))
     for left_out in styles:
         print(f"  without {left_out:20}", advantage("length", "cost", [s for s in styles if s != left_out]))
