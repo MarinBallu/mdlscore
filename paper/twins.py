@@ -3,6 +3,7 @@
 A model simplifies the function once. Scripts do the rest: they remove comments, pack the same
 operations into fewer statements, or spread them over more.
 """
+import ast
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
@@ -73,7 +74,7 @@ def main(functions, out, limit):
         made = list(pool.map(versions, zip(functions, commented)))
     kept = [(f, m) for f, m in zip(functions, made) if m][:int(limit)]
     programs = [
-        {"id": f"{f['id']}-{style}", "group": f["id"], "style": style, "answer": f["result"],
+        {"id": f"{f['id']}-{style}", "group": f["id"], "style": style, "answer": str(ast.literal_eval(f["result"])),
          "code": f"{code.rstrip()}\n\n\nprint({f['name']}({f['args']}))\n"}
         for f, m in kept for style, code in m.items()
     ]
