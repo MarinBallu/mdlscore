@@ -23,7 +23,8 @@ shortened. We take 60 real Python functions and change how they are written but 
 return. A script \emph{packs} the same operations into fewer statements, in the manner of golfed code. This makes code
 5\% shorter and raises the thinking of two Claude models by 45 and 48\%. A model \emph{simplifies} the
 code instead. This makes it 11\% shorter and lowers thinking by 21 and 22\% on average, and by about a tenth for
-the typical function. %ABSTRACT3%
+the typical function. The kind of packing matters. Ordinary folds, such as comprehensions, save tokens and cost little thought.
+Branches written as expressions save no tokens and raise thinking by 39 and 46\%.
 Packed bugs also take more effort to fix. Since nearly all answers are right, a benchmark that scores answers would miss all
 this. So do token counts: packing lowers them. Description length, the number of bits that a small language
 model needs to encode the code, goes up with packing and down with simplification, and predicts cost
@@ -93,7 +94,8 @@ surprising, and complex again.
 We compare versions of the \emph{same} function, which return the same results. We find that:
 \begin{itemize}\setlength\itemsep{0pt}
 \item packing as much as possible raises thinking by almost half, though the operations are the same;
-\item %INTRO3%
+\item the folds that save tokens, such as comprehensions, cost little thought, while those that cost
+thought, such as branches written as expressions, save almost no tokens;
 \item simplifying lowers thinking, and shortens the code more than packing does;
 \item packing costs effort when a model fixes a bug, too;
 \item description length predicts cost better than token counts do when packed code is among the choices, but not
@@ -110,7 +112,7 @@ such as \texttt{dask}, \texttt{sqlglot}, \texttt{black} and \texttt{xarray}, wit
 \paragraph{Versions.} The \emph{original} is the source without comments, docstrings or
 annotations. A script rewrites it in two ways. To \emph{pack} it, the script folds values into the statement
 that uses them, loops that build a collection into comprehensions, and branches into
-conditional expressions, again and again until nothing is left to fold. The result is closer to golf than to what most people would write:
+conditional expressions or expression statements, again and again until nothing is left to fold. The result is closer to golf than to what most people would write:
 102 of the 120 packed versions contain assignment expressions (\texttt{:=}) or branches written as expressions that
 the unpacked ones don't. To \emph{spread} it, the script gives each intermediate value its own statement. To
 \emph{simplify} it, we ask Claude Sonnet to rewrite it ``to be as easy to understand as possible'', then
@@ -208,7 +210,7 @@ Pack a bug & Haiku & 1.19 & 1.11 & 1.14 & \ci{1.24}{1.12}{1.39} & \ci{1.14}{1.07
 Packed code takes \ci{1.45}{1.35}{1.58} times the effort for Haiku and \ci{1.48}{1.30}{1.68} for Sonnet
 (Table~\ref{tab:predictions}, Figure~\ref{fig:effects}). Effort rises in 58 of 60 functions for Haiku and 49 for Sonnet,
 on easier and harder functions alike (Table~\ref{tab:robust}), and whether the
-code was simplified first or not. The model does the same operations either way, so the extra
+code was simplified first or not. The program does the same operations either way, so the extra
 effort comes from how they are written.
 
 Simplified code goes the other way on both counts. It is 11\% shorter than the original on average and takes \ci{0.79}{0.70}{0.88}
@@ -226,7 +228,36 @@ easy, a benchmark that only scores answers would not see the cost of packed code
 
 \subsection{Which kind of packing costs effort?}
 
-%FOLDS%
+\begin{table}[t]
+\centering\footnotesize\setlength\tabcolsep{4pt}
+\caption{Each kind of packing alone. Ratios to the code before packing, and the number of functions
+in which effort rises. The last column is the share of statements that remain.}
+\label{tab:folds}
+\begin{tabular}{llccccc}
+\toprule
+& & \multicolumn{2}{c}{Effort} & & & State- \\
+\cmidrule(lr){3-4}
+Kind & Example & Haiku & Sonnet & Length & Bits & ments \\
+\midrule
+Ordinary & \texttt{[f(x) for x in y]} & \ci{1.08}{0.96}{1.19} \ 30/44 & \ci{1.02}{0.89}{1.15} \ 24/44 & 0.94 & 0.98 & 0.84 \\
+Joined & \texttt{x, y = a, b} & \ci{1.06}{1.01}{1.12} \ 29/47 & \ci{1.04}{0.98}{1.12} \ 25/47 & 1.00 & 1.08 & 0.90 \\
+Named & \texttt{f((x := a))} & \ci{1.22}{1.11}{1.45} \ 35/41 & \ci{1.22}{1.09}{1.38} \ 32/41 & 0.99 & 1.07 & 0.90 \\
+Branched & \texttt{f(a) if c else None} & \ci{1.39}{1.28}{1.52} \ 47/48 & \ci{1.46}{1.25}{1.74} \ 37/48 & 1.00 & 1.13 & 0.81 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Packing mixes ordinary folds with unusual ones, so we applied each kind alone, to the original and the simplified versions of
+the same functions (Table~\ref{tab:folds}). \emph{Ordinary} folds inline a value used
+once, return a conditional expression, or replace a loop by a comprehension. We ran them first, as an exploration. We then
+fixed a third protocol, which predicted that \emph{branched} and \emph{named} folds raise effort. Both predictions hold for
+both models, with the earlier readings of the unpacked versions as the baseline. Turning branches into expressions accounts for most of the cost of packing. On the functions that have such branches, it
+costs nearly as much as applying all folds together (\ci{1.46}{1.36}{1.59} for Haiku and \ci{1.53}{1.30}{1.77} for Sonnet).
+
+Joining assignments costs little or nothing. Ordinary folds are cheap too. They cost Haiku about 8\% in the median function, and
+effort rises in 30 functions of 44, while Sonnet shows no clear cost. They are also the only ones that save tokens. The folds that cost the most
+thought save none: written as an expression, a branch has fewer statements but just as many tokens.
+Bits put the two ends in the right order, falling slightly with ordinary folds and rising most with branches.
 
 \subsection{Packed bugs are costlier to fix}
 
@@ -338,7 +369,8 @@ unfamiliar.
 
 Code can be made shorter by simplifying it or by packing it, and a language model feels the difference. Simplified code is cheaper to
 read and to think about. Packed code saves a few tokens and costs many more. Counting tokens
-rewards both. Description length tells them apart, and so does a measure as simple as nesting. %CONCLUSION3%
+rewards both. Description length tells them apart, and so does a measure as simple as nesting. For people and agents who write code that models will read, the advice is familiar:
+make it simple, use the ordinary shortcuts of the language, and stop before statements turn into puzzles.
 
 \paragraph{Data and code.} The protocols, programs, readings and scripts are at
 \url{https://github.com/MarinBallu/mdlscore}, in \texttt{paper/}. The experiments were run, and this text drafted, with Claude Code.

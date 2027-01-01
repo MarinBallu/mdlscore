@@ -16,14 +16,15 @@ had two Claude models work out what each version prints.
 | Spread them over more statements | 1.28× | 1.30× | 1.09× / 1.07× |
 | Add comments | 1.39× | 1.66× | 1.04× / 1.00× |
 
-- **Simplify, don't pack.** Both make code shorter, but packed code costs almost half as much
-  thinking again. It also makes bugs costlier to fix. Accuracy hardly changes, so the cost is hidden.
-- **Ordinary concise code is fine.** Inlining a value or using a comprehension had no clear
-  cost. Golfing did.
-- **Bits see what token counts miss.** At usual prices, they predict better than token
-  counts which version of a function is cheaper, though far from perfectly.
+- **Simplify, don't pack.** Both make code shorter, but packed code takes almost half as much
+  thinking again. Accuracy hardly changes, so the cost is easy to miss. Simplifying saves a fifth on average,
+  and about a tenth for the typical function.
+- **Ordinary shortcuts are cheap.** Comprehensions and inlined values save tokens and cost
+  little thought. Branches written as expressions save no tokens and cost 39% and 46% more thought.
+- **Bits see what token counts miss.** They rise when code is packed, so they predict cost
+  better than token counts do. Simple measures such as nesting depth see it too.
 
-These are short functions and two models from one family. The [paper](paper/paper.pdf) has the
+These are short functions, easy questions and two models from one family. The [paper](paper/paper.pdf) has the
 intervals and limits, and [`paper/`](paper) the data and scripts.
 
 ## The tool

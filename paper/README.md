@@ -1,6 +1,6 @@
 # Simplify, Don't Pack
 
-[Paper](paper.pdf) · Protocols, each fixed before its data was collected: [first study](PROTOCOL.md), [second study](PROTOCOL2.md)
+[Paper](paper.pdf) · Protocols, each fixed before its data was collected: [first study](PROTOCOL.md), [second](PROTOCOL2.md), [third](PROTOCOL3.md)
 
 Recompute the paper's numbers from the recorded readings. Only the figure needs a package,
 `matplotlib`:
@@ -16,7 +16,7 @@ python first_study.py                                       # the first study
 python figure.py
 ```
 
-Repeat the second study:
+Repeat the second and third studies:
 
 | Step | Script |
 | --- | --- |
@@ -25,12 +25,12 @@ Repeat the second study:
 | Choose the functions | `select_functions.py` |
 | Simplify them with a model, then pack and spread them | `twins.py`, with `pack.py` |
 | Plant bugs, and judge the fixes | `bugs.py` |
-| Pack with one kind of fold only | `folds.py` |
+| Pack with one kind of fold at a time | `folds.py` |
 | Compute the measures (needs `mdlscore`) | `measures.py` |
 | Ask a model about each program | `read.py` |
 
-`twins.py` and `read.py` call the `claude` command line tool, which needs an account. The second
-study's readings cost about $12 at list prices.
+`twins.py` and `read.py` call the `claude` command line tool, which needs an account. The readings
+of these two studies cost about $17 at list prices.
 
 The first study asked a model to write all the versions, with `versions.py`, and is analysed by
 `analyse.py`. Its files in `data/` start with `real`, and those of an earlier trial on random
