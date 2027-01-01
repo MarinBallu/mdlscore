@@ -1,21 +1,17 @@
 # mdlscore
 
-**Did your change make the code simpler to describe?**
+**Did your change make the code easier for an LLM to work with?**
 
 ```
 $ mdlscore
--38 bits, +0 tokens since HEAD
+-177 bits, +97 tokens since HEAD
 ```
 
-> **An experiment, not a quality check.** On real commits the score couldn't tell
-> clarifying edits from ordinary ones. See [the results](#what-the-numbers-can-and-cant-tell-you).
+Shorter code is cheaper to read, until it gets so dense that the model has to puzzle it
+out. Token counts miss that. `mdlscore` measures how many bits a small language model needs
+to describe the code you changed, given the rest of your codebase. Fewer bits is better.
 
-`mdlscore` measures how many bits a language model needs to describe the code you
-changed, given the rest of your codebase. Fewer bits means the code is more predictable.
-That can come from clearer names, plainer code or reusing what already exists, but it
-isn't proof of any of them.
-
-It runs locally, so your code never leaves your machine.
+It runs locally in seconds, so your code never leaves your machine.
 
 ## Install
 
@@ -33,10 +29,38 @@ mdlscore main             # everything since main
 mdlscore main src tests   # only these paths
 ```
 
-## What the numbers can and can't tell you
+## Does it work?
 
-**Read bits and tokens together.** We compared pairs of equivalent code where one
-version is clearly better (`python evals/known_pairs.py`). The better one had:
+We wrote the same programs in different styles, from wordy classes to golfed one-liners,
+and asked a small Claude model what each one prints. The cost of a version is the tokens in
+it plus the tokens the model wrote to get its answer. Given two versions where one costs at
+least 25% more, how often does each measure pick the cheaper one?
+
+| Programs | bits | tokens |
+| --- | --- | --- |
+| Decision rules | 45/48 | 41/48 |
+| Event processing | 33/34 | 14/34 |
+| Data pipelines | 108/139 | 53/139 |
+
+The cheapest versions kept each step simple: one per line, nested `if` blocks, small methods.
+Short names and short lines were fine. Packing steps together wasn't: a 30-step pipeline in
+one expression cost 6 to 8 times as much as the same steps on separate lines.
+
+The programs and measured costs are in `evals/reading_cost.json`, and
+`python evals/reading_cost.py` scores them again.
+
+**What this doesn't show:**
+
+- These are small generated Python programs, each read once by one model. Working out what
+  code prints isn't the same as changing it.
+- Small differences mean little. Look for clear drops.
+- On real commits, the score couldn't tell edits described as clarifying from ordinary ones
+  of about the same length (61 of 112 improved, against 54 of 112).
+
+**Bits don't reward removing duplication.** Once the model has seen some code, a copy of it
+is almost free, so an agent told only to minimise bits would copy and paste. Read bits and
+tokens together: if both fall, the change is probably good. On hand-written pairs
+(`python evals/known_pairs.py`), the better version had:
 
 | Improvement | fewer bits | fewer tokens |
 | --- | --- | --- |
@@ -44,16 +68,6 @@ version is clearly better (`python evals/known_pairs.py`). The better one had:
 | Plain code instead of a clever one-liner | 5/5 | 1/5 |
 | Calling an existing helper instead of rewriting it | 3/4 | 4/4 |
 | Merging duplicated code into a helper | **0/5** | 5/5 |
-
-**Bits don't reward removing duplication.** Once the model has seen some code, a copy
-of it is almost free. An agent told only to minimise bits would copy and paste.
-
-**It didn't work on real commits.** Those pairs are small, hand-written examples. We also
-took 112 commits from 12 Python projects whose messages mention renaming, simplifying or
-clarifying, and which barely changed the code's length. Bits fell in 61 of them, and in 54
-of 112 other commits of the same size, so the score couldn't tell the two apart. Ignoring
-small changes in the score didn't help. Commit messages are only a rough guide to
-quality, but so far there's no evidence that the score can judge real edits.
 
 Comments cost bits too: don't delete useful ones to improve the number.
 
@@ -71,7 +85,7 @@ def bits(text: str, context: str) -> float: ...
   seconds. To stay fast it reads only the last 512 tokens of the context, mostly the
   files you changed, so it won't notice that you rewrote a helper from another file.
 - `--model ngram` learns from your repository alone, in a second or two. **Experimental:**
-  it got only 5 of the 19 comparisons above right, where the default gets 13.
+  it got only 5 of the 19 hand-written pairs right, where the default gets 13.
 
 You can also pass your own:
 
