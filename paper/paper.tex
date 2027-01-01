@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath}
+\usepackage[a4paper,margin=1.1in]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\newcommand{\ci}[3]{#1 {\footnotesize[#2, #3]}}
+\title{Short Code, Long Thoughts:\\How Code Style Changes What\\Language Models Read and Think}
+\author{Marin Ballu}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The same behaviour can be written in many ways. We ask how the choice changes the tokens a
+language model spends to understand the code: those it reads, and those it writes to work the
+code out. We rewrote 40 functions from 17 open-source Python packages in six equivalent
+styles and had two Claude models say what each version prints, 1{,}680 times in all. Style
+moves the two kinds of token in opposite directions. Code rewritten to be short is half as long as the
+original but takes more effort: 1.5 times as much for one model, and an inconclusive 1.1 times for the other. Code rewritten to be clear is 16\% longer
+and takes 15\% less. Which is cheaper depends on the price of a written token: at one to
+one, short code wins; at the usual five to one, its advantage is gone. We had predicted, in a
+protocol fixed in advance, that the description length of code under a small language model
+would predict its cost better than its token count does. It did on generated puzzles with extreme
+nesting, but not reliably on real functions. On real code, no metric we tried predicts effort well.
+\end{abstract}
+
+\section{Introduction}
+
+Coding agents spend much of their budget reading code, which makes it tempting to shorten what
+they read. Removing formatting, for instance, saves about a quarter of the input tokens of code
+completion at no loss of quality~\citep{pan2025hidden}. But a model also spends tokens
+\emph{thinking}, and dense code might need more of it. At the limit, heavily golfed code is
+compact and hard to follow.
+
+An appealing hypothesis links the two. If code is hard to understand when it is surprising,
+then its \emph{description length}, the number of bits a language model needs to encode it,
+should capture both costs: it grows with length, and with density. Good code would be code
+that is easy to describe.
+
+We test this by comparing versions of the \emph{same} program. This matters. Different programs differ in length and in what they compute, and these differences swamp those of style: in
+our data, 83 to 92\% of the variance in effort lies between functions. With behaviour held fixed, what remains is due to how the code is written.
+
+We find that:
+\begin{itemize}\setlength\itemsep{0pt}
+\item shorter and denser versions need more thinking, and clearer versions need less;
+\item whether short code is cheaper overall depends on the relative price of reading and
+writing tokens;
+\item our hypothesis fails on real code: description length tracks total cost, but no better
+than counting tokens, and it does not track effort.
+\end{itemize}
+
+\section{Method}
+
+\paragraph{Task.} A model is given one program and asked: ``What does this Python program
+print? Reply with just what it prints.'' It has no tools, so it must work the
+answer out, as in output-prediction benchmarks~\citep{gu2024cruxeval}. We call the tokens of
+the program its \emph{length} and the output tokens, including hidden thinking, the
+\emph{effort}. The main outcome is the \emph{cost}, length plus effort. Later we let a written
+token cost $w$ read tokens, so that cost is $\text{length} + w \cdot \text{effort}$.
+
+\paragraph{Real functions.} We ran the test suites of open-source packages and recorded
+calls to module-level functions with plain-data arguments and results. Each function was cut
+out with everything it depends on, and kept if it returned the recorded result for every
+recorded call. A fixed rule then chose 40 functions from 17 packages, such as
+\texttt{networkx}, \texttt{sympy}, \texttt{babel} and \texttt{boltons}, and one recorded input
+for each. Running them takes 25 to 185 lines, with a median of about 50.
+
+\paragraph{Styles.} Each function has six versions. \emph{Original} is the source without
+comments, docstrings or annotations. \emph{Renamed} replaces every name the program defines with
+\texttt{v1}, \texttt{v2} and so on. The other four were written by Claude Sonnet, asked for as few
+tokens as possible (\emph{short}), as few statements as possible with descriptive names
+(\emph{packed}), a verbose, heavily structured style (\emph{wordy}), or code as easy to understand as possible
+(\emph{clear}). All 240 versions return the recorded result for all recorded calls.
+
+\paragraph{Generated programs.} We also use 102 versions of 17 random programs: list
+pipelines, decision rules and event loops. Their styles are more extreme, up to 30 operations
+nested in one expression. They suggested the hypothesis, so they cannot confirm it.
+
+\paragraph{Readers.} Claude Haiku~5.5 read each version five times and Claude Sonnet~5.6
+twice, at default settings. The model decides how much to think; Sonnet skipped hidden thinking in about a quarter of its readings. We average over readings and keep wrong answers.
+
+\paragraph{Measures.} \emph{Bits} is the total description length,
+$-\sum_i \log_2 p(t_i \mid t_{<i})$, under Qwen2.5-Coder-0.5B~\citep{hui2024qwen}. We compare it with the length in tokens, size after
+gzip, Halstead volume~\citep{halstead1977}, cyclomatic complexity~\citep{mccabe1976}, the
+depth of the syntax tree, and bits per token, which is the logarithm of perplexity. Nothing is fitted.
+
+\paragraph{Analysis.} For each function we compute the Spearman correlation between a measure
+and an outcome over its versions, then average over functions. Style effects are
+geometric means of ratios to the original. Brackets show 95\% bootstrap intervals over
+functions. Before any reading of the real functions, we committed a protocol, the programs and their
+measures to the repository, with two hypotheses: bits correlate with cost (H1), and do so more strongly than tokens (H2). Each had to hold for both readers. Everything else is exploratory.
+
+\section{Results}
+
+\subsection{Shorter code takes more thinking}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{styles.pdf}
+\caption{Each style against the original, on 40 real functions. Short and packed code is
+quicker to read but takes more tokens to work out. Clear code is the reverse. Bars are 95\%
+intervals.}
+\label{fig:styles}
+\end{figure}
+
+Figure~\ref{fig:styles} shows the trade-off. Short versions have half the tokens of the original,
+but Sonnet spends \ci{1.48}{1.14}{1.89} times the effort on them. Haiku's increase is smaller
+and not conclusive, \ci{1.13}{0.97}{1.33}. Packed versions keep descriptive names and still take
+\ci{1.41}{1.19}{1.67} times the effort for Haiku and \ci{1.44}{1.05}{1.90} for Sonnet, so the
+density itself has a price. Names matter too: meaningless ones leave the length unchanged and raise
+effort by 13\% for Haiku and 31\% for Sonnet.
+
+Clear versions are 16\% longer than the original and take 15\% less effort with both readers, conclusively
+only for Haiku (\ci{0.85}{0.76}{0.95}; Sonnet \ci{0.85}{0.65}{1.08}). Wordy versions are four times as long and take about the same effort as the original. Extra
+structure did not help.
+
+Accuracy barely moved. Every style was answered correctly 95 to 98\% of the time by Haiku and
+85 to 95\% by Sonnet. Sonnet's lowest figure is for short code, but the difference from the original is
+within noise ($-5$ points, [$-15$, $+5$]).
+
+\subsection{Which style is cheapest depends on the price of thinking}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{price.pdf}
+\caption{Cost of each style against the original, as written tokens get more expensive
+relative to read ones. The dotted line marks the price ratio of both models, five to one.}
+\label{fig:price}
+\end{figure}
+
+If read and written tokens cost the same, short code is the cheapest style: \ci{0.82}{0.72}{0.92}
+times the original for Haiku and \ci{0.69}{0.59}{0.79} for Sonnet. But written tokens usually cost
+more. For both readers the list price is five times that of a read token. At that price,
+short code costs as much as the original (\ci{1.02}{0.88}{1.17} and \ci{0.97}{0.81}{1.14}) and
+clear code is the cheapest style on average (\ci{0.88}{0.78}{0.98} and \ci{0.93}{0.80}{1.06}),
+though for Sonnet neither clearly beats the original (Figure~\ref{fig:price}). Short code then
+costs \ci{1.15}{1.06}{1.26} times as much as clear code for Haiku and \ci{1.04}{0.95}{1.14} for Sonnet.
+
+\subsection{Description length does not beat counting tokens}
+
+\begin{table}[t]
+\centering\footnotesize\setlength\tabcolsep{3pt}\renewcommand{\ci}[3]{#1 {\scriptsize[#2, #3]}}
+\caption{Mean within-function rank correlation of each measure with cost and effort, on real
+functions. The last row is how well one reading predicts the others: differences in effort are real, but no measure explains much of them.}
+\label{tab:measures}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Cost} & \multicolumn{2}{c}{Effort} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Measure & Haiku & Sonnet & Haiku & Sonnet \\
+\midrule
+Bits & \ci{0.69}{0.62}{0.76} & \ci{0.77}{0.71}{0.82} & \ci{0.08}{$-$0.06}{0.22} & \ci{$-$0.07}{$-$0.22}{0.08} \\
+Tokens & \ci{0.61}{0.52}{0.69} & \ci{0.85}{0.79}{0.90} & \ci{$-$0.12}{$-$0.28}{0.04} & \ci{$-$0.25}{$-$0.41}{$-$0.08} \\
+Characters & \ci{0.58}{0.49}{0.67} & \ci{0.81}{0.74}{0.87} & \ci{$-$0.13}{$-$0.28}{0.03} & \ci{$-$0.26}{$-$0.41}{$-$0.10} \\
+Lines & \ci{0.59}{0.50}{0.68} & \ci{0.81}{0.73}{0.87} & \ci{$-$0.12}{$-$0.28}{0.05} & \ci{$-$0.23}{$-$0.39}{$-$0.05} \\
+Gzip size & \ci{0.60}{0.52}{0.68} & \ci{0.82}{0.76}{0.87} & \ci{$-$0.11}{$-$0.26}{0.05} & \ci{$-$0.23}{$-$0.38}{$-$0.07} \\
+Halstead volume & \ci{0.63}{0.54}{0.71} & \ci{0.74}{0.66}{0.81} & \ci{0.06}{$-$0.11}{0.23} & \ci{$-$0.10}{$-$0.26}{0.06} \\
+Cyclomatic complexity & \ci{0.24}{0.09}{0.38} & \ci{0.31}{0.19}{0.42} & \ci{0.03}{$-$0.16}{0.21} & \ci{$-$0.05}{$-$0.21}{0.10} \\
+Syntax-tree depth & \ci{$-$0.10}{$-$0.23}{0.04} & \ci{$-$0.27}{$-$0.40}{$-$0.13} & \ci{0.32}{0.18}{0.45} & \ci{0.22}{0.09}{0.36} \\
+Bits per token & \ci{$-$0.29}{$-$0.40}{$-$0.18} & \ci{$-$0.46}{$-$0.57}{$-$0.34} & \ci{0.07}{$-$0.09}{0.23} & \ci{0.10}{$-$0.07}{0.27} \\
+\midrule
+One reading & & & \ci{0.56}{0.42}{0.68} & \ci{0.57}{0.46}{0.67} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+H1 holds: bits correlate with cost for both readers (Table~\ref{tab:measures}). H2 fails. Bits
+do slightly better than tokens for Haiku (difference \ci{0.09}{0.01}{0.16}) and slightly
+worse for Sonnet (\ci{$-$0.08}{$-$0.16}{0.00}). Most of what bits predict is length, and it is
+simpler to count tokens.
+
+Bits do not predict effort. Nor does length: if anything, longer versions take less. This is not because
+effort is random: one reading of a version predicts the others with a correlation of about
+0.56. Nesting is the only measure with a clearly positive correlation for both readers, and it is weak.
+
+\paragraph{Why the hypothesis looked right.} On the generated programs, bits correlate
+with effort (\ci{0.67}{0.43}{0.83} for Haiku, \ci{0.59}{0.43}{0.75} for Sonnet) where tokens do not
+(\ci{$-$0.18}{$-$0.46}{0.12} and \ci{$-$0.63}{$-$0.79}{$-$0.46}). There, density reaches levels that real code rarely does.
+Packing a 30-step pipeline into fewer lines raises Haiku's effort slowly at first, from 1{,}700 tokens with one
+step per line to 2{,}500 with five, then to 7{,}900 with ten and 19{,}900 with all thirty.
+Sonnet's rises from 580 to 700, 900 and 1{,}600. Description length detects this kind of extreme. It does not
+separate the ordinary styles of real code.
+
+\section{Related work}
+
+Perplexity spikes align with signs of confusion in programmers'
+brain activity~\citep{abdelsalam2025humans}, but averaging or taking the peak perplexity of a snippet does
+not reliably track how understandable people find it~\citep{rong2026perplexity}. We add a negative
+result for a different aggregate, the total, and a different reader, a language model.
+
+Complexity metrics relate to how often models predict program behaviour
+correctly in some studies~\citep{mohammadi2026complexity} and hardly in
+others~\citep{machtle2026beyond}. Both compare different programs. Rewriting programs without changing their
+behaviour makes models change their answers~\citep{orvalho2025robust}, and removing
+meaningful names hurts even execution tasks~\citep{le2025names}. We measure
+effort rather than accuracy, which moves even when accuracy does not.
+
+On cost, healthier code is associated with cheaper agentic review, an association absorbed
+by file size~\citep{heander2026codehealth}, and with safer refactoring by
+models~\citep{borg2026code}. Reducing tokens does not reliably reduce the bill of coding
+agents~\citep{weinberger2026token}. Our results suggest one reason: shorter code can move the
+cost from reading to thinking.
+
+\section{Limitations}
+
+\begin{itemize}\setlength\itemsep{0pt}
+\item Predicting output is one kind of understanding. Finding, changing or reviewing code in a large project may
+behave differently, and names and structure probably matter more there.
+\item The functions are short, pure Python, with plain-data inputs. Each program fits in one prompt, so we do not test
+navigation across files.
+\item Both readers are Claude models, and Sonnet also wrote four of the six styles.
+\item Bits come from one small model, and only scored code on its own, without the rest of its codebase.
+\item Prompt caching lowers the price of rereading code, and reading code many times raises the
+share of reading. We model neither.
+\item Style effects and prices were analysed after seeing the data.
+\end{itemize}
+
+\section{Conclusion}
+
+Making code shorter does not make it cheaper to understand; it swaps reading for thinking. For
+the models we tested, at current prices, the swap roughly breaks even, and code written to be
+clear does at least as well. We found no evidence that code should be golfed for
+machines, and none that a complexity score is needed to see it. For real code, counting tokens predicts
+cost as well as anything we tried. Predicting effort remains open.
+
+\paragraph{Data and code.} The protocol, programs, readings and scripts are at
+\url{https://github.com/MarinBallu/mdlscore}, in \texttt{paper/}. The experiments were run, and this text drafted, with Claude Code.
+
+\bibliographystyle{plainnat}
+\bibliography{paper}
+\end{document}

@@ -84,3 +84,11 @@ Also reported:
 - accuracy per style
 
 Whatever the outcome, it is reported.
+
+## Changes
+
+- None to the programs, readers, measures or tests.
+- The generated programs moved from `evals/reading_cost.json` to `data/generated.json`, and
+  their first single readings were removed in favour of the new ones.
+- `styles.py`, which compares styles with the original and varies the price of a written
+  token, was written after seeing the results. It is exploratory.

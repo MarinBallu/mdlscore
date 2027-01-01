@@ -1,19 +1,48 @@
 # mdlscore
 
-**Did your change make the code easier for an LLM to work with?**
+**How does the way code is written change what it costs a language model to understand?**
+
+This repository holds a small experiment and the tool it tested.
+
+## The experiment
+
+We rewrote 40 functions from 17 open-source Python packages in six equivalent styles, and had
+two Claude models say what each version prints. Compared with the original code:
+
+| Style | Tokens to read | Tokens to work it out (Haiku / Sonnet) |
+| --- | --- | --- |
+| Clear | 1.16× | 0.85× / 0.85× |
+| Meaningless names | 1.00× | 1.13× / 1.31× |
+| Short | 0.48× | 1.13× / 1.48× |
+| Packed into few statements | 0.76× | 1.41× / 1.44× |
+| Wordy | 4.2× | 1.08× / 1.03× |
+
+- **Short code is quicker to read but takes more thinking.** At usual prices, where a written
+  token costs five read ones, short code costs about the same as the original. Clear code is the
+  cheapest style on average.
+- **Counting tokens is enough to predict the total.** We expected the bits that `mdlscore`
+  measures to do better. They did on generated puzzles, but not reliably on real functions.
+- **Nothing we tried predicts the thinking well**, though it does differ between versions.
+
+Some of these differences are within noise. Read the [paper](paper/paper.pdf) for the
+intervals and limits, or the [data and scripts](paper).
+
+## The tool
 
 ```
 $ mdlscore
 -177 bits, +97 tokens since HEAD
 ```
 
-Shorter code is cheaper to read, until it gets so dense that the model has to puzzle it
-out. Token counts miss that. `mdlscore` measures how many bits a small language model needs
-to describe the code you changed, given the rest of your codebase. Fewer bits is better.
+`mdlscore` measures how many bits a small language model needs to describe the code you
+changed, given the rest of your codebase. Fewer bits means the code is more predictable. It runs
+locally, so your code never leaves your machine.
 
-It runs locally in seconds, so your code never leaves your machine.
+**Treat it as a research tool, not a quality check.** On real functions, bits predicted what
+code costs a model no better than its token count. On real commits, they couldn't tell edits
+described as clarifying from ordinary ones of about the same length.
 
-## Install
+### Install
 
 ```
 pip install git+https://github.com/MarinBallu/mdlscore
@@ -21,7 +50,7 @@ pip install git+https://github.com/MarinBallu/mdlscore
 
 This installs PyTorch, and the first run downloads a 1 GB model.
 
-## Use
+### Use
 
 ```
 mdlscore                  # uncommitted changes
@@ -29,37 +58,11 @@ mdlscore main             # everything since main
 mdlscore main src tests   # only these paths
 ```
 
-## Does it work?
-
-We wrote the same programs in different styles, from wordy classes to golfed one-liners,
-and asked a small Claude model what each one prints. The cost of a version is the tokens in
-it plus the tokens the model wrote to get its answer. Given two versions where one costs at
-least 25% more, how often does each measure pick the cheaper one?
-
-| Programs | bits | tokens |
-| --- | --- | --- |
-| Decision rules | 45/48 | 41/48 |
-| Event processing | 33/34 | 14/34 |
-| Data pipelines | 108/139 | 53/139 |
-
-The cheapest versions kept each step simple: one per line, nested `if` blocks, small methods.
-Short names and short lines were fine. Packing steps together wasn't: a 30-step pipeline in
-one expression cost 6 to 8 times as much as the same steps on separate lines.
-
-The programs and measured costs are in `evals/reading_cost.json`, and
-`python evals/reading_cost.py` scores them again.
-
-**What this doesn't show:**
-
-- These are small generated Python programs, each read once by one model. Working out what
-  code prints isn't the same as changing it.
-- Small differences mean little. Look for clear drops.
-- On real commits, the score couldn't tell edits described as clarifying from ordinary ones
-  of about the same length (61 of 112 improved, against 54 of 112).
+### What the number rewards
 
 **Bits don't reward removing duplication.** Once the model has seen some code, a copy of it
 is almost free, so an agent told only to minimise bits would copy and paste. Read bits and
-tokens together: if both fall, the change is probably good. On hand-written pairs
+tokens together. On hand-written pairs
 (`python evals/known_pairs.py`), the better version had:
 
 | Improvement | fewer bits | fewer tokens |
@@ -71,7 +74,7 @@ tokens together: if both fall, the change is probably good. On hand-written pair
 
 Comments cost bits too: don't delete useful ones to improve the number.
 
-## Models
+### Models
 
 A complexity model is a function: the bits needed to describe `text` to someone who has
 just read `context`.

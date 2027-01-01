@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mdlscore"
 version = "0.2.0"
-description = "Did your change make the code easier for an LLM to work with?"
+description = "An experiment: how many bits does a language model need to describe your change?"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
