@@ -69,7 +69,7 @@ Whatever the outcome, it is reported. Changes made later are listed below.
 
 ## Changes
 
-- Added after seeing Sonnet's results, and exploratory: `ordinary.py` packs with ordinary folds
+- Added after seeing Sonnet's results, and exploratory: `folds.py` packs with ordinary folds
   only, without assignment expressions or other unusual constructs, to see whether these explain
   the effect of packing.
 - The rule "a reply's last line is its answer" could never match six functions whose answer has

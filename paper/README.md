@@ -25,7 +25,7 @@ Repeat the second study:
 | Choose the functions | `select_functions.py` |
 | Simplify them with a model, then pack and spread them | `twins.py`, with `pack.py` |
 | Plant bugs, and judge the fixes | `bugs.py` |
-| Pack with ordinary folds only | `ordinary.py` |
+| Pack with ordinary folds only | `folds.py` |
 | Compute the measures (needs `mdlscore`) | `measures.py` |
 | Ask a model about each program | `read.py` |
 
