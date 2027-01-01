@@ -1,0 +1,513 @@
+[
+ {
+  "id": "empty",
+  "group": "empty",
+  "style": "empty",
+  "code": "",
+  "answer": ""
+ },
+ {
+  "id": "opt_einsum:can_blas-original folded",
+  "group": "opt_einsum:can_blas",
+  "style": "original folded",
+  "answer": "TDOT",
+  "code": "def can_blas(inputs, result, idx_removed, shapes=None):\n    if len(inputs) != 2:\n        return False\n    input_left, input_right = inputs\n    for c in set(input_left + input_right):\n        nl, nr = (input_left.count(c), input_right.count(c))\n        if nl > 1 or nr > 1 or nl + nr > 2:\n            return False\n        if nl + nr - 1 == int(c in result):\n            return False\n    if shapes is not None:\n        for c in idx_removed:\n            if shapes[0][input_left.find(c)] != shapes[1][input_right.find(c)]:\n                return False\n    if len(idx_removed) == 0:\n        return 'OUTER/EINSUM'\n    sets = [set(x) for x in inputs]\n    keep_left = sets[0] - idx_removed\n    keep_right = sets[1] - idx_removed\n    rs = len(idx_removed)\n    if inputs[0] == inputs[1]:\n        return 'DOT'\n    elif sets[0] == sets[1]:\n        return 'DOT/EINSUM'\n    return 'GEMM' if input_left[-rs:] == input_right[:rs] else 'GEMM' if input_left[:rs] == input_right[-rs:] else 'GEMM' if input_left[-rs:] == input_right[-rs:] else 'GEMM' if input_left[:rs] == input_right[:rs] else 'GEMV/EINSUM' if len(keep_left) == 0 or len(keep_right) == 0 else 'TDOT'\n\n\nprint(can_blas(['ijl', 'klj'], 'ik', {'l', 'j'}))\n"
+ },
+ {
+  "id": "opt_einsum:can_blas-simplified folded",
+  "group": "opt_einsum:can_blas",
+  "style": "simplified folded",
+  "answer": "TDOT",
+  "code": "def can_blas(inputs, result, idx_removed, shapes=None):\n    if len(inputs) != 2:\n        return False\n    left, right = inputs\n    for index in set(left + right):\n        left_count = left.count(index)\n        right_count = right.count(index)\n        if left_count > 1 or right_count > 1:\n            return False\n        if (left_count + right_count == 1) != (index in result):\n            return False\n    if shapes is not None:\n        left_shape, right_shape = (shapes[0], shapes[1])\n        for index in idx_removed:\n            if left_shape[left.find(index)] != right_shape[right.find(index)]:\n                return False\n    number_removed = len(idx_removed)\n    if number_removed == 0:\n        return 'OUTER/EINSUM'\n    if left == right:\n        return 'DOT'\n    if set(left) == set(right):\n        return 'DOT/EINSUM'\n    left_start = left[:number_removed]\n    left_end = left[-number_removed:]\n    right_start = right[:number_removed]\n    right_end = right[-number_removed:]\n    if left_start in (right_start, right_end) or left_end in (right_start, right_end):\n        return 'GEMM'\n    left_kept = set(left) - idx_removed\n    right_kept = set(right) - idx_removed\n    return 'GEMV/EINSUM' if not left_kept or not right_kept else 'TDOT'\n\n\nprint(can_blas(['ijl', 'klj'], 'ik', {'l', 'j'}))\n"
+ },
+ {
+  "id": "twisted:stringyString-original folded",
+  "group": "twisted:stringyString",
+  "style": "original folded",
+  "answer": "(a,\n b,)\n",
+  "code": "def isMultiline(s):\n    return s.find('\\n') != -1\n\ndef endsInNewline(s):\n    return s[-len('\\n'):] == '\\n'\n\ndef stringyString(object, indentation=''):\n    braces = ''\n    sl = []\n    if type(object) is dict:\n        braces = '{}'\n        for key, value in object.items():\n            value = stringyString(value, indentation + '   ')\n            if isMultiline(value):\n                if endsInNewline(value):\n                    value = value[:-len('\\n')]\n                sl.append(f'{indentation} {key}:\\n{value}')\n            else:\n                sl.append(f'{indentation} {key}: {value[len(indentation) + 3:]}')\n    elif type(object) is tuple or type(object) is list:\n        braces = '()' if type(object) is tuple else '[]'\n        for element in object:\n            element = stringyString(element, indentation + ' ')\n            sl.append(element.rstrip() + ',')\n    else:\n        sl[:] = map(lambda s, i=indentation: i + s, str(object).split('\\n'))\n    if not sl:\n        sl.append(indentation)\n    if braces:\n        sl[0] = indentation + braces[0] + sl[0][len(indentation) + 1:]\n        sl[-1] = sl[-1] + braces[-1]\n    s = '\\n'.join(sl)\n    if isMultiline(s) and (not endsInNewline(s)):\n        s = s + '\\n'\n    return s\n\n\nprint(stringyString(('a', 'b')))\n"
+ },
+ {
+  "id": "twisted:stringyString-simplified folded",
+  "group": "twisted:stringyString",
+  "style": "simplified folded",
+  "answer": "(a,\n b,)\n",
+  "code": "def stringyString(object, indentation=''):\n    object_type = type(object)\n    if object_type is dict:\n        opening, closing = ('{', '}')\n        lines = []\n        child_indentation = indentation + '   '\n        for key, value in object.items():\n            text = stringyString(value, child_indentation)\n            if '\\n' in text:\n                text = text.removesuffix('\\n')\n                lines.append(f'{indentation} {key}:\\n{text}')\n            else:\n                text = text[len(child_indentation):]\n                lines.append(f'{indentation} {key}: {text}')\n    elif object_type is list or object_type is tuple:\n        if object_type is list:\n            opening, closing = ('[', ']')\n        else:\n            opening, closing = ('(', ')')\n        lines = []\n        for element in object:\n            text = stringyString(element, indentation + ' ')\n            lines.append(text.rstrip() + ',')\n    else:\n        opening, closing = ('', '')\n        lines = [indentation + line for line in str(object).split('\\n')]\n    if not lines:\n        lines = [indentation]\n    if opening:\n        lines[0] = indentation + opening + lines[0][len(indentation) + 1:]\n        lines[-1] += closing\n    result = '\\n'.join(lines)\n    if '\\n' in result and (not result.endswith('\\n')):\n        result += '\\n'\n    return result\n\n\nprint(stringyString(('a', 'b')))\n"
+ },
+ {
+  "id": "xarray:_element_formatter-original folded",
+  "group": "xarray:_element_formatter",
+  "style": "original folded",
+  "answer": "dim1: 8, dim2: 9, dim3: 10, time: 20",
+  "code": "OPTIONS = {'arithmetic_broadcast': True, 'arithmetic_compat': 'minimal', 'arithmetic_join': 'inner', 'chunk_manager': 'dask', 'cmap_divergent': 'RdBu_r', 'cmap_sequential': 'viridis', 'display_max_children': 12, 'display_max_html_elements': 300, 'display_max_rows': 12, 'display_max_items': 20, 'display_values_threshold': 200, 'display_style': 'html', 'display_width': 80, 'display_expand_attrs': 'default', 'display_expand_coords': 'default', 'display_expand_data_vars': 'default', 'display_expand_data': 'default', 'display_expand_groups': 'default', 'display_expand_indexes': 'default', 'display_default_indexes': False, 'file_cache_maxsize': 128, 'keep_attrs': 'default', 'netcdf_engine_order': ('netcdf4', 'h5netcdf', 'scipy'), 'warn_for_unclosed_files': False, 'use_bottleneck': False, 'use_flox': True, 'use_new_combine_kwarg_defaults': False, 'use_numbagg': True, 'use_opt_einsum': True, 'facetgrid_figsize': 'computed'}\n\ndef maybe_truncate(obj, maxlen=500):\n    s = str(obj)\n    if len(s) > maxlen:\n        s = s[:maxlen - 3] + '...'\n    return s\n\ndef pretty_print(x, numchars):\n    s = maybe_truncate(x, numchars)\n    return s + ' ' * max(numchars - len(s), 0)\n\ndef calc_max_rows_first(max_rows):\n    return max_rows // 2 + max_rows % 2\n\ndef calc_max_rows_last(max_rows):\n    return max_rows // 2\n\ndef _element_formatter(elements, col_width, max_rows=None, delimiter=', '):\n    elements_len = len(elements)\n    out = ['']\n    length_row = 0\n    for i, v in enumerate(elements):\n        v_delim = f\"{v}{(delimiter if i < elements_len - 1 else '')}\"\n        length_element = len(v_delim)\n        length_row += length_element\n        if col_width + length_row > OPTIONS['display_width']:\n            out[-1] = out[-1].rstrip()\n            out.append('\\n' + pretty_print('', col_width) + v_delim)\n            length_row = length_element\n        else:\n            out[-1] += v_delim\n    if max_rows and len(out) > max_rows:\n        first_rows = calc_max_rows_first(max_rows)\n        last_rows = calc_max_rows_last(max_rows)\n        out = out[:first_rows] + ['\\n' + pretty_print('', col_width) + '...'] + (out[-last_rows:] if max_rows > 1 else [])\n    return ''.join(out)\n\n\nprint(_element_formatter(['dim1: 8', 'dim2: 9', 'dim3: 10', 'time: 20'], 14, 12))\n"
+ },
+ {
+  "id": "xarray:_element_formatter-simplified folded",
+  "group": "xarray:_element_formatter",
+  "style": "simplified folded",
+  "answer": "dim1: 8, dim2: 9, dim3: 10, time: 20",
+  "code": "OPTIONS = {'display_width': 80}\n\ndef _element_formatter(elements, col_width, max_rows=None, delimiter=', '):\n\n    def on_new_line(text):\n        return '\\n' + ('...' if col_width < 0 else ' ' * col_width) + text\n    rows = ['']\n    row_length = 0\n    element_count = len(elements)\n    for index, element in enumerate(elements):\n        text = f\"{element}{(delimiter if index < element_count - 1 else '')}\"\n        row_length += len(text)\n        if col_width + row_length > OPTIONS['display_width']:\n            rows[-1] = rows[-1].rstrip()\n            rows.append(on_new_line(text))\n            row_length = len(text)\n        else:\n            rows[-1] += text\n    if max_rows and len(rows) > max_rows:\n        top_count = max_rows // 2 + max_rows % 2\n        bottom_count = max_rows // 2\n        rows = rows[:top_count] + [on_new_line('...')] + (rows[-bottom_count:] if max_rows > 1 else [])\n    return ''.join(rows)\n\n\nprint(_element_formatter(['dim1: 8', 'dim2: 9', 'dim3: 10', 'time: 20'], 14, 12))\n"
+ },
+ {
+  "id": "passlib:group_string-simplified folded",
+  "group": "passlib:group_string",
+  "style": "simplified folded",
+  "answer": "L6T4-BNJS-P5PL-IDVY-QYNM-SQFE-KE",
+  "code": "PREFERRED_GROUP_SIZES = [4, 6, 5]\n\ndef _get_group_size(length):\n    for size in PREFERRED_GROUP_SIZES:\n        if length % size == 0:\n            return size\n    return max(PREFERRED_GROUP_SIZES, key=lambda size: length % size)\n\ndef group_string(value, sep='-'):\n    size = _get_group_size(len(value))\n    return sep.join([value[start:start + size] for start in range(0, len(value), size)])\n\n\nprint(group_string('L6T4BNJSP5PLIDVYQYNMSQFEKE'))\n"
+ },
+ {
+  "id": "virtualenv:_prompt_literal-simplified folded",
+  "group": "virtualenv:_prompt_literal",
+  "style": "simplified folded",
+  "answer": "'default-venv0'",
+  "code": "def _prompt_literal(value, *, tcsh):\n    replacements = {\"'\": '\\'\"\\'\"\\'', '!': \"'\\\\\\\\'\\\\!\", '\\\\': \"'\\\\\\\\'\"}\n    if tcsh:\n        replacements.update({'\\\\': \"'\\\\\\\\\\\\\\\\'\", '%': '%%', '^': \"'\\\\\\\\^'\"})\n    return f\"'{''.join((replacements.get(char, char) for char in value))}'\"\n\n\nprint(_prompt_literal('default-venv0', tcsh=False))\n"
+ },
+ {
+  "id": "coloraide:_pretty_array-simplified folded",
+  "group": "coloraide:_pretty_array",
+  "style": "simplified folded",
+  "answer": "[ 90.,  10.,   0., 100.,   7.]",
+  "code": "def _pretty_array(strings, shape, depth, idx, whole, dec, s_note, indent_offset):\n    if not shape:\n        element = strings.pop(0)\n        return _align_number(element, whole, dec, s_note) if whole or dec else element\n    return '[' + (',' + '\\n' * (len(shape) - 1) + ' ' * (depth + 1 + indent_offset) if len(shape) > 1 else ', ').join([_pretty_array(strings, shape[1:], depth + 1, idx, whole, dec, s_note, indent_offset) for _ in range(shape[0])]) + ']'\n\ndef _align_number(number, whole, dec, s_note):\n    point = number.find('.')\n    if point == -1:\n        point = len(number)\n    left_padding = whole - point\n    right_padding = dec - (len(number) - point)\n    if s_note:\n        mantissa, exponent = number.split('e')\n        number = mantissa + '0' * right_padding + 'e' + exponent\n        right_padding = 0\n    return ' ' * left_padding + number + ' ' * right_padding\n\n\nprint(_pretty_array(['90.', '10.', '0.', '100.', '7.'], (5,), 0, -1, 3, 1, False, 0))\n"
+ },
+ {
+  "id": "mido:expand_alsa_port_name-original folded",
+  "group": "mido:expand_alsa_port_name",
+  "style": "original folded",
+  "answer": "invalid name",
+  "code": "def expand_alsa_port_name(port_names, name):\n    if name is None:\n        return None\n    for port_name in port_names:\n        if name == port_name:\n            return name\n        without_numbers = port_name.rsplit(None, 1)[0]\n        if name == without_numbers:\n            return port_name\n        if ':' in without_numbers:\n            if name == without_numbers.split(':', 1)[1]:\n                return port_name\n    else:\n        return name\n\n\nprint(expand_alsa_port_name(['A:port 128:0', 'B:port 129:0', 'B:port 129:0', 'Z:port 130:0'], 'invalid name'))\n"
+ },
+ {
+  "id": "mido:expand_alsa_port_name-simplified folded",
+  "group": "mido:expand_alsa_port_name",
+  "style": "simplified folded",
+  "answer": "invalid name",
+  "code": "def expand_alsa_port_name(port_names, name):\n    if name is None:\n        return None\n    for full_name in port_names:\n        if name == full_name:\n            return name\n        without_numbers = full_name.rsplit(None, 1)[0]\n        if name == without_numbers:\n            return full_name\n        if ':' in without_numbers:\n            if name == without_numbers.split(':', 1)[1]:\n                return full_name\n    return name\n\n\nprint(expand_alsa_port_name(['A:port 128:0', 'B:port 129:0', 'B:port 129:0', 'Z:port 130:0'], 'invalid name'))\n"
+ },
+ {
+  "id": "sqlglot:_alias-simplified folded",
+  "group": "sqlglot:_alias",
+  "style": "simplified folded",
+  "answer": "aaaaaaaaaaaaaaab",
+  "code": "import string\nALPHABET = string.ascii_lowercase\nALPHABET_SIZE = len(ALPHABET)\n\ndef _alias(counter, text):\n    code = ''\n    while counter:\n        counter, digit = divmod(counter, ALPHABET_SIZE)\n        code = ALPHABET[digit] + code\n    code = code.rjust(sum((not char.isspace() for char in text)), 'a')\n    code_letters = iter(code)\n    return ''.join((char if char.isspace() else next(code_letters) for char in text))\n\n\nprint(_alias(1, 'w_warehouse_name'))\n"
+ },
+ {
+  "id": "falcon:_parse_header_old_stdlib-original folded",
+  "group": "falcon:_parse_header_old_stdlib",
+  "style": "original folded",
+  "answer": "('form-data', {'name': 'no file'})",
+  "code": "def _parse_param_old_stdlib(s):\n    while s[:1] == ';':\n        s = s[1:]\n        end = s.find(';')\n        while end > 0 and (s.count('\"', 0, end) - s.count('\\\\\"', 0, end)) % 2:\n            end = s.find(';', end + 1)\n        if end < 0:\n            end = len(s)\n        yield s[:end].strip()\n        s = s[end:]\n\ndef _parse_header_old_stdlib(line):\n    parts = _parse_param_old_stdlib(';' + line)\n    key = parts.__next__()\n    pdict = {}\n    for p in parts:\n        i = p.find('=')\n        if i >= 0:\n            name = p[:i].strip().lower()\n            value = p[i + 1:].strip()\n            if len(value) >= 2 and value[0] == value[-1] == '\"':\n                value = value[1:-1].replace('\\\\\\\\', '\\\\').replace('\\\\\"', '\"')\n            pdict[name] = value\n    return (key, pdict)\n\n\nprint(_parse_header_old_stdlib('form-data; name=\"no file\";'))\n"
+ },
+ {
+  "id": "falcon:_parse_header_old_stdlib-simplified folded",
+  "group": "falcon:_parse_header_old_stdlib",
+  "style": "simplified folded",
+  "answer": "('form-data', {'name': 'no file'})",
+  "code": "def _split_on_semicolons(line):\n    parts = []\n    inside_quotes = False\n    for piece in line.split(';'):\n        if inside_quotes:\n            parts[-1] += ';' + piece\n        else:\n            parts.append(piece)\n        inside_quotes = (parts[-1].count('\"') - parts[-1].count('\\\\\"')) % 2 == 1\n    return [part.strip() for part in parts]\n\ndef _unquote(value):\n    if not (len(value) >= 2 and value.startswith('\"') and value.endswith('\"')):\n        return value\n    value = value[1:-1]\n    return value.replace('\\\\\\\\', '\\\\').replace('\\\\\"', '\"')\n\ndef _parse_header_old_stdlib(line):\n    key, *params = _split_on_semicolons(line)\n    pdict = {}\n    for param in params:\n        if '=' in param:\n            name, value = param.split('=', 1)\n            pdict[name.strip().lower()] = _unquote(value.strip())\n    return (key, pdict)\n\n\nprint(_parse_header_old_stdlib('form-data; name=\"no file\";'))\n"
+ },
+ {
+  "id": "click:join_options-original folded",
+  "group": "click:join_options",
+  "style": "original folded",
+  "answer": "('--cache, --c', False)",
+  "code": "def _split_opt(opt):\n    first = opt[:1]\n    return ('', opt) if first.isalnum() else (opt[:2], opt[2:]) if opt[1:2] == first else (first, opt[1:])\n\ndef join_options(options):\n    rv = []\n    any_prefix_is_slash = False\n    for opt in options:\n        prefix = _split_opt(opt)[0]\n        if prefix == '/':\n            any_prefix_is_slash = True\n        rv.append((len(prefix), opt))\n    rv.sort(key=lambda x: x[0])\n    return (', '.join((x[1] for x in rv)), any_prefix_is_slash)\n\n\nprint(join_options(['--cache', '--c']))\n"
+ },
+ {
+  "id": "click:join_options-simplified folded",
+  "group": "click:join_options",
+  "style": "simplified folded",
+  "answer": "('--cache, --c', False)",
+  "code": "def _get_prefix(opt):\n    first_char = opt[:1]\n    second_char = opt[1:2]\n    return '' if first_char.isalnum() else first_char + second_char if first_char == second_char else first_char\n\ndef _get_prefix_length(opt):\n    return len(_get_prefix(opt))\n\ndef join_options(options):\n    sorted_options = sorted(options, key=_get_prefix_length)\n    return (', '.join(sorted_options), any((_get_prefix(opt) == '/' for opt in sorted_options)))\n\n\nprint(join_options(['--cache', '--c']))\n"
+ },
+ {
+  "id": "mistune:_clean_list_item_text-original folded",
+  "group": "mistune:_clean_list_item_text",
+  "style": "original folded",
+  "answer": "- baz\n\n\n  bim\n",
+  "code": "def _has_continuation_indent(line, columns):\n    width = 0\n    for char in line:\n        if char == ' ':\n            width += 1\n        elif char == '\\t':\n            width += 4 - width % 4\n        else:\n            break\n        if width >= columns:\n            return True\n    return False\n\ndef _expand_leading_tabs(line, start_column=0):\n    column = start_column\n    parts = []\n    index = 0\n    while index < len(line):\n        c = line[index]\n        if c == ' ':\n            parts.append(' ')\n            column += 1\n        elif c == '\\t':\n            size = 4 - column % 4\n            parts.append(' ' * size)\n            column += size\n        else:\n            break\n        index += 1\n    return ''.join(parts) + line[index:]\n\ndef _strip_continuation_indent(line, columns):\n    width = 0\n    index = 0\n    while index < len(line) and width < columns:\n        char = line[index]\n        if char == ' ':\n            width += 1\n        elif char == '\\t':\n            width += 4 - width % 4\n        else:\n            break\n        index += 1\n    if width < columns:\n        return ''\n    prefix = ' ' * (width - columns)\n    if index < len(line) and line[index] == ' ':\n        if '\\t' not in line[index:]:\n            return prefix + line[index:]\n    elif index == len(line) or line[index] != '\\t':\n        return prefix + line[index:]\n    return prefix + _expand_leading_tabs(line[index:], width)\n\ndef _clean_list_item_text(src, continue_width):\n    rv = []\n    for line in src.split('\\n'):\n        if _has_continuation_indent(line, continue_width):\n            rv.append(_strip_continuation_indent(line, continue_width))\n        else:\n            rv.append(_expand_leading_tabs(line))\n    return '\\n'.join(rv)\n\n\nprint(_clean_list_item_text('  - baz\\n\\n\\n    bim\\n', 2))\n"
+ },
+ {
+  "id": "mistune:_clean_list_item_text-simplified folded",
+  "group": "mistune:_clean_list_item_text",
+  "style": "simplified folded",
+  "answer": "- baz\n\n\n  bim\n",
+  "code": "def _clean_list_item_text(src, continue_width):\n    cleaned_lines = []\n    for line in src.split('\\n'):\n        text = line.lstrip(' \\t')\n        indent = line[:len(line) - len(text)].expandtabs(4)\n        if continue_width >= 0:\n            if len(indent) >= continue_width:\n                indent = indent[continue_width:]\n        elif indent:\n            indent = ' ' * -continue_width + indent\n        cleaned_lines.append(indent + text)\n    return '\\n'.join(cleaned_lines)\n\n\nprint(_clean_list_item_text('  - baz\\n\\n\\n    bim\\n', 2))\n"
+ },
+ {
+  "id": "pypinyin:get_initials-original folded",
+  "group": "pypinyin:get_initials",
+  "style": "original folded",
+  "answer": "w",
+  "code": "_INITIALS = ['b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r', 'z', 'c', 's']\n_INITIALS_NOT_STRICT = _INITIALS + ['y', 'w']\n\ndef get_initials(pinyin, strict):\n    for i in _INITIALS if strict else _INITIALS_NOT_STRICT:\n        if pinyin.startswith(i):\n            return i\n    return ''\n\n\nprint(get_initials('wa', False))\n"
+ },
+ {
+  "id": "pypinyin:get_initials-simplified folded",
+  "group": "pypinyin:get_initials",
+  "style": "simplified folded",
+  "answer": "w",
+  "code": "INITIALS = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's']\n\ndef get_initials(pinyin, strict):\n    for initial in INITIALS if strict else INITIALS + ['y', 'w']:\n        if pinyin.startswith(initial):\n            return initial\n    return ''\n\n\nprint(get_initials('wa', False))\n"
+ },
+ {
+  "id": "opt_einsum:convert_to_valid_einsum_chars-original folded",
+  "group": "opt_einsum:convert_to_valid_einsum_chars",
+  "style": "original folded",
+  "answer": "ecdfa,fegbcd->dfagb",
+  "code": "_einsum_symbols_base = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\n\ndef get_symbol(i):\n    return _einsum_symbols_base[i] if i < 52 else chr(i + 2048) if i >= 55296 else chr(i + 140)\n\ndef convert_to_valid_einsum_chars(einsum_str):\n    replacer = {x: get_symbol(i) for i, x in enumerate(sorted(set(einsum_str) - set(',->')))}\n    return ''.join((replacer.get(x, x) for x in einsum_str))\n\n\nprint(convert_to_valid_einsum_chars('\u03b7\u03b3\u03b4\u03b8\u03b1,\u03b8\u03b7\u03b9\u03b2\u03b3\u03b4->\u03b4\u03b8\u03b1\u03b9\u03b2'))\n"
+ },
+ {
+  "id": "opt_einsum:convert_to_valid_einsum_chars-simplified folded",
+  "group": "opt_einsum:convert_to_valid_einsum_chars",
+  "style": "simplified folded",
+  "answer": "ecdfa,fegbcd->dfagb",
+  "code": "from string import ascii_letters\nPUNCTUATION = {',', '-', '>'}\n\ndef get_symbol(index):\n    return ascii_letters[index] if index < len(ascii_letters) else chr(index + 140) if index < 55296 else chr(index + 2048)\n\ndef convert_to_valid_einsum_chars(einsum_str):\n    new_names = {symbol: get_symbol(index) for index, symbol in enumerate(sorted(set(einsum_str) - PUNCTUATION))}\n    return ''.join((new_names.get(char, char) for char in einsum_str))\n\n\nprint(convert_to_valid_einsum_chars('\u03b7\u03b3\u03b4\u03b8\u03b1,\u03b8\u03b7\u03b9\u03b2\u03b3\u03b4->\u03b4\u03b8\u03b1\u03b9\u03b2'))\n"
+ },
+ {
+  "id": "dnspython:_escapify-simplified folded",
+  "group": "dnspython:_escapify",
+  "style": "simplified folded",
+  "answer": "k\u00f6nigsg\u00e4sschen\\;\\009text",
+  "code": "_SPECIAL_BYTES = b'\"().;\\\\@$'\n_SPECIAL_CHARACTERS = '\"().;\\\\@$\u3002\uff0e\uff61'\n\ndef _escape_byte(byte):\n    return '\\\\' + chr(byte) if byte in _SPECIAL_BYTES else chr(byte) if 33 <= byte <= 126 else f'\\\\{byte:03d}'\n\ndef _escape_character(character):\n    return '\\\\' + character if character in _SPECIAL_CHARACTERS else f'\\\\{ord(character):03d}' if character <= ' ' or '\\x7f' <= character <= '\\x9f' else character\n\ndef _escapify(label):\n    return ''.join((_escape_byte(byte) for byte in label)) if isinstance(label, bytes) else ''.join((_escape_character(character) for character in label))\n\n\nprint(_escapify('k\u00f6nigsg\u00e4sschen;\\ttext'))\n"
+ },
+ {
+  "id": "jc:_unquoted_problem-original folded",
+  "group": "jc:_unquoted_problem",
+  "style": "original folded",
+  "answer": "no unquoted \"@\" found",
+  "code": "def _unquoted_problem(text, specials, whitespace=False):\n    in_quotes = False\n    escaped = False\n    at_seen = False\n    for char in text:\n        if in_quotes:\n            if escaped:\n                escaped = False\n            elif char == '\\\\':\n                escaped = True\n            elif char == '\"':\n                in_quotes = False\n        elif char == '\"':\n            in_quotes = True\n        elif char == '@' and '@' not in specials:\n            if at_seen:\n                return 'more than one unquoted \"@\" found'\n            at_seen = True\n        elif char in specials:\n            return f'unquoted \"{char}\" found'\n        elif whitespace and char.isspace():\n            return 'unquoted whitespace found'\n    return 'unclosed quote found' if in_quotes else 'no unquoted \"@\" found' if '@' not in specials and (not at_seen) and ('@' in text) else ''\n\n\nprint(_unquoted_problem('\"fred@example.org\"', ',;()', True))\n"
+ },
+ {
+  "id": "jc:_unquoted_problem-simplified folded",
+  "group": "jc:_unquoted_problem",
+  "style": "simplified folded",
+  "answer": "no unquoted \"@\" found",
+  "code": "def _skip_quoted_section(chars):\n    for char in chars:\n        if char == '\\\\':\n            next(chars, None)\n        elif char == '\"':\n            return True\n    return False\n\ndef _unquoted_problem(text, specials, whitespace=False):\n    at_is_separator = '@' not in specials\n    unquoted_at_seen = False\n    chars = iter(text)\n    for char in chars:\n        if char == '\"':\n            if not _skip_quoted_section(chars):\n                return 'unclosed quote found'\n        elif char == '@' and at_is_separator:\n            if unquoted_at_seen:\n                return 'more than one unquoted \"@\" found'\n            unquoted_at_seen = True\n        elif char in specials:\n            return f'unquoted \"{char}\" found'\n        elif whitespace and char.isspace():\n            return 'unquoted whitespace found'\n    return 'no unquoted \"@\" found' if at_is_separator and '@' in text and (not unquoted_at_seen) else ''\n\n\nprint(_unquoted_problem('\"fred@example.org\"', ',;()', True))\n"
+ },
+ {
+  "id": "dask:_validate_normalize_axes-original folded",
+  "group": "dask:_validate_normalize_axes",
+  "style": "original folded",
+  "answer": "([(0,), (0,)], [(0,)])",
+  "code": "def _validate_normalize_axes(axes, axis, keepdims, input_coredimss, output_coredimss):\n    nin = len(input_coredimss)\n    nout = 1 if not isinstance(output_coredimss, list) else len(output_coredimss)\n    if axes is not None and axis is not None:\n        raise ValueError('Only one of `axis` or `axes` keyword arguments should be given')\n    if axes and (not isinstance(axes, list)):\n        raise ValueError('`axes` has to be of type list')\n    output_coredimss = output_coredimss if nout > 1 else [output_coredimss]\n    filtered_core_dims = list(filter(len, input_coredimss))\n    nr_outputs_with_coredims = len([True for x in output_coredimss if len(x) > 0])\n    if keepdims:\n        if nr_outputs_with_coredims > 0:\n            raise ValueError('`keepdims` can only be used for scalar outputs')\n        output_coredimss = len(output_coredimss) * [filtered_core_dims[0]]\n    core_dims = input_coredimss + output_coredimss\n    if axis is not None:\n        if not isinstance(axis, int):\n            raise ValueError('`axis` argument has to be an integer value')\n        if filtered_core_dims:\n            cd0 = filtered_core_dims[0]\n            if len(cd0) != 1:\n                raise ValueError('`axis` can be used only, if one core dimension is present')\n            for cd in filtered_core_dims:\n                if cd0 != cd:\n                    raise ValueError('To use `axis`, all core dimensions have to be equal')\n    if axes is None:\n        axes = [(axis,) if cd else tuple() for cd in core_dims] if axis is not None else [tuple(range(-len(icd), 0)) for icd in core_dims]\n    elif not isinstance(axes, list):\n        raise ValueError('`axes` argument has to be a list')\n    axes = [(a,) if isinstance(a, int) else a for a in axes]\n    if nr_outputs_with_coredims == 0 and nin != len(axes) and (nin + nout != len(axes)) or (nr_outputs_with_coredims > 0 and nin + nout != len(axes)):\n        raise ValueError('The number of `axes` entries is not equal the number of input and output arguments')\n    output_axes = axes[nin:] or [tuple(range(-len(ocd), 0)) for ocd in output_coredimss]\n    input_axes = axes[:nin]\n    for idx, (iax, icd) in enumerate(zip(input_axes, input_coredimss)):\n        if len(iax) != len(icd):\n            raise ValueError(f'The number of `axes` entries for argument #{idx} is not equal the number of respective input core dimensions in signature')\n    if not keepdims:\n        for idx, (oax, ocd) in enumerate(zip(output_axes, output_coredimss)):\n            if len(oax) != len(ocd):\n                raise ValueError(f'The number of `axes` entries for argument #{idx} is not equal the number of respective output core dimensions in signature')\n    elif input_coredimss:\n        icd0 = input_coredimss[0]\n        for icd in input_coredimss:\n            if icd0 != icd:\n                raise ValueError('To use `keepdims`, all core dimensions have to be equal')\n        iax0 = input_axes[0]\n        output_axes = [iax0 for _ in output_coredimss]\n    return (input_axes, output_axes)\n\n\nprint(_validate_normalize_axes(None, 0, True, [('i',), ('i',)], ()))\n"
+ },
+ {
+  "id": "twisted:unparseEndpoint-original folded",
+  "group": "twisted:unparseEndpoint",
+  "style": "original folded",
+  "answer": "aleph=one:bet=two",
+  "code": "def quoteStringArgument(argument):\n    backslash, colon = '\\\\:'\n    for c in (backslash, colon):\n        argument = argument.replace(c, backslash + c)\n    return argument\n\ndef unparseEndpoint(args, kwargs):\n    return ':'.join([quoteStringArgument(str(arg)) for arg in args] + sorted(('{}={}'.format(quoteStringArgument(str(key)), quoteStringArgument(str(value))) for key, value in kwargs.items())))\n\n\nprint(unparseEndpoint([], {'aleph': 'one', 'bet': 'two'}))\n"
+ },
+ {
+  "id": "twisted:unparseEndpoint-simplified folded",
+  "group": "twisted:unparseEndpoint",
+  "style": "simplified folded",
+  "answer": "aleph=one:bet=two",
+  "code": "def quoteStringArgument(argument):\n    argument = argument.replace('\\\\', '\\\\\\\\').replace(':', '\\\\:')\n    return argument\n\ndef unparseEndpoint(args, kwargs):\n    positional_parts = [quoteStringArgument(str(arg)) for arg in args]\n    keyword_parts = [quoteStringArgument(str(key)) + '=' + quoteStringArgument(str(value)) for key, value in kwargs.items()]\n    keyword_parts.sort()\n    return ':'.join(positional_parts + keyword_parts)\n\n\nprint(unparseEndpoint([], {'aleph': 'one', 'bet': 'two'}))\n"
+ },
+ {
+  "id": "tornado:_normalize_url_like_browser-original folded",
+  "group": "tornado:_normalize_url_like_browser",
+  "style": "original folded",
+  "answer": "/",
+  "code": "def _normalize_url_like_browser(url):\n    url = url.strip(''.join((chr(i) for i in range(33)))).replace('\\t', '').replace('\\n', '').replace('\\r', '')\n    return url.replace('\\\\', '/')\n\n\nprint(_normalize_url_like_browser('/'))\n"
+ },
+ {
+  "id": "tornado:_normalize_url_like_browser-simplified folded",
+  "group": "tornado:_normalize_url_like_browser",
+  "style": "simplified folded",
+  "answer": "/",
+  "code": "def _normalize_url_like_browser(url):\n    url = url.strip(''.join((chr(code) for code in range(33)))).replace('\\t', '').replace('\\n', '').replace('\\r', '').replace('\\\\', '/')\n    return url\n\n\nprint(_normalize_url_like_browser('/'))\n"
+ },
+ {
+  "id": "faker:company_id_checksum-original folded",
+  "group": "faker:company_id_checksum",
+  "style": "original folded",
+  "answer": "[1, 6]",
+  "code": "def company_id_checksum(values):\n    digits = list(values)\n    weights = (6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)\n    dv = (11 - sum((w * d for w, d in zip(weights[1:], digits)))) % 11\n    dv = 0 if dv >= 10 else dv\n    digits.append(dv)\n    dv2 = (11 - sum((w * d for w, d in zip(weights, digits)))) % 11\n    dv2 = 0 if dv2 >= 10 else dv2\n    digits.append(dv2)\n    return digits[-2:]\n\n\nprint(company_id_checksum([0, 0, 0, 4, 5, 7, 1, 4, 0, 0, 0, 1]))\n"
+ },
+ {
+  "id": "faker:company_id_checksum-simplified folded",
+  "group": "faker:company_id_checksum",
+  "style": "simplified folded",
+  "answer": "[1, 6]",
+  "code": "def company_id_checksum(values):\n    weights = (6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)\n\n    def check_digit(digits, digit_weights):\n        result = (11 - sum((weight * digit for weight, digit in zip(digit_weights, digits)))) % 11\n        return 0 if result >= 10 else result\n    digits = list(values)\n    first_check_digit = check_digit(digits, weights[1:])\n    return [first_check_digit, check_digit(digits + [first_check_digit], weights)]\n\n\nprint(company_id_checksum([0, 0, 0, 4, 5, 7, 1, 4, 0, 0, 0, 1]))\n"
+ },
+ {
+  "id": "pypinyin:to_initials-original folded",
+  "group": "pypinyin:to_initials",
+  "style": "original folded",
+  "answer": "s",
+  "code": "_INITIALS = ['b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r', 'z', 'c', 's']\n_INITIALS_NOT_STRICT = _INITIALS + ['y', 'w']\n\ndef get_initials(pinyin, strict):\n    for i in _INITIALS if strict else _INITIALS_NOT_STRICT:\n        if pinyin.startswith(i):\n            return i\n    return ''\n\ndef to_initials(pinyin, strict=True):\n    return get_initials(pinyin, strict=strict)\n\n\nprint(to_initials('si'))\n"
+ },
+ {
+  "id": "pypinyin:to_initials-simplified folded",
+  "group": "pypinyin:to_initials",
+  "style": "simplified folded",
+  "answer": "s",
+  "code": "STRICT_INITIALS = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's']\n\ndef to_initials(pinyin, strict=True):\n    for initial in STRICT_INITIALS if strict else STRICT_INITIALS + ['y', 'w']:\n        if pinyin.startswith(initial):\n            return initial\n    return ''\n\n\nprint(to_initials('si'))\n"
+ },
+ {
+  "id": "deepdiff:stringify_path-original folded",
+  "group": "deepdiff:stringify_path",
+  "style": "original folded",
+  "answer": "root[0]['nested'][1]['val']",
+  "code": "GETATTR = 'GETATTR'\nDEFAULT_FIRST_ELEMENT = ('root', GETATTR)\nGET = 'GET'\n\ndef stringify_element(param, quote_str=None):\n    has_quote = \"'\" in param\n    has_double_quote = '\"' in param\n    if has_quote and has_double_quote and (not quote_str):\n        new_param = []\n        for char in param:\n            if char in {'\"', \"'\"}:\n                new_param.append('\ud834\uddc0')\n            new_param.append(char)\n        result = '\"' + ''.join(new_param) + '\"'\n    else:\n        result = f'\"{param}\"' if has_quote else f\"'{param}'\" if has_double_quote else param if quote_str is None else quote_str.format(param)\n    return result\n\ndef stringify_path(path, root_element=DEFAULT_FIRST_ELEMENT, quote_str=\"'{}'\"):\n    if not path:\n        return root_element[0]\n    result = [root_element[0]]\n    has_actions = False\n    try:\n        if path[0][1] in {GET, GETATTR}:\n            has_actions = True\n    except (KeyError, IndexError, TypeError):\n        pass\n    if not has_actions:\n        path = [(i, GET) for i in path]\n        path[0] = (path[0][0], root_element[1])\n    for element, action in path:\n        if isinstance(element, str) and action == GET:\n            element = stringify_element(element, quote_str)\n        if action == GET:\n            result.append(f'[{element}]')\n        else:\n            result.append(f'.{element}')\n    return ''.join(result)\n\n\nprint(stringify_path([0, 'nested', 1, 'val'], ('root', 'GET')))\n"
+ },
+ {
+  "id": "deepdiff:stringify_path-simplified folded",
+  "group": "deepdiff:stringify_path",
+  "style": "simplified folded",
+  "answer": "root[0]['nested'][1]['val']",
+  "code": "GETATTR = 'GETATTR'\nGET = 'GET'\nDEFAULT_FIRST_ELEMENT = ('root', GETATTR)\nQUOTE_MARKER = '\ud834\uddba\ud834\udd65\ud834\udd6f'\n\ndef stringify_element(param, quote_str=None):\n    has_single_quote = \"'\" in param\n    has_double_quote = '\"' in param\n    return f'''\"{param.replace('\"', QUOTE_MARKER + '\"').replace(\"'\", QUOTE_MARKER + \"'\")}\"''' if has_single_quote and has_double_quote and (not quote_str) else f'\"{param}\"' if has_single_quote else f\"'{param}'\" if has_double_quote else param if quote_str is None else quote_str.format(param)\n\ndef _has_actions(path):\n    try:\n        return path[0][1] in {GET, GETATTR}\n    except (KeyError, IndexError, TypeError):\n        return False\n\ndef stringify_path(path, root_element=DEFAULT_FIRST_ELEMENT, quote_str=\"'{}'\"):\n    root_name = root_element[0]\n    if not path:\n        return root_name\n    if not _has_actions(path):\n        path = [(element, GET) for element in path]\n        path[0] = (path[0][0], root_element[1])\n    parts = [root_name]\n    for element, action in path:\n        if action == GET:\n            if isinstance(element, str):\n                element = stringify_element(element, quote_str)\n            parts.append(f'[{element}]')\n        else:\n            parts.append(f'.{element}')\n    return ''.join(parts)\n\n\nprint(stringify_path([0, 'nested', 1, 'val'], ('root', 'GET')))\n"
+ },
+ {
+  "id": "wasabi:_get_max_widths-original folded",
+  "group": "wasabi:_get_max_widths",
+  "style": "original folded",
+  "answer": "[5, 5, 7]",
+  "code": "def _get_max_widths(data, header, footer, max_col):\n    all_data = list(data)\n    if header:\n        all_data.append(header)\n    if footer:\n        all_data.append(footer)\n    return [min(max(w), max_col) for w in list(zip(*[[len(str(col)) for col in item] for item in all_data]))]\n\n\nprint(_get_max_widths([('hello', 'foo', 'world'), ('', 'bar', ''), ('', 'baz', ''), ('', '', ''), ('hello', 'world', 'world 1'), ('', '', 'world 2')], ['COL A', 'COL B', 'COL 3'], None, 30))\n"
+ },
+ {
+  "id": "wasabi:_get_max_widths-simplified folded",
+  "group": "wasabi:_get_max_widths",
+  "style": "simplified folded",
+  "answer": "[5, 5, 7]",
+  "code": "def _get_max_widths(data, header, footer, max_col):\n    rows = list(data)\n    if header:\n        rows.append(header)\n    if footer:\n        rows.append(footer)\n    return [min(max(column), max_col) for column in zip(*[[len(str(cell)) for cell in row] for row in rows])]\n\n\nprint(_get_max_widths([('hello', 'foo', 'world'), ('', 'bar', ''), ('', 'baz', ''), ('', '', ''), ('hello', 'world', 'world 1'), ('', '', 'world 2')], ['COL A', 'COL B', 'COL 3'], None, 30))\n"
+ },
+ {
+  "id": "mistune:_build_list_item_source-original folded",
+  "group": "mistune:_build_list_item_source",
+  "style": "original folded",
+  "answer": "a\n- b\n- c\n",
+  "code": "def _has_continuation_indent(line, columns):\n    width = 0\n    for char in line:\n        if char == ' ':\n            width += 1\n        elif char == '\\t':\n            width += 4 - width % 4\n        else:\n            break\n        if width >= columns:\n            return True\n    return False\n\ndef _expand_leading_tabs(line, start_column=0):\n    column = start_column\n    parts = []\n    index = 0\n    while index < len(line):\n        c = line[index]\n        if c == ' ':\n            parts.append(' ')\n            column += 1\n        elif c == '\\t':\n            size = 4 - column % 4\n            parts.append(' ' * size)\n            column += size\n        else:\n            break\n        index += 1\n    return ''.join(parts) + line[index:]\n\ndef _strip_continuation_indent(line, columns):\n    width = 0\n    index = 0\n    while index < len(line) and width < columns:\n        char = line[index]\n        if char == ' ':\n            width += 1\n        elif char == '\\t':\n            width += 4 - width % 4\n        else:\n            break\n        index += 1\n    if width < columns:\n        return ''\n    prefix = ' ' * (width - columns)\n    if index < len(line) and line[index] == ' ':\n        if '\\t' not in line[index:]:\n            return prefix + line[index:]\n    elif index == len(line) or line[index] != '\\t':\n        return prefix + line[index:]\n    return prefix + _expand_leading_tabs(line[index:], width)\n\ndef _clean_list_item_text(src, continue_width):\n    rv = []\n    for line in src.split('\\n'):\n        if _has_continuation_indent(line, continue_width):\n            rv.append(_strip_continuation_indent(line, continue_width))\n        else:\n            rv.append(_expand_leading_tabs(line))\n    return '\\n'.join(rv)\n\ndef strip_end(src):\n    end = len(src)\n    while end and src[end - 1].isspace():\n        end -= 1\n    newline = src.find('\\n', end)\n    return src[:newline] + '\\n' if newline >= 0 else src\n\ndef _build_list_item_source(text, src, continue_width):\n    text += _clean_list_item_text(src, continue_width)\n    return strip_end(text)\n\n\nprint(_build_list_item_source('a\\n', '  - b\\n  - c\\n\\n', 2))\n"
+ },
+ {
+  "id": "mistune:_build_list_item_source-simplified folded",
+  "group": "mistune:_build_list_item_source",
+  "style": "simplified folded",
+  "answer": "a\n- b\n- c\n",
+  "code": "def _clean_line(line, continue_width):\n    content = line.lstrip(' \\t')\n    indent = line[:len(line) - len(content)]\n    spaces = indent.expandtabs(4)\n    if indent and len(spaces) >= continue_width:\n        if continue_width >= 0:\n            spaces = spaces[continue_width:]\n        else:\n            spaces += ' ' * -continue_width\n    return spaces + content\n\ndef _trim_trailing_blank_lines(text):\n    newline = text.find('\\n', len(text.rstrip()))\n    return text if newline == -1 else text[:newline] + '\\n'\n\ndef _build_list_item_source(text, src, continue_width):\n    return _trim_trailing_blank_lines(text + '\\n'.join([_clean_line(line, continue_width) for line in src.split('\\n')]))\n\n\nprint(_build_list_item_source('a\\n', '  - b\\n  - c\\n\\n', 2))\n"
+ },
+ {
+  "id": "jc:unescape_backslashes-simplified folded",
+  "group": "jc:unescape_backslashes",
+  "style": "simplified folded",
+  "answer": "a\tb\nc\\d",
+  "code": "OCTAL_DIGITS = '01234567'\n\ndef unescape_backslashes(data, octal_chars=None, escapes=None):\n    if '\\\\' not in data:\n        return data\n    escapes = escapes or {}\n    pieces = []\n    pending_bytes = bytearray()\n\n    def decode_pending_bytes():\n        pieces.append(pending_bytes.decode('utf-8', 'backslashreplace'))\n        pending_bytes.clear()\n\n    def read_octal_byte(backslash):\n        digits = data[backslash + 1:backslash + 4]\n        if octal_chars == '' or len(digits) != 3:\n            return None\n        if not all((digit in OCTAL_DIGITS for digit in digits)):\n            return None\n        byte = int(digits, 8) & 255\n        return byte if octal_chars is None else byte if byte < 128 and chr(byte) in octal_chars else None\n    copied_up_to = 0\n    backslash = data.find('\\\\')\n    while backslash >= 0:\n        byte = read_octal_byte(backslash)\n        next_char = data[backslash + 1:backslash + 2]\n        if byte is not None:\n            text_before = data[copied_up_to:backslash]\n            if text_before:\n                decode_pending_bytes()\n                pieces.append(text_before)\n            pending_bytes.append(byte)\n            copied_up_to = backslash + 4\n            search_from = copied_up_to\n        elif next_char and next_char in escapes:\n            decode_pending_bytes()\n            pieces.append(data[copied_up_to:backslash])\n            pieces.append(escapes[next_char])\n            copied_up_to = backslash + 2\n            search_from = copied_up_to\n        else:\n            search_from = backslash + 1\n        backslash = data.find('\\\\', search_from)\n    decode_pending_bytes()\n    pieces.append(data[copied_up_to:])\n    return ''.join(pieces)\n\n\nprint(unescape_backslashes('a\\\\011b\\\\012c\\\\134d'))\n"
+ },
+ {
+  "id": "mistune:_parse_link_href-original folded",
+  "group": "mistune:_parse_link_href",
+  "style": "original folded",
+  "answer": "('train.jpg', 16, 16)",
+  "code": "import string\nDEFAULT_MAX_NESTED_LEVEL = 20\nASCII_WHITESPACE = ' \\t\\n\\r\\x0c'\n\ndef _skip_link_start_whitespace(src, pos):\n    while pos < len(src) and src[pos] in ' \\t':\n        pos += 1\n    if pos < len(src) and src[pos] in '\\n\\r':\n        if src[pos] == '\\r' and pos + 1 < len(src) and (src[pos + 1] == '\\n'):\n            pos += 2\n        else:\n            pos += 1\n        while pos < len(src) and src[pos] in ' \\t':\n            pos += 1\n    return pos\n\ndef _parse_angle_link_href(src, pos):\n    start = pos + 1\n    pos = start\n    while pos < len(src):\n        c = src[pos]\n        if c == '>':\n            return (src[start:pos], pos + 1)\n        if c == '\\\\' and pos + 1 < len(src) and (src[pos + 1] in string.punctuation):\n            pos += 2\n            continue\n        if c in '<\\n\\r\\x00':\n            return (None, None)\n        pos += 1\n    return (None, None)\n\ndef _parse_link_href(src, start_pos, block=False, *, max_nested_level=DEFAULT_MAX_NESTED_LEVEL):\n    pos = _skip_link_start_whitespace(src, start_pos)\n    if pos >= len(src):\n        return (None, None, pos)\n    if src[pos] == '<':\n        href, href_pos = _parse_angle_link_href(src, pos)\n        if href is None:\n            return (None, None, pos)\n        assert href_pos is not None\n        return (href, href_pos, href_pos)\n    if block and src[pos] in ASCII_WHITESPACE:\n        return (None, None, pos)\n    start = pos\n    level = 0\n    while pos < len(src):\n        c = src[pos]\n        if c in ASCII_WHITESPACE:\n            break\n        if ord(c) < 32 or c == '\\x7f':\n            return (None, None, pos)\n        if c == '\\\\' and pos + 1 < len(src) and (src[pos + 1] in string.punctuation):\n            pos = min(pos + 2, len(src))\n            continue\n        if c == '(':\n            level += 1\n            if level > max_nested_level:\n                return (None, None, pos)\n        elif c == ')':\n            if level == 0:\n                break\n            level -= 1\n        pos += 1\n    return (None, None, pos) if level != 0 else (src[start:pos], pos, pos)\n\n\nprint(_parse_link_href('![foo](train.jpg)', 7, max_nested_level=20))\n"
+ },
+ {
+  "id": "mistune:_parse_link_href-simplified folded",
+  "group": "mistune:_parse_link_href",
+  "style": "simplified folded",
+  "answer": "('train.jpg', 16, 16)",
+  "code": "import string\nDEFAULT_MAX_NESTED_LEVEL = 20\nASCII_WHITESPACE = ' \\t\\n\\r\\x0c'\n\ndef _skip_spaces_and_tabs(src, pos):\n    while pos < len(src) and src[pos] in ' \\t':\n        pos += 1\n    return pos\n\ndef _skip_link_start_whitespace(src, pos):\n    pos = _skip_spaces_and_tabs(src, pos)\n    if pos < len(src) and src[pos] in '\\n\\r':\n        if src[pos] == '\\r' and pos + 1 < len(src) and (src[pos + 1] == '\\n'):\n            pos += 1\n        pos = _skip_spaces_and_tabs(src, pos + 1)\n    return pos\n\ndef _is_escape(src, pos):\n    return src[pos] == '\\\\' and pos + 1 < len(src) and (src[pos + 1] in string.punctuation)\n\ndef _parse_angle_link_href(src, opening_pos):\n    start = opening_pos + 1\n    pos = start\n    while pos < len(src):\n        if src[pos] == '>':\n            return (src[start:pos], pos + 1)\n        if _is_escape(src, pos):\n            pos += 2\n        elif src[pos] in '<\\n\\r\\x00':\n            break\n        else:\n            pos += 1\n    return (None, None)\n\ndef _parse_bare_link_href(src, start, max_nested_level):\n    pos = start\n    open_parens = 0\n    while pos < len(src):\n        char = src[pos]\n        if char in ASCII_WHITESPACE:\n            break\n        if ord(char) < 32 or char == '\\x7f':\n            return (None, None, pos)\n        if _is_escape(src, pos):\n            pos += 2\n            continue\n        if char == '(':\n            open_parens += 1\n            if open_parens > max_nested_level:\n                return (None, None, pos)\n        elif char == ')':\n            if open_parens == 0:\n                break\n            open_parens -= 1\n        pos += 1\n    return (None, None, pos) if open_parens != 0 else (src[start:pos], pos, pos)\n\ndef _parse_link_href(src, start_pos, block=False, *, max_nested_level=DEFAULT_MAX_NESTED_LEVEL):\n    pos = _skip_link_start_whitespace(src, start_pos)\n    if pos >= len(src):\n        return (None, None, pos)\n    if src[pos] == '<':\n        href, end_pos = _parse_angle_link_href(src, pos)\n        return (None, None, pos) if href is None else (href, end_pos, end_pos)\n    return (None, None, pos) if block and src[pos] in ASCII_WHITESPACE else _parse_bare_link_href(src, pos, max_nested_level)\n\n\nprint(_parse_link_href('![foo](train.jpg)', 7, max_nested_level=20))\n"
+ },
+ {
+  "id": "mistune:_strip_continuation_indent-simplified folded",
+  "group": "mistune:_strip_continuation_indent",
+  "style": "simplified folded",
+  "answer": "    bar",
+  "code": "TAB_SIZE = 4\n\ndef _strip_continuation_indent(line, columns):\n    index = 0\n    width = 0\n    while width < columns and index < len(line) and (line[index] in (' ', '\\t')):\n        if line[index] == ' ':\n            width += 1\n        else:\n            width += TAB_SIZE - width % TAB_SIZE\n        index += 1\n    if width < columns:\n        return ''\n    extra_spaces = ' ' * (width - columns)\n    rest = line[index:]\n    text = rest.lstrip(' \\t')\n    return extra_spaces + (' ' * width + rest[:len(rest) - len(text)]).expandtabs(TAB_SIZE)[width:] + text\n\n\nprint(_strip_continuation_indent('           bar', 7))\n"
+ },
+ {
+  "id": "coloraide:trace-simplified folded",
+  "group": "coloraide:trace",
+  "style": "simplified folded",
+  "answer": "30",
+  "code": "from collections.abc import Sequence\n\ndef shape(value):\n    if not isinstance(value, Sequence):\n        return ()\n    length = len(value)\n    if length == 0:\n        return (0,)\n    first_shape = shape(value[0])\n    for index in range(1, length):\n        item = value[index]\n        if first_shape == () and isinstance(item, Sequence) or shape(item) != first_shape:\n            raise ValueError('Ragged lists are not supported')\n    return (length,) + first_shape\n\ndef trace(matrix):\n    dimensions = shape(matrix)\n    if len(dimensions) not in (1, 2):\n        raise ValueError('Array must be 1-D or 2-D in shape')\n    if len(dimensions) == 1:\n        if dimensions[0] == 0:\n            return 0\n        raise TypeError('Cannot take the trace of a non-empty 1-D array')\n    return sum((matrix[i][i] for i in range(min(dimensions))))\n\n\nprint(trace([[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15]]))\n"
+ },
+ {
+  "id": "pdfminer_six:get_bound-original folded",
+  "group": "pdfminer_six:get_bound",
+  "style": "original folded",
+  "answer": "(455, 10, 490, 90)",
+  "code": "INF = (1 << 31) - 1\n\ndef get_bound(pts):\n    x0, y0, x1, y1 = (INF, INF, -INF, -INF)\n    for x, y in pts:\n        x0 = min(x0, x)\n        y0 = min(y0, y)\n        x1 = max(x1, x)\n        y1 = max(y1, y)\n    return (x0, y0, x1, y1)\n\n\nprint(get_bound([(455, 70), (475, 90), (490, 70), (490, 10), (455, 10), (455, 70)]))\n"
+ },
+ {
+  "id": "prompt_toolkit:_get_closest_ansi_color-original folded",
+  "group": "prompt_toolkit:_get_closest_ansi_color",
+  "style": "original folded",
+  "answer": "ansiwhite",
+  "code": "ANSI_COLORS_TO_RGB = {'ansidefault': (0, 0, 0), 'ansiblack': (0, 0, 0), 'ansigray': (229, 229, 229), 'ansibrightblack': (127, 127, 127), 'ansiwhite': (255, 255, 255), 'ansired': (205, 0, 0), 'ansigreen': (0, 205, 0), 'ansiyellow': (205, 205, 0), 'ansiblue': (0, 0, 205), 'ansimagenta': (205, 0, 205), 'ansicyan': (0, 205, 205), 'ansibrightred': (255, 0, 0), 'ansibrightgreen': (0, 255, 0), 'ansibrightyellow': (255, 255, 0), 'ansibrightblue': (0, 0, 255), 'ansibrightmagenta': (255, 0, 255), 'ansibrightcyan': (0, 255, 255)}\n\ndef _get_closest_ansi_color(r, g, b, exclude=()):\n    exclude = list(exclude)\n    if abs(r - g) + abs(g - b) + abs(b - r) > 30:\n        exclude.extend(['ansilightgray', 'ansidarkgray', 'ansiwhite', 'ansiblack'])\n    distance = 257 * 257 * 3\n    match = 'ansidefault'\n    for name, (r2, g2, b2) in ANSI_COLORS_TO_RGB.items():\n        if name != 'ansidefault' and name not in exclude:\n            d = (r - r2) ** 2 + (g - g2) ** 2 + (b - b2) ** 2\n            if d < distance:\n                match = name\n                distance = d\n    return match\n\n\nprint(_get_closest_ansi_color(250, 250, 250))\n"
+ },
+ {
+  "id": "prompt_toolkit:_get_closest_ansi_color-simplified folded",
+  "group": "prompt_toolkit:_get_closest_ansi_color",
+  "style": "simplified folded",
+  "answer": "ansiwhite",
+  "code": "ANSI_COLORS_TO_RGB = {'ansidefault': (0, 0, 0), 'ansiblack': (0, 0, 0), 'ansigray': (229, 229, 229), 'ansibrightblack': (127, 127, 127), 'ansiwhite': (255, 255, 255), 'ansired': (205, 0, 0), 'ansigreen': (0, 205, 0), 'ansiyellow': (205, 205, 0), 'ansiblue': (0, 0, 205), 'ansimagenta': (205, 0, 205), 'ansicyan': (0, 205, 205), 'ansibrightred': (255, 0, 0), 'ansibrightgreen': (0, 255, 0), 'ansibrightyellow': (255, 255, 0), 'ansibrightblue': (0, 0, 255), 'ansibrightmagenta': (255, 0, 255), 'ansibrightcyan': (0, 255, 255)}\n\ndef _get_closest_ansi_color(r, g, b, exclude=()):\n    excluded_names = ['ansidefault', *exclude]\n    if abs(r - g) + abs(g - b) + abs(b - r) > 30:\n        excluded_names += ['ansiwhite', 'ansiblack']\n\n    def squared_distance(name):\n        r2, g2, b2 = ANSI_COLORS_TO_RGB[name]\n        return (r - r2) ** 2 + (g - g2) ** 2 + (b - b2) ** 2\n    distance_limit = 257 * 257 * 3\n    return min([name for name in ANSI_COLORS_TO_RGB if name not in excluded_names and squared_distance(name) < distance_limit], key=squared_distance, default='ansidefault')\n\n\nprint(_get_closest_ansi_color(250, 250, 250))\n"
+ },
+ {
+  "id": "jc:normalize_key-original folded",
+  "group": "jc:normalize_key",
+  "style": "original folded",
+  "answer": "_complex_key",
+  "code": "def normalize_key(data):\n    special = '!\"#$%&\\'()*+,-./:;<=>?@[\\\\]^`{|}~ '\n    initial_underscore = False\n    data = data.strip().lower()\n    for special_char in special:\n        data = data.replace(special_char, '_')\n    if data.startswith('_'):\n        initial_underscore = True\n    data = '_'.join(data.strip('_').replace('_', ' ').split())\n    if initial_underscore:\n        data = '_' + data\n    return data\n\n\nprint(normalize_key('^Complex-Key*'))\n"
+ },
+ {
+  "id": "jc:normalize_key-simplified folded",
+  "group": "jc:normalize_key",
+  "style": "simplified folded",
+  "answer": "_complex_key",
+  "code": "import string\n\ndef normalize_key(data):\n    text = data.strip().lower()\n    prefix = '_' if text.startswith(tuple(string.punctuation)) else ''\n    for mark in string.punctuation:\n        text = text.replace(mark, ' ')\n    return prefix + '_'.join(text.split())\n\n\nprint(normalize_key('^Complex-Key*'))\n"
+ },
+ {
+  "id": "dynaconf:skip_comments_and_array_ws-original folded",
+  "group": "dynaconf:skip_comments_and_array_ws",
+  "style": "original folded",
+  "answer": "14",
+  "code": "_A = True\nTOML_WS = frozenset(' \\t')\n_D = '\\n'\nTOML_WS_AND_NEWLINE = TOML_WS | frozenset(_D)\n_B = None\nASCII_CTRL = frozenset((chr(A) for A in range(32))) | frozenset(chr(127))\nILLEGAL_BASIC_STR_CHARS = ASCII_CTRL - frozenset('\\t')\nILLEGAL_COMMENT_CHARS = ILLEGAL_BASIC_STR_CHARS\n_C = False\n\ndef skip_chars(src, pos, chars):\n    A = pos\n    try:\n        while src[A] in chars:\n            A += 1\n    except IndexError:\n        pass\n    return A\n\nclass TOMLDecodeError(ValueError):\n    pass\n\ndef suffixed_err(src, pos, msg):\n\n    def A(src, pos):\n        B = src\n        A = pos\n        if A >= len(B):\n            return 'end of document'\n        C = B.count(_D, 0, A) + 1\n        return f'line {C}, column {(A + 1 if C == 1 else A - B.rindex(_D, 0, A))}'\n    return TOMLDecodeError(f'{msg} (at {A(src, pos)})')\n\ndef skip_until(src, pos, expect, *, error_on, error_on_eof):\n    E = error_on\n    D = expect\n    B = pos\n    A = src\n    try:\n        C = A.index(D, B)\n    except ValueError:\n        C = len(A)\n        if error_on_eof:\n            raise suffixed_err(A, C, f'Expected {D!r}') from _B\n    if not E.isdisjoint(A[B:C]):\n        while A[B] not in E:\n            B += 1\n        raise suffixed_err(A, B, f'Found invalid character {A[B]!r}')\n    return C\n\ndef skip_comment(src, pos):\n    A = pos\n    try:\n        B = src[A]\n    except IndexError:\n        B = _B\n    return skip_until(src, A + 1, _D, error_on=ILLEGAL_COMMENT_CHARS, error_on_eof=_C) if B == '#' else A\n\ndef skip_comments_and_array_ws(src, pos):\n    A = pos\n    while _A:\n        B = A\n        A = skip_comment(src, skip_chars(src, A, TOML_WS_AND_NEWLINE))\n        if A == B:\n            return A\n\n\nprint(skip_comments_and_array_ws('key=[\"item1\", \"item2\"]', 13))\n"
+ },
+ {
+  "id": "dynaconf:skip_comments_and_array_ws-simplified folded",
+  "group": "dynaconf:skip_comments_and_array_ws",
+  "style": "simplified folded",
+  "answer": "14",
+  "code": "WHITESPACE = {' ', '\\t', '\\n'}\nILLEGAL_COMMENT_CHARS = {chr(code) for code in [*range(32), 127]} - {'\\t'}\n\nclass TOMLDecodeError(ValueError):\n    pass\n\ndef char_at(src, pos):\n    try:\n        return src[pos]\n    except IndexError:\n        return None\n\ndef make_error(src, pos, message):\n    return TOMLDecodeError(f\"{message} (at line {src.count('\\n', 0, pos) + 1}, column {pos - src.rfind('\\n', 0, pos)})\")\n\ndef skip_comment(src, pos):\n    if char_at(src, pos) != '#':\n        return pos\n    start = pos + 1\n    end = src.find('\\n', start)\n    if end == -1:\n        end = len(src)\n    if not ILLEGAL_COMMENT_CHARS.isdisjoint(src[start:end]):\n        bad_pos = start\n        while src[bad_pos] not in ILLEGAL_COMMENT_CHARS:\n            bad_pos += 1\n        raise make_error(src, bad_pos, f'Found invalid character {src[bad_pos]!r}')\n    return end\n\ndef skip_comments_and_array_ws(src, pos):\n    while True:\n        if char_at(src, pos) in WHITESPACE:\n            pos += 1\n        elif char_at(src, pos) == '#':\n            pos = skip_comment(src, pos)\n        else:\n            return pos\n\n\nprint(skip_comments_and_array_ws('key=[\"item1\", \"item2\"]', 13))\n"
+ },
+ {
+  "id": "black:_toggle_fexpr_quotes-simplified folded",
+  "group": "black:_toggle_fexpr_quotes",
+  "style": "simplified folded",
+  "answer": "f\" But not {this}.\"",
+  "code": "def _find_expression_spans(text):\n    depth = 0\n    start = 0\n    position = 0\n    while position < len(text):\n        character = text[position]\n        if depth == 0 and text.startswith('{{', position):\n            position += 2\n            continue\n        if character == '{':\n            if depth == 0:\n                start = position\n            depth += 1\n        elif character == '}' and depth > 0:\n            depth -= 1\n            if depth == 0:\n                yield (start, position + 1)\n        elif character in (\"'\", '\"') and depth > 0:\n            triple_quote = character * 3\n            quote = triple_quote if text.startswith(triple_quote, position) else character\n            closing_position = text.find(quote, position + len(quote))\n            if closing_position == -1:\n                return\n            position = closing_position + len(quote)\n            continue\n        position += 1\n\ndef _toggle_fexpr_quotes(fstring, old_quote):\n    new_quote = \"'\" if old_quote == '\"' else '\"'\n    pieces = []\n    previous_end = 0\n    for start, end in _find_expression_spans(fstring):\n        text_before = fstring[previous_end:start]\n        expression = fstring[start:end]\n        pieces.append(text_before)\n        pieces.append(expression.replace(old_quote, new_quote))\n        previous_end = end\n    pieces.append(fstring[previous_end:])\n    return ''.join(pieces)\n\n\nprint(_toggle_fexpr_quotes('f\" But not {this}.\"', '\"'))\n"
+ },
+ {
+  "id": "coverage:format_lines-original folded",
+  "group": "coverage:format_lines",
+  "style": "original folded",
+  "answer": "1-2, 3->4, 99, 102-104",
+  "code": "def _line_ranges(statements, lines):\n    statements = sorted(statements)\n    lines = sorted(lines)\n    pairs = []\n    start = None\n    lidx = 0\n    for stmt in statements:\n        if lidx >= len(lines):\n            break\n        if stmt == lines[lidx]:\n            lidx += 1\n            if not start:\n                start = stmt\n            end = stmt\n        elif start:\n            pairs.append((start, end))\n            start = None\n    if start:\n        pairs.append((start, end))\n    return pairs\n\ndef nice_pair(pair):\n    start, end = pair\n    return f'{start}' if start == end else f'{start}-{end}'\n\ndef format_lines(statements, lines, arcs=None):\n    line_items = [(pair[0], nice_pair(pair)) for pair in _line_ranges(statements, lines)]\n    if arcs is not None:\n        for line, exits in sorted(arcs):\n            for ex in sorted(exits):\n                if line not in lines and ex not in lines:\n                    line_items.append((line, f\"{line}->{(ex if ex > 0 else 'exit')}\"))\n    return ', '.join((t[-1] for t in sorted(line_items)))\n\n\nprint(format_lines([1, 2, 3, 4, 98, 99, 100, 101, 102, 103, 104], [1, 2, 99, 102, 103, 104], [(3, [4]), (104, [-1])]))\n"
+ },
+ {
+  "id": "coverage:format_lines-simplified folded",
+  "group": "coverage:format_lines",
+  "style": "simplified folded",
+  "answer": "1-2, 3->4, 99, 102-104",
+  "code": "def _line_ranges(statements, lines):\n    lines = sorted(lines)\n    position = 0\n    ranges = []\n    first = last = None\n    for statement in sorted(statements):\n        if position == len(lines):\n            break\n        if statement == lines[position]:\n            if not first:\n                first = statement\n            last = statement\n            position += 1\n        elif first:\n            ranges.append((first, last))\n            first = None\n    if first:\n        ranges.append((first, last))\n    return ranges\n\ndef format_lines(statements, lines, arcs=None):\n    items = []\n    for first, last in _line_ranges(statements, lines):\n        text = f'{first}' if first == last else f'{first}-{last}'\n        items.append((first, text))\n    if arcs is not None:\n        for source, destinations in arcs:\n            for destination in destinations:\n                if source not in lines and destination not in lines:\n                    items.append((source, f\"{source}->{(destination if destination > 0 else 'exit')}\"))\n    return ', '.join((text for _, text in sorted(items)))\n\n\nprint(format_lines([1, 2, 3, 4, 98, 99, 100, 101, 102, 103, 104], [1, 2, 99, 102, 103, 104], [(3, [4]), (104, [-1])]))\n"
+ },
+ {
+  "id": "dask:_get_coord_mapping-original folded",
+  "group": "dask:_get_coord_mapping",
+  "style": "original folded",
+  "answer": "([[-1, 1], [0, -1]], [[], []], (0,))",
+  "code": "import itertools\n\ndef _get_coord_mapping(dims, out_indices, numblocks, argpairs, concatenate):\n    block_names = set()\n    all_indices = set()\n    for name, ind in argpairs:\n        if ind is not None:\n            block_names.add(name)\n            for x in ind:\n                all_indices.add(x)\n    assert set(numblocks) == block_names, (numblocks, block_names)\n    dummy_indices = all_indices - set(out_indices)\n    index_pos, zero_pos = ({}, {})\n    for i, ind in enumerate(out_indices):\n        index_pos[ind] = i\n        zero_pos[ind] = -1\n    _dummies_list = []\n    for i, ind in enumerate(dummy_indices):\n        index_pos[ind] = 2 * i + len(out_indices)\n        zero_pos[ind] = 2 * i + 1 + len(out_indices)\n        _dummies_list.append([list(range(dims[ind])), [0] * (1 if concatenate else dims[ind])])\n    dummies = tuple(itertools.chain.from_iterable(_dummies_list))\n    dummies += (0,)\n    coord_maps = []\n    concat_axes = []\n    for arg, ind in argpairs:\n        if ind is not None:\n            coord_maps.append([zero_pos[i] if nb == 1 else index_pos[i] for i, nb in zip(ind, numblocks[arg])])\n            concat_axes.append([n for n, i in enumerate(ind) if i in dummy_indices])\n        else:\n            coord_maps.append(None)\n            concat_axes.append(None)\n    return (coord_maps, concat_axes, dummies)\n\n\nprint(_get_coord_mapping({'i': 2, 'j': 2}, 'ij', {'x': (1, 2), 'y': (2, 1)}, [('x', 'ij'), ('y', 'ij')], None))\n"
+ },
+ {
+  "id": "faker:calculate_vin_str_weight-original folded",
+  "group": "faker:calculate_vin_str_weight",
+  "style": "original folded",
+  "answer": "255",
+  "code": "def calculate_vin_str_weight(s, weight_factor):\n\n    def _get_char_weight(c):\n        return int(c) if ord(c) <= 64 else ord(c) - 64 if ord(c) <= 73 else ord(c) - 73 if ord(c) <= 82 else ord(c) - 81\n    res = 0\n    for i, c in enumerate(s):\n        res += _get_char_weight(c) * weight_factor[i] if i < len(weight_factor) else 0\n    return res\n\n\nprint(calculate_vin_str_weight('DBVNRUYR', [8, 7, 6, 5, 4, 3, 2, 10]))\n"
+ },
+ {
+  "id": "faker:calculate_vin_str_weight-simplified folded",
+  "group": "faker:calculate_vin_str_weight",
+  "style": "simplified folded",
+  "answer": "255",
+  "code": "def calculate_vin_str_weight(s, weight_factor):\n\n    def get_char_value(char):\n        code = ord(char)\n        return int(char) if code < ord('A') else code - ord('A') + 1 if code <= ord('I') else code - ord('J') + 1 if code <= ord('R') else code - ord('S') + 2\n    total = 0\n    for char, weight in zip(s, weight_factor):\n        total += get_char_value(char) * weight\n    return total\n\n\nprint(calculate_vin_str_weight('DBVNRUYR', [8, 7, 6, 5, 4, 3, 2, 10]))\n"
+ },
+ {
+  "id": "url_normalize:_remove_relative_dot_segments-simplified folded",
+  "group": "url_normalize:_remove_relative_dot_segments",
+  "style": "simplified folded",
+  "answer": "../a/b//c///",
+  "code": "def _remove_relative_dot_segments(path):\n    if path in {'.', '..'}:\n        return path\n    kept_parts = []\n    needs_trailing_slash = False\n    for part in path.split('/'):\n        if part == '.':\n            needs_trailing_slash = True\n        elif part == '..' and kept_parts and (kept_parts[-1] != '..'):\n            kept_parts.pop()\n            needs_trailing_slash = True\n        else:\n            kept_parts.append(part)\n            needs_trailing_slash = False\n    if needs_trailing_slash:\n        kept_parts.append('')\n    new_path = '/'.join(kept_parts)\n    return new_path if kept_parts[0] == '..' else './' + new_path\n\n\nprint(_remove_relative_dot_segments('../a//../b//c///'))\n"
+ },
+ {
+  "id": "falcon:parse_header-original folded",
+  "group": "falcon:parse_header",
+  "style": "original folded",
+  "answer": "('form-data', {'name': 'no file'})",
+  "code": "def _parse_param_old_stdlib(s):\n    while s[:1] == ';':\n        s = s[1:]\n        end = s.find(';')\n        while end > 0 and (s.count('\"', 0, end) - s.count('\\\\\"', 0, end)) % 2:\n            end = s.find(';', end + 1)\n        if end < 0:\n            end = len(s)\n        yield s[:end].strip()\n        s = s[end:]\n\ndef _parse_header_old_stdlib(line):\n    parts = _parse_param_old_stdlib(';' + line)\n    key = parts.__next__()\n    pdict = {}\n    for p in parts:\n        i = p.find('=')\n        if i >= 0:\n            name = p[:i].strip().lower()\n            value = p[i + 1:].strip()\n            if len(value) >= 2 and value[0] == value[-1] == '\"':\n                value = value[1:-1].replace('\\\\\\\\', '\\\\').replace('\\\\\"', '\"')\n            pdict[name] = value\n    return (key, pdict)\n\ndef parse_header(line):\n    if '\"' not in line and '\\\\' not in line:\n        key, semicolon, parts = line.partition(';')\n        if not semicolon:\n            return (key.strip(), {})\n        pdict = {}\n        for part in parts.split(';'):\n            name, equals, value = part.partition('=')\n            if equals:\n                pdict[name.strip().lower()] = value.strip()\n        return (key.strip(), pdict)\n    return _parse_header_old_stdlib(line)\n\n\nprint(parse_header('form-data; name=\"no file\";'))\n"
+ },
+ {
+  "id": "falcon:parse_header-simplified folded",
+  "group": "falcon:parse_header",
+  "style": "simplified folded",
+  "answer": "('form-data', {'name': 'no file'})",
+  "code": "def _has_open_quote(text):\n    return (text.count('\"') - text.count('\\\\\"')) % 2 == 1\n\ndef _split_on_semicolons(line):\n    segments = []\n    for piece in line.split(';'):\n        if segments and _has_open_quote(segments[-1]):\n            segments[-1] += ';' + piece\n        else:\n            segments.append(piece)\n    return segments\n\ndef _unquote(value):\n    if len(value) >= 2 and value.startswith('\"') and value.endswith('\"'):\n        value = value[1:-1].replace('\\\\\\\\', '\\\\').replace('\\\\\"', '\"')\n    return value\n\ndef parse_header(line):\n    key, *parameters = _split_on_semicolons(line)\n    options = {}\n    for parameter in parameters:\n        name, equals, value = parameter.partition('=')\n        if equals:\n            options[name.strip().lower()] = _unquote(value.strip())\n    return (key.strip(), options)\n\n\nprint(parse_header('form-data; name=\"no file\";'))\n"
+ },
+ {
+  "id": "xarray:dim_summary_limited-original folded",
+  "group": "xarray:dim_summary_limited",
+  "style": "original folded",
+  "answer": "lat: 3, lon: 3, time: 2",
+  "code": "OPTIONS = {'arithmetic_broadcast': True, 'arithmetic_compat': 'minimal', 'arithmetic_join': 'inner', 'chunk_manager': 'dask', 'cmap_divergent': 'RdBu_r', 'cmap_sequential': 'viridis', 'display_max_children': 12, 'display_max_html_elements': 300, 'display_max_rows': 12, 'display_max_items': 20, 'display_values_threshold': 200, 'display_style': 'html', 'display_width': 80, 'display_expand_attrs': 'default', 'display_expand_coords': 'default', 'display_expand_data_vars': 'default', 'display_expand_data': 'default', 'display_expand_groups': 'default', 'display_expand_indexes': 'default', 'display_default_indexes': False, 'file_cache_maxsize': 128, 'keep_attrs': 'default', 'netcdf_engine_order': ('netcdf4', 'h5netcdf', 'scipy'), 'warn_for_unclosed_files': False, 'use_bottleneck': False, 'use_flox': True, 'use_new_combine_kwarg_defaults': False, 'use_numbagg': True, 'use_opt_einsum': True, 'facetgrid_figsize': 'computed'}\n\ndef maybe_truncate(obj, maxlen=500):\n    s = str(obj)\n    if len(s) > maxlen:\n        s = s[:maxlen - 3] + '...'\n    return s\n\ndef pretty_print(x, numchars):\n    s = maybe_truncate(x, numchars)\n    return s + ' ' * max(numchars - len(s), 0)\n\ndef calc_max_rows_first(max_rows):\n    return max_rows // 2 + max_rows % 2\n\ndef calc_max_rows_last(max_rows):\n    return max_rows // 2\n\ndef _element_formatter(elements, col_width, max_rows=None, delimiter=', '):\n    elements_len = len(elements)\n    out = ['']\n    length_row = 0\n    for i, v in enumerate(elements):\n        v_delim = f\"{v}{(delimiter if i < elements_len - 1 else '')}\"\n        length_element = len(v_delim)\n        length_row += length_element\n        if col_width + length_row > OPTIONS['display_width']:\n            out[-1] = out[-1].rstrip()\n            out.append('\\n' + pretty_print('', col_width) + v_delim)\n            length_row = length_element\n        else:\n            out[-1] += v_delim\n    if max_rows and len(out) > max_rows:\n        first_rows = calc_max_rows_first(max_rows)\n        last_rows = calc_max_rows_last(max_rows)\n        out = out[:first_rows] + ['\\n' + pretty_print('', col_width) + '...'] + (out[-last_rows:] if max_rows > 1 else [])\n    return ''.join(out)\n\ndef dim_summary_limited(sizes, col_width, max_rows=None):\n    return _element_formatter([f'{k}: {v}' for k, v in sizes.items()], col_width, max_rows)\n\n\nprint(dim_summary_limited({'lat': 3, 'lon': 3, 'time': 2}, 17, 12))\n"
+ },
+ {
+  "id": "xarray:dim_summary_limited-simplified folded",
+  "group": "xarray:dim_summary_limited",
+  "style": "simplified folded",
+  "answer": "lat: 3, lon: 3, time: 2",
+  "code": "OPTIONS = {'display_width': 80}\n\ndef dim_summary_limited(sizes, col_width, max_rows=None):\n    new_line = '\\n' + (' ' * col_width if col_width >= 0 else '...')\n    items = [f'{name}: {size}' for name, size in sizes.items()]\n    lines = ['']\n    line_length = 0\n    for position, item in enumerate(items, start=1):\n        if position < len(items):\n            item += ', '\n        line_length += len(item)\n        if col_width + line_length > OPTIONS['display_width']:\n            lines[-1] = lines[-1].rstrip()\n            lines.append(new_line + item)\n            line_length = len(item)\n        else:\n            lines[-1] += item\n    if max_rows and len(lines) > max_rows:\n        head_count = (max_rows + 1) // 2\n        tail_count = max_rows // 2\n        lines = lines[:head_count] + [new_line + '...'] + (lines[-tail_count:] if max_rows > 1 else [])\n    return ''.join(lines)\n\n\nprint(dim_summary_limited({'lat': 3, 'lon': 3, 'time': 2}, 17, 12))\n"
+ },
+ {
+  "id": "sh:_aggregate_keywords-original folded",
+  "group": "sh:_aggregate_keywords",
+  "style": "original folded",
+  "answer": "['--arg=1', '--arg=2', '--arg=3']",
+  "code": "def _aggregate_keywords(*, kwargs, sep, prefix, raw=False):\n    processed = []\n    for k, maybe_list_of_v in kwargs.items():\n        list_of_v = [maybe_list_of_v]\n        if isinstance(maybe_list_of_v, (list, tuple)):\n            list_of_v = maybe_list_of_v\n        for v in list_of_v:\n            if len(k) == 1:\n                if v is not False:\n                    processed.append('-' + k)\n                    if v is not True:\n                        processed.append(str(v))\n            else:\n                if not raw:\n                    k = k.replace('_', '-')\n                if v is True:\n                    processed.append(prefix + k)\n                elif v is False:\n                    pass\n                elif sep is None or sep == ' ':\n                    processed.append(prefix + k)\n                    processed.append(str(v))\n                else:\n                    processed.append(f'{prefix}{k}{sep}{v}')\n    return processed\n\n\nprint(_aggregate_keywords(kwargs={'arg': [1, 2, 3]}, sep='=', prefix='--'))\n"
+ },
+ {
+  "id": "sh:_aggregate_keywords-simplified folded",
+  "group": "sh:_aggregate_keywords",
+  "style": "simplified folded",
+  "answer": "['--arg=1', '--arg=2', '--arg=3']",
+  "code": "def _aggregate_keywords(*, kwargs, sep, prefix, raw=False):\n    arguments = []\n    for name, value in kwargs.items():\n        for item in value if isinstance(value, (list, tuple)) else [value]:\n            if item is False:\n                continue\n            if len(name) == 1:\n                arguments.append('-' + name)\n                if item is not True:\n                    arguments.append(str(item))\n                continue\n            option = prefix + (name if raw else name.replace('_', '-'))\n            if item is True:\n                arguments.append(option)\n            elif sep is None or sep == ' ':\n                arguments.append(option)\n                arguments.append(str(item))\n            else:\n                arguments.append(f'{option}{sep}{item}')\n    return arguments\n\n\nprint(_aggregate_keywords(kwargs={'arg': [1, 2, 3]}, sep='=', prefix='--'))\n"
+ },
+ {
+  "id": "svgwrite:strlist-original folded",
+  "group": "svgwrite:strlist",
+  "style": "original folded",
+  "answer": "M 1,2 L 7 7 H 1 2 3 4 5",
+  "code": "def is_string(value):\n    return isinstance(value, str)\n\ndef iterflatlist(values):\n    for element in values:\n        if hasattr(element, '__iter__') and (not is_string(element)):\n            for item in iterflatlist(element):\n                yield item\n        else:\n            yield element\n\ndef strlist(values, seperator=','):\n    return values if is_string(values) else seperator.join([str(value) for value in iterflatlist(values) if value is not None])\n\n\nprint(strlist([('M 1,2', ['L', (7, 7, 'H 1 2 3 4 5')])], ' '))\n"
+ },
+ {
+  "id": "svgwrite:strlist-simplified folded",
+  "group": "svgwrite:strlist",
+  "style": "simplified folded",
+  "answer": "M 1,2 L 7 7 H 1 2 3 4 5",
+  "code": "def iterflatlist(values):\n    for element in values:\n        if hasattr(element, '__iter__') and (not isinstance(element, str)):\n            yield from iterflatlist(element)\n        else:\n            yield element\n\ndef strlist(values, seperator=','):\n    return values if isinstance(values, str) else seperator.join([str(item) for item in iterflatlist(values) if item is not None])\n\n\nprint(strlist([('M 1,2', ['L', (7, 7, 'H 1 2 3 4 5')])], ' '))\n"
+ },
+ {
+  "id": "twisted:greedyWrap-original folded",
+  "group": "twisted:greedyWrap",
+  "style": "original folded",
+  "answer": "['et', '', 'phone home.', '']",
+  "code": "def greedyWrap(inString, width=80):\n    outLines = []\n    if inString.find('\\n\\n') >= 0:\n        for para in inString.split('\\n\\n'):\n            outLines.extend(greedyWrap(para, width) + [''])\n        return outLines\n    inWords = inString.split()\n    column = 0\n    ptr_line = 0\n    while inWords:\n        column = column + len(inWords[ptr_line])\n        ptr_line = ptr_line + 1\n        if column > width:\n            if ptr_line == 1:\n                pass\n            else:\n                ptr_line = ptr_line - 1\n            l, inWords = (inWords[0:ptr_line], inWords[ptr_line:])\n            outLines.append(' '.join(l))\n            ptr_line = 0\n            column = 0\n        elif not len(inWords) > ptr_line:\n            outLines.append(' '.join(inWords))\n            del inWords[:]\n        else:\n            column = column + 1\n    return outLines\n\n\nprint(greedyWrap('et\\n\\nphone\\nhome.', 72))\n"
+ },
+ {
+  "id": "faker:luhn_checksum-original folded",
+  "group": "faker:luhn_checksum",
+  "style": "original folded",
+  "answer": "5",
+  "code": "def _digits_of(number):\n    return [int(digit) for digit in str(number)]\n\ndef luhn_checksum(number):\n    digits = _digits_of(number)\n    return (sum(digits[-1::-2]) + sum((sum(_digits_of(digit * 2)) for digit in digits[-2::-2]))) % 10\n\n\nprint(luhn_checksum(157815650))\n"
+ },
+ {
+  "id": "faker:luhn_checksum-simplified folded",
+  "group": "faker:luhn_checksum",
+  "style": "simplified folded",
+  "answer": "5",
+  "code": "def luhn_checksum(number):\n    digits_right_to_left = [int(character) for character in reversed(str(number))]\n    total = 0\n    for position, digit in enumerate(digits_right_to_left, start=1):\n        if position % 2 == 0:\n            tens, ones = divmod(digit * 2, 10)\n            total += tens + ones\n        else:\n            total += digit\n    return total % 10\n\n\nprint(luhn_checksum(157815650))\n"
+ },
+ {
+  "id": "dask:_smooth_chunks-simplified folded",
+  "group": "dask:_smooth_chunks",
+  "style": "simplified folded",
+  "answer": "[(1, 1, 1, 1, 1, 1, 1, 1), (7,)]",
+  "code": "import math\nfrom functools import reduce\nfrom operator import mul\n\ndef _cal_max_chunk_size(chunks, start, stop):\n    return int(reduce(mul, [max(chunks[axis]) for axis in range(start, stop + 1)]))\n\ndef _split_evenly(size, parts):\n    piece = math.ceil(size / parts)\n    pieces = [piece] * parts\n    for i in range(piece * parts - size):\n        pieces[i] -= 1\n    return pieces\n\ndef _smooth_chunks(ileft, ii, max_in_chunk, result_inchunks):\n    current_max = _cal_max_chunk_size(result_inchunks, ileft, ii)\n    if current_max == max_in_chunk:\n        return result_inchunks\n    axis = ileft\n    while all((size == 1 for size in result_inchunks[axis])):\n        axis += 1\n    if axis > ii:\n        return result_inchunks\n    chunks = result_inchunks[axis]\n    if len(chunks) == 1:\n        size = chunks[0]\n        parts = min(math.ceil(current_max / max_in_chunk), size)\n        new_chunks = _split_evenly(size, parts)\n        result_inchunks[axis] = tuple(new_chunks)\n        if axis < ii and all((size == 1 for size in new_chunks)):\n            return _smooth_chunks(ileft, ii, max_in_chunk, result_inchunks)\n    else:\n        other_max = current_max // max(chunks)\n        new_chunks = []\n        for size in chunks:\n            if size * other_max <= max_in_chunk:\n                new_chunks.append(size)\n            else:\n                parts = math.ceil(size * other_max / max_in_chunk)\n                new_chunks.extend(_split_evenly(size, parts))\n        result_inchunks[axis] = tuple(new_chunks)\n    return result_inchunks\n\n\nprint(_smooth_chunks(0, 1, 12, [(1, 2, 2, 1, 2), (7,)]))\n"
+ },
+ {
+  "id": "sqlglot:_redact-simplified folded",
+  "group": "sqlglot:_redact",
+  "style": "simplified folded",
+  "answer": " /* ....... */ ",
+  "code": "def _blank(text):\n    return ''.join((char if char.isspace() else '.' for char in text))\n\ndef _find_comment_end(sql, body_start, start, end, nested):\n    if not end:\n        newline = sql.find('\\n', body_start)\n        if newline == -1:\n            newline = len(sql)\n        return (newline, newline)\n    depth = 1\n    position = body_start\n    while position < len(sql):\n        if nested and sql.startswith(start, position):\n            depth += 1\n            position += len(start)\n        elif sql.startswith(end, position):\n            depth -= 1\n            if depth == 0:\n                return (position, position + len(end))\n            position += len(end)\n        else:\n            position += 1\n    return (len(sql), len(sql))\n\ndef _redact(sql, comments, nested):\n    if not sql or sql.isspace():\n        return sql\n    pieces = []\n    position = 0\n    while position < len(sql):\n        for start, end in comments:\n            if sql.startswith(start, position):\n                body_start = position + len(start)\n                body_end, comment_end = _find_comment_end(sql, body_start, start, end, nested)\n                pieces.append(sql[position:body_start] + _blank(sql[body_start:body_end]) + sql[body_end:comment_end])\n                position = comment_end\n                break\n        else:\n            pieces.append(_blank(sql[position]))\n            position += 1\n    return ''.join(pieces)\n\n\nprint(_redact(' /* private */ ', [('--', None), ('/*', '*/'), ('{#', '#}')], True))\n"
+ }
+]
