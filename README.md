@@ -1,31 +1,30 @@
 # mdlscore
 
-**How does the way code is written change what it costs a language model to understand?**
+**Shorter code is cheaper for a language model to read. Is it cheaper to understand?**
 
-This repository holds a small experiment and the tool it tested.
+This repository holds an experiment and the tool it tested.
 
 ## The experiment
 
-We rewrote 40 functions from 17 open-source Python packages in six equivalent styles, and had
-two Claude models say what each version prints. Compared with the original code:
+We took 60 real Python functions, changed how they are written but not what they return, and
+had two Claude models work out what each version prints.
 
-| Style | Tokens to read | Tokens to work it out (Haiku / Sonnet) |
-| --- | --- | --- |
-| Clear | 1.16× | 0.85× / 0.85× |
-| Meaningless names | 1.00× | 1.13× / 1.31× |
-| Short | 0.48× | 1.13× / 1.48× |
-| Packed into few statements | 0.76× | 1.41× / 1.44× |
-| Wordy | 4.2× | 1.08× / 1.03× |
+| Change | Tokens to read | Bits to describe | Tokens to work it out (Haiku / Sonnet) |
+| --- | --- | --- | --- |
+| **Simplify** | 0.89× | 0.88× | **0.79× / 0.78×** |
+| **Pack** the same steps into fewer statements | 0.95× | 1.14× | **1.45× / 1.48×** |
+| Spread them over more statements | 1.28× | 1.30× | 1.09× / 1.07× |
+| Add comments | 1.39× | 1.66× | 1.04× / 1.00× |
 
-- **Short code is quicker to read but takes more thinking.** At usual prices, where a written
-  token costs five read ones, short code costs about the same as the original. Clear code is the
-  cheapest style on average.
-- **Counting tokens is enough to predict the total.** We expected the bits that `mdlscore`
-  measures to do better. They did on generated puzzles, but not reliably on real functions.
-- **Nothing we tried predicts the thinking well**, though it does differ between versions.
+- **Simplify, don't pack.** Both make code shorter, but packed code costs almost half as much
+  thinking again. It also makes bugs costlier to fix. Accuracy hardly changes, so the cost is hidden.
+- **Ordinary concise code is fine.** Inlining a value or using a comprehension had no clear
+  cost. Golfing did.
+- **Bits see what token counts miss.** At usual prices, they predict better than token
+  counts which version of a function is cheaper, though far from perfectly.
 
-Some of these differences are within noise. Read the [paper](paper/paper.pdf) for the
-intervals and limits, or the [data and scripts](paper).
+These are short functions and two models from one family. The [paper](paper/paper.pdf) has the
+intervals and limits, and [`paper/`](paper) the data and scripts.
 
 ## The tool
 
@@ -38,9 +37,9 @@ $ mdlscore
 changed, given the rest of your codebase. Fewer bits means the code is more predictable. It runs
 locally, so your code never leaves your machine.
 
-**Treat it as a research tool, not a quality check.** On real functions, bits predicted what
-code costs a model no better than its token count. On real commits, they couldn't tell edits
-described as clarifying from ordinary ones of about the same length.
+**Treat it as a hint, not a quality check.** In the experiment, bits rose when code was golfed
+and fell when it was simplified. But they also rise with useful comments, and on real commits they
+couldn't tell edits described as clarifying from ordinary ones of about the same length.
 
 ### Install
 

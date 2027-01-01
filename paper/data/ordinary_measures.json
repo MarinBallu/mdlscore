@@ -1,0 +1,722 @@
+{
+ "opt_einsum:can_blas-original folded": {
+  "bits": 759.1039697256372,
+  "bits per token": 2.0627825264283617,
+  "characters": 1200,
+  "lines": 26,
+  "gzip": 454,
+  "cyclomatic": 20,
+  "halstead": 1518.2291005689788,
+  "nesting": 13
+ },
+ "opt_einsum:can_blas-simplified folded": {
+  "bits": 675.1898204824073,
+  "bits per token": 1.9917103849038564,
+  "characters": 1302,
+  "lines": 33,
+  "gzip": 472,
+  "cyclomatic": 16,
+  "halstead": 1318.8985510532316,
+  "nesting": 11
+ },
+ "twisted:stringyString-original folded": {
+  "bits": 564.274890363751,
+  "bits per token": 1.6645277001880558,
+  "characters": 1268,
+  "lines": 34,
+  "gzip": 477,
+  "cyclomatic": 13,
+  "halstead": 1559.9994333213613,
+  "nesting": 15
+ },
+ "twisted:stringyString-simplified folded": {
+  "bits": 491.8853948651224,
+  "bits per token": 1.5468094178148504,
+  "characters": 1367,
+  "lines": 36,
+  "gzip": 469,
+  "cyclomatic": 13,
+  "halstead": 1403.2117004356298,
+  "nesting": 12
+ },
+ "xarray:_element_formatter-original folded": {
+  "bits": 1602.6545579884653,
+  "bits per token": 2.4356452249064824,
+  "characters": 2261,
+  "lines": 33,
+  "gzip": 900,
+  "cyclomatic": 8,
+  "halstead": 2138.294467644486,
+  "nesting": 12
+ },
+ "xarray:_element_formatter-simplified folded": {
+  "bits": 561.9339450718788,
+  "bits per token": 2.0069069466852816,
+  "characters": 1003,
+  "lines": 22,
+  "gzip": 456,
+  "cyclomatic": 8,
+  "halstead": 1104.0,
+  "nesting": 11
+ },
+ "passlib:group_string-simplified folded": {
+  "bits": 349.03170699257697,
+  "bits per token": 2.7482811574218657,
+  "characters": 443,
+  "lines": 10,
+  "gzip": 271,
+  "cyclomatic": 4,
+  "halstead": 364.6617355940265,
+  "nesting": 10
+ },
+ "virtualenv:_prompt_literal-simplified folded": {
+  "bits": 354.77279056784306,
+  "bits per token": 3.583563541089324,
+  "characters": 328,
+  "lines": 6,
+  "gzip": 216,
+  "cyclomatic": 3,
+  "halstead": 240.0,
+  "nesting": 11
+ },
+ "coloraide:_pretty_array-simplified folded": {
+  "bits": 619.1525124760421,
+  "bits per token": 2.1131485067441713,
+  "characters": 965,
+  "lines": 17,
+  "gzip": 426,
+  "cyclomatic": 8,
+  "halstead": 1198.4511947926624,
+  "nesting": 15
+ },
+ "mido:expand_alsa_port_name-original folded": {
+  "bits": 323.05826517001015,
+  "bits per token": 2.0977809426624034,
+  "characters": 561,
+  "lines": 15,
+  "gzip": 229,
+  "cyclomatic": 7,
+  "halstead": 313.8225751427889,
+  "nesting": 11
+ },
+ "mido:expand_alsa_port_name-simplified folded": {
+  "bits": 325.827356455691,
+  "bits per token": 2.15779706262047,
+  "characters": 547,
+  "lines": 14,
+  "gzip": 228,
+  "cyclomatic": 7,
+  "halstead": 313.8225751427889,
+  "nesting": 11
+ },
+ "sqlglot:_alias-simplified folded": {
+  "bits": 306.23352989106877,
+  "bits per token": 2.3924494522739748,
+  "characters": 459,
+  "lines": 12,
+  "gzip": 269,
+  "cyclomatic": 5,
+  "halstead": 411.5468158846871,
+  "nesting": 11
+ },
+ "falcon:_parse_header_old_stdlib-original folded": {
+  "bits": 431.0383842723366,
+  "bits per token": 1.6903466049895552,
+  "characters": 845,
+  "lines": 24,
+  "gzip": 390,
+  "cyclomatic": 9,
+  "halstead": 1038.4695389185492,
+  "nesting": 14
+ },
+ "falcon:_parse_header_old_stdlib-simplified folded": {
+  "bits": 402.7575901851253,
+  "bits per token": 1.6993991147051701,
+  "characters": 895,
+  "lines": 24,
+  "gzip": 416,
+  "cyclomatic": 9,
+  "halstead": 919.236194450421,
+  "nesting": 12
+ },
+ "click:join_options-original folded": {
+  "bits": 358.63013303373555,
+  "bits per token": 2.3439877976061148,
+  "characters": 521,
+  "lines": 14,
+  "gzip": 288,
+  "cyclomatic": 6,
+  "halstead": 544.3964285428116,
+  "nesting": 9
+ },
+ "click:join_options-simplified folded": {
+  "bits": 278.1624830931274,
+  "bits per token": 2.418804200809803,
+  "characters": 478,
+  "lines": 10,
+  "gzip": 226,
+  "cyclomatic": 4,
+  "halstead": 377.40452510528877,
+  "nesting": 10
+ },
+ "mistune:_clean_list_item_text-original folded": {
+  "bits": 549.44222600217,
+  "bits per token": 1.226433540183415,
+  "characters": 1781,
+  "lines": 59,
+  "gzip": 520,
+  "cyclomatic": 20,
+  "halstead": 1757.3942985382716,
+  "nesting": 10
+ },
+ "mistune:_clean_list_item_text-simplified folded": {
+  "bits": 325.2389721622816,
+  "bits per token": 2.463931607290012,
+  "characters": 538,
+  "lines": 13,
+  "gzip": 266,
+  "cyclomatic": 5,
+  "halstead": 422.25941582377817,
+  "nesting": 12
+ },
+ "pypinyin:get_initials-original folded": {
+  "bits": 241.41518948312105,
+  "bits per token": 1.7882606628379338,
+  "characters": 365,
+  "lines": 8,
+  "gzip": 220,
+  "cyclomatic": 4,
+  "halstead": 305.72817064368866,
+  "nesting": 8
+ },
+ "pypinyin:get_initials-simplified folded": {
+  "bits": 229.7058841576638,
+  "bits per token": 1.946660035234439,
+  "characters": 336,
+  "lines": 7,
+  "gzip": 204,
+  "cyclomatic": 4,
+  "halstead": 287.5920319992112,
+  "nesting": 8
+ },
+ "opt_einsum:convert_to_valid_einsum_chars-original folded": {
+  "bits": 442.49594001759965,
+  "bits per token": 3.0101764627047594,
+  "characters": 459,
+  "lines": 7,
+  "gzip": 318,
+  "cyclomatic": 5,
+  "halstead": 385.4995490565423,
+  "nesting": 11
+ },
+ "opt_einsum:convert_to_valid_einsum_chars-simplified folded": {
+  "bits": 422.0294652273323,
+  "bits per token": 2.7583625178257014,
+  "characters": 506,
+  "lines": 8,
+  "gzip": 315,
+  "cyclomatic": 5,
+  "halstead": 425.99307639952207,
+  "nesting": 11
+ },
+ "dnspython:_escapify-simplified folded": {
+  "bits": 482.50426683953725,
+  "bits per token": 2.651122345272183,
+  "characters": 623,
+  "lines": 9,
+  "gzip": 331,
+  "cyclomatic": 9,
+  "halstead": 551.8278564756627,
+  "nesting": 10
+ },
+ "jc:_unquoted_problem-original folded": {
+  "bits": 435.13233083825764,
+  "bits per token": 2.1020885547741917,
+  "characters": 933,
+  "lines": 24,
+  "gzip": 329,
+  "cyclomatic": 17,
+  "halstead": 605.4033765218435,
+  "nesting": 13
+ },
+ "jc:_unquoted_problem-simplified folded": {
+  "bits": 507.60481828488656,
+  "bits per token": 2.307294628567666,
+  "characters": 980,
+  "lines": 25,
+  "gzip": 371,
+  "cyclomatic": 16,
+  "halstead": 626.0712529815829,
+  "nesting": 12
+ },
+ "dask:_validate_normalize_axes-original folded": {
+  "bits": 1290.2284859360318,
+  "bits per token": 1.5792270329694391,
+  "characters": 3082,
+  "lines": 50,
+  "gzip": 912,
+  "cyclomatic": 41,
+  "halstead": 2569.711603957062,
+  "nesting": 12
+ },
+ "twisted:unparseEndpoint-original folded": {
+  "bits": 324.0239656408005,
+  "bits per token": 2.86746872248496,
+  "characters": 461,
+  "lines": 8,
+  "gzip": 258,
+  "cyclomatic": 4,
+  "halstead": 384.6962262708725,
+  "nesting": 12
+ },
+ "twisted:unparseEndpoint-simplified folded": {
+  "bits": 271.020376561207,
+  "bits per token": 2.4198247907250625,
+  "characters": 493,
+  "lines": 9,
+  "gzip": 255,
+  "cyclomatic": 3,
+  "halstead": 378.329558951884,
+  "nesting": 10
+ },
+ "tornado:_normalize_url_like_browser-original folded": {
+  "bits": 179.47483152021329,
+  "bits per token": 2.991247192003555,
+  "characters": 226,
+  "lines": 4,
+  "gzip": 154,
+  "cyclomatic": 2,
+  "halstead": 181.52097998526924,
+  "nesting": 16
+ },
+ "tornado:_normalize_url_like_browser-simplified folded": {
+  "bits": 186.64642550952,
+  "bits per token": 3.110773758492,
+  "characters": 232,
+  "lines": 4,
+  "gzip": 155,
+  "cyclomatic": 2,
+  "halstead": 181.52097998526924,
+  "nesting": 18
+ },
+ "faker:company_id_checksum-original folded": {
+  "bits": 264.2890031236608,
+  "bits per token": 1.308361401602281,
+  "characters": 452,
+  "lines": 11,
+  "gzip": 236,
+  "cyclomatic": 5,
+  "halstead": 666.0506574737502,
+  "nesting": 12
+ },
+ "faker:company_id_checksum-simplified folded": {
+  "bits": 288.04380821220434,
+  "bits per token": 1.62736614809155,
+  "characters": 509,
+  "lines": 9,
+  "gzip": 255,
+  "cyclomatic": 3,
+  "halstead": 513.1865721519059,
+  "nesting": 12
+ },
+ "pypinyin:to_initials-original folded": {
+  "bits": 266.73347921962994,
+  "bits per token": 1.7320355793482465,
+  "characters": 443,
+  "lines": 10,
+  "gzip": 233,
+  "cyclomatic": 4,
+  "halstead": 359.03152714370583,
+  "nesting": 8
+ },
+ "pypinyin:to_initials-simplified folded": {
+  "bits": 252.2335311185469,
+  "bits per token": 2.1019460926545572,
+  "characters": 353,
+  "lines": 7,
+  "gzip": 210,
+  "cyclomatic": 4,
+  "halstead": 287.5920319992112,
+  "nesting": 8
+ },
+ "deepdiff:stringify_path-original folded": {
+  "bits": 742.6628465649596,
+  "bits per token": 2.0629523515693324,
+  "characters": 1421,
+  "lines": 38,
+  "gzip": 580,
+  "cyclomatic": 18,
+  "halstead": 1383.6931018885534,
+  "nesting": 11
+ },
+ "deepdiff:stringify_path-simplified folded": {
+  "bits": 698.5205961538732,
+  "bits per token": 2.0913790304008177,
+  "characters": 1312,
+  "lines": 30,
+  "gzip": 576,
+  "cyclomatic": 14,
+  "halstead": 1247.9298824563195,
+  "nesting": 12
+ },
+ "wasabi:_get_max_widths-original folded": {
+  "bits": 348.39964736101564,
+  "bits per token": 2.386298954527504,
+  "characters": 475,
+  "lines": 8,
+  "gzip": 254,
+  "cyclomatic": 6,
+  "halstead": 452.36388806542584,
+  "nesting": 14
+ },
+ "wasabi:_get_max_widths-simplified folded": {
+  "bits": 327.5349653168018,
+  "bits per token": 2.322943016431218,
+  "characters": 463,
+  "lines": 8,
+  "gzip": 254,
+  "cyclomatic": 6,
+  "halstead": 441.7200318756511,
+  "nesting": 13
+ },
+ "mistune:_build_list_item_source-original folded": {
+  "bits": 696.4072953538504,
+  "bits per token": 1.2896431395441674,
+  "characters": 2113,
+  "lines": 68,
+  "gzip": 625,
+  "cyclomatic": 23,
+  "halstead": 2168.0524126902437,
+  "nesting": 10
+ },
+ "mistune:_build_list_item_source-simplified folded": {
+  "bits": 440.29293306688675,
+  "bits per token": 2.257912477266086,
+  "characters": 753,
+  "lines": 16,
+  "gzip": 342,
+  "cyclomatic": 6,
+  "halstead": 675.49793084855,
+  "nesting": 12
+ },
+ "jc:unescape_backslashes-simplified folded": {
+  "bits": 707.5424152735534,
+  "bits per token": 1.6265342879851803,
+  "characters": 1744,
+  "lines": 44,
+  "gzip": 590,
+  "cyclomatic": 15,
+  "halstead": 1508.8055408242078,
+  "nesting": 11
+ },
+ "mistune:_parse_link_href-original folded": {
+  "bits": 777.8326877840282,
+  "bits per token": 1.2730485888445633,
+  "characters": 2121,
+  "lines": 62,
+  "gzip": 619,
+  "cyclomatic": 33,
+  "halstead": 2533.4569731766114,
+  "nesting": 10
+ },
+ "mistune:_parse_link_href-simplified folded": {
+  "bits": 847.6358613997007,
+  "bits per token": 1.3101017950536333,
+  "characters": 2241,
+  "lines": 60,
+  "gzip": 659,
+  "cyclomatic": 29,
+  "halstead": 2398.095195840914,
+  "nesting": 10
+ },
+ "mistune:_strip_continuation_indent-simplified folded": {
+  "bits": 359.71017307426433,
+  "bits per token": 2.1669287534594237,
+  "characters": 610,
+  "lines": 17,
+  "gzip": 306,
+  "cyclomatic": 6,
+  "halstead": 657.8627255790088,
+  "nesting": 15
+ },
+ "coloraide:trace-simplified folded": {
+  "bits": 376.50902014873657,
+  "bits per token": 1.4315932325047018,
+  "characters": 912,
+  "lines": 23,
+  "gzip": 434,
+  "cyclomatic": 11,
+  "halstead": 920.5011082189872,
+  "nesting": 10
+ },
+ "pdfminer_six:get_bound-original folded": {
+  "bits": 201.1161266778305,
+  "bits per token": 1.2338412679621502,
+  "characters": 317,
+  "lines": 10,
+  "gzip": 192,
+  "cyclomatic": 2,
+  "halstead": 420.0,
+  "nesting": 7
+ },
+ "prompt_toolkit:_get_closest_ansi_color-original folded": {
+  "bits": 492.63251742545174,
+  "bits per token": 0.9584290222285053,
+  "characters": 1123,
+  "lines": 15,
+  "gzip": 465,
+  "cyclomatic": 6,
+  "halstead": 1292.0769975675055,
+  "nesting": 11
+ },
+ "prompt_toolkit:_get_closest_ansi_color-simplified folded": {
+  "bits": 524.8904340474713,
+  "bits per token": 1.0393869981138046,
+  "characters": 1122,
+  "lines": 11,
+  "gzip": 459,
+  "cyclomatic": 5,
+  "halstead": 1266.1922709800706,
+  "nesting": 11
+ },
+ "jc:normalize_key-original folded": {
+  "bits": 241.048572002485,
+  "bits per token": 2.0427845084956355,
+  "characters": 454,
+  "lines": 13,
+  "gzip": 264,
+  "cyclomatic": 4,
+  "halstead": 276.7159976350619,
+  "nesting": 12
+ },
+ "jc:normalize_key-simplified folded": {
+  "bits": 211.65696261126894,
+  "bits per token": 3.206923675928317,
+  "characters": 301,
+  "lines": 8,
+  "gzip": 205,
+  "cyclomatic": 3,
+  "halstead": 221.65453584679364,
+  "nesting": 9
+ },
+ "dynaconf:skip_comments_and_array_ws-original folded": {
+  "bits": 1224.0303933856885,
+  "bits per token": 2.2500558701942803,
+  "characters": 1733,
+  "lines": 59,
+  "gzip": 741,
+  "cyclomatic": 14,
+  "halstead": 1953.5844854294378,
+  "nesting": 12
+ },
+ "dynaconf:skip_comments_and_array_ws-simplified folded": {
+  "bits": 557.69946253884,
+  "bits per token": 1.7003032394476827,
+  "characters": 1155,
+  "lines": 33,
+  "gzip": 531,
+  "cyclomatic": 10,
+  "halstead": 1142.2940734175177,
+  "nesting": 11
+ },
+ "black:_toggle_fexpr_quotes-simplified folded": {
+  "bits": 533.3278313540179,
+  "bits per token": 1.616144943497024,
+  "characters": 1447,
+  "lines": 39,
+  "gzip": 505,
+  "cyclomatic": 15,
+  "halstead": 1287.702149842657,
+  "nesting": 12
+ },
+ "coverage:format_lines-original folded": {
+  "bits": 618.1015306242032,
+  "bits per token": 1.7761538236327679,
+  "characters": 1173,
+  "lines": 32,
+  "gzip": 463,
+  "cyclomatic": 16,
+  "halstead": 1286.0109083770476,
+  "nesting": 15
+ },
+ "coverage:format_lines-simplified folded": {
+  "bits": 532.5607392001664,
+  "bits per token": 1.6487948582048495,
+  "characters": 1211,
+  "lines": 31,
+  "gzip": 459,
+  "cyclomatic": 16,
+  "halstead": 1194.0,
+  "nesting": 15
+ },
+ "dask:_get_coord_mapping-original folded": {
+  "bits": 835.0788054329985,
+  "bits per token": 2.135751420544753,
+  "characters": 1441,
+  "lines": 33,
+  "gzip": 538,
+  "cyclomatic": 13,
+  "halstead": 1534.0406359950855,
+  "nesting": 12
+ },
+ "faker:calculate_vin_str_weight-original folded": {
+  "bits": 300.9449175357495,
+  "bits per token": 1.929134086767625,
+  "characters": 416,
+  "lines": 8,
+  "gzip": 237,
+  "cyclomatic": 6,
+  "halstead": 504.6426221872951,
+  "nesting": 11
+ },
+ "faker:calculate_vin_str_weight-simplified folded": {
+  "bits": 300.9137019966873,
+  "bits per token": 1.9667562222005706,
+  "characters": 461,
+  "lines": 9,
+  "gzip": 246,
+  "cyclomatic": 5,
+  "halstead": 535.0242986264551,
+  "nesting": 12
+ },
+ "url_normalize:_remove_relative_dot_segments-simplified folded": {
+  "bits": 294.1481851874306,
+  "bits per token": 1.7405218058427847,
+  "characters": 690,
+  "lines": 19,
+  "gzip": 292,
+  "cyclomatic": 9,
+  "halstead": 472.31347620992267,
+  "nesting": 10
+ },
+ "falcon:parse_header-original folded": {
+  "bits": 562.7407060560479,
+  "bits per token": 1.598695187659227,
+  "characters": 1290,
+  "lines": 36,
+  "gzip": 508,
+  "cyclomatic": 14,
+  "halstead": 1492.4902149688041,
+  "nesting": 14
+ },
+ "falcon:parse_header-simplified folded": {
+  "bits": 376.3967498742533,
+  "bits per token": 1.7671208914284193,
+  "characters": 870,
+  "lines": 23,
+  "gzip": 406,
+  "cyclomatic": 9,
+  "halstead": 833.8465252698098,
+  "nesting": 12
+ },
+ "xarray:dim_summary_limited-original folded": {
+  "bits": 1660.461509686038,
+  "bits per token": 2.4064659560667216,
+  "characters": 2398,
+  "lines": 35,
+  "gzip": 939,
+  "cyclomatic": 9,
+  "halstead": 2338.0,
+  "nesting": 12
+ },
+ "xarray:dim_summary_limited-simplified folded": {
+  "bits": 555.6127323704447,
+  "bits per token": 2.088769670565582,
+  "characters": 953,
+  "lines": 22,
+  "gzip": 450,
+  "cyclomatic": 9,
+  "halstead": 1134.3586786156034,
+  "nesting": 11
+ },
+ "sh:_aggregate_keywords-original folded": {
+  "bits": 411.1793577083615,
+  "bits per token": 1.9036081375387108,
+  "characters": 1033,
+  "lines": 26,
+  "gzip": 370,
+  "cyclomatic": 12,
+  "halstead": 826.5637591304583,
+  "nesting": 14
+ },
+ "sh:_aggregate_keywords-simplified folded": {
+  "bits": 368.13828056594195,
+  "bits per token": 2.0681925874491123,
+  "characters": 880,
+  "lines": 21,
+  "gzip": 362,
+  "cyclomatic": 11,
+  "halstead": 737.4152944562944,
+  "nesting": 12
+ },
+ "svgwrite:strlist-original folded": {
+  "bits": 322.85697117199544,
+  "bits per token": 2.391533119792559,
+  "characters": 524,
+  "lines": 12,
+  "gzip": 272,
+  "cyclomatic": 8,
+  "halstead": 383.0987084813817,
+  "nesting": 10
+ },
+ "svgwrite:strlist-simplified folded": {
+  "bits": 299.6821631269441,
+  "bits per token": 2.497351359391201,
+  "characters": 447,
+  "lines": 9,
+  "gzip": 254,
+  "cyclomatic": 7,
+  "halstead": 338.6144687658818,
+  "nesting": 10
+ },
+ "twisted:greedyWrap-original folded": {
+  "bits": 468.40620229354556,
+  "bits per token": 1.95169250955644,
+  "characters": 900,
+  "lines": 28,
+  "gzip": 345,
+  "cyclomatic": 7,
+  "halstead": 760.3167566118052,
+  "nesting": 10
+ },
+ "faker:luhn_checksum-original folded": {
+  "bits": 155.10410290034295,
+  "bits per token": 1.8247541517687407,
+  "characters": 269,
+  "lines": 6,
+  "gzip": 166,
+  "cyclomatic": 3,
+  "halstead": 302.86336008962905,
+  "nesting": 12
+ },
+ "faker:luhn_checksum-simplified folded": {
+  "bits": 170.847983628921,
+  "bits per token": 1.5531634875356455,
+  "characters": 400,
+  "lines": 11,
+  "gzip": 234,
+  "cyclomatic": 4,
+  "halstead": 349.0333754971397,
+  "nesting": 9
+ },
+ "dask:_smooth_chunks-simplified folded": {
+  "bits": 732.0726337245278,
+  "bits per token": 1.7640304427097055,
+  "characters": 1591,
+  "lines": 40,
+  "gzip": 526,
+  "cyclomatic": 13,
+  "halstead": 1517.1429239589718,
+  "nesting": 11
+ },
+ "sqlglot:_redact-simplified folded": {
+  "bits": 543.2684615945573,
+  "bits per token": 1.5566431564313963,
+  "characters": 1505,
+  "lines": 40,
+  "gzip": 514,
+  "cyclomatic": 15,
+  "halstead": 1435.2384356902185,
+  "nesting": 14
+ }
+}

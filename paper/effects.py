@@ -88,8 +88,26 @@ def measures_report(functions):
     print(f"\n{'rank correlation':18}{'cost':>22}{'effort':>22}")
     for name in ("length", *names):
         print(f"{name:18}{show(interval(correlations(name, 'cost'))):>22}{show(interval(correlations(name, 'effort'))):>22}")
-    difference = [b - t for b, t in zip(correlations("bits", "cost"), correlations("length", "cost"))]
-    print("bits minus length, with cost", show(interval(difference)))
+    print("\nbits minus length, in rank correlation with cost")
+    for price in (1, 2, 3, PRICE, 10, 20):
+        for f in functions:
+            for v in f.values():
+                v["priced"] = v["length"] + price * v["effort"]
+        difference = [b - t for b, t in zip(correlations("bits", "priced"), correlations("length", "priced"))]
+        print(f"  a written token costs {price:2}", show(interval(difference)))
+    print("\nratio of              bits               nesting")
+    for name, pairs in CONTRASTS.items():
+        if all(style in functions[0] for pair in pairs for style in pair):
+            print(f"{name:18}", *(percent(ratios(functions, pairs, k)) for k in ("bits", "nesting")))
+
+
+def rereadings(functions):
+    """How often code must be read from the cache before the tokens that packing saves pay for
+    the extra effort. Writing to the cache costs 1.25 read tokens, and reading from it 0.1."""
+    for base in ("original", "simplified"):
+        saved = sum(f[base]["length"] - f[base + " packed"]["length"] for f in functions)
+        extra = PRICE * sum(f[base + " packed"]["effort"] - f[base]["effort"] for f in functions)
+        print(f"packing the {base} pays after {(extra / saved - 1.25) / 0.1:.0f} readings per answer")
 
 
 if __name__ == "__main__":
@@ -100,3 +118,4 @@ if __name__ == "__main__":
     report(functions)
     if measures:
         measures_report(functions)
+        rereadings(functions)

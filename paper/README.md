@@ -1,29 +1,41 @@
-# Short Code, Long Thoughts
+# Simplify, Don't Pack
 
-[Paper](paper.pdf) · [Protocol](PROTOCOL.md), fixed before the real functions were read
+[Paper](paper.pdf) · Protocols, each fixed before its data was collected: [first study](PROTOCOL.md), [second study](PROTOCOL2.md)
 
-Recompute every number and figure from the recorded readings:
+Recompute the paper's numbers from the recorded readings. Only the figure needs a package,
+`matplotlib`:
 
 ```
-pip install matplotlib
-python analyse.py data/real.json data/real_measures.json data/real_haiku.jsonl data/real_sonnet.jsonl
-python analyse.py data/generated.json data/generated_measures.json data/generated_haiku.jsonl data/generated_sonnet.jsonl
-python styles.py
+python effects.py data/twins.json data/twins_haiku.jsonl data/twins_measures.json    # predictions 1 to 4
+python effects.py data/twins.json data/twins_sonnet.jsonl data/twins_measures.json
+python effects.py data/bugs.json data/bugs_haiku.jsonl      # prediction 5
+python effects.py data/bugs.json data/bugs_sonnet.jsonl
+python ordinary_effects.py                                  # ordinary folds
+python operations.py data/twins.json                        # operations and statements
+python first_study.py                                       # the first study
+python figure.py
 ```
 
-Repeat the experiment:
+Repeat the second study:
 
 | Step | Script |
 | --- | --- |
-| Record calls from a package's tests | `harvest.sh` (uses `callcap.py`) |
+| Record calls from a package's tests | `harvest.sh`, with `callcap.py` |
 | Turn functions into standalone programs | `slice.py` |
-| Choose 40 functions | `select_functions.py` |
-| Write the six versions of each | `versions.py` |
+| Choose the functions | `select_functions.py` |
+| Simplify them with a model, then pack and spread them | `twins.py`, with `pack.py` |
+| Plant bugs, and judge the fixes | `bugs.py` |
+| Pack with ordinary folds only | `ordinary.py` |
 | Compute the measures (needs `mdlscore`) | `measures.py` |
-| Ask a model what each program prints | `read.py` |
+| Ask a model about each program | `read.py` |
 
-`versions.py` and `read.py` call the `claude` command line tool, which needs an account. All
-readings cost about $8 at list prices.
+`twins.py` and `read.py` call the `claude` command line tool, which needs an account. The second
+study's readings cost about $12 at list prices.
 
-The functions in `data/` come from the packages listed in `data/functions.json`, under the
-licences in `data/licenses/`.
+The first study asked a model to write all the versions, with `versions.py`, and is analysed by
+`analyse.py`. Its files in `data/` start with `real`, and those of an earlier trial on random
+programs with `generated`.
+
+The functions in `data/` come from the packages listed in `data/functions.json` and
+`data/functions2.json`, under the licences in `data/licenses/`. `data/harvested.txt` lists every
+package whose tests were run.
