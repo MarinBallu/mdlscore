@@ -6,9 +6,10 @@ import json
 import sys
 from collections import defaultdict
 from math import exp, log
-from statistics import mean, median
+from statistics import fmean as mean, median
 
 from analyse import interval, spearman
+from read import matches
 
 PRICE = 5  # a written token costs as much as five read ones
 CONTRASTS = {  # effort of the first over the second, as a mean of log ratios
@@ -37,7 +38,7 @@ def load(programs, rows, measures):
         length, effort = rs[0]["input_tokens"] - overhead, mean(r["output_tokens"] for r in rs)
         functions[p["group"]][p["style"]] = {
             "length": length, "effort": effort, "cost": length + PRICE * effort,
-            "correct": mean(r["correct"] for r in rs), **measures.get(p["id"], {})}
+            "correct": mean(r["correct"] if "prompt" in p else matches(r["answer"], p["answer"]) for r in rs), **measures.get(p["id"], {})}
     return list(functions.values())
 
 
@@ -84,9 +85,9 @@ def measures_report(functions):
         return [spearman([v[measure] for v in f.values()], [v[outcome] for v in f.values()]) for f in functions]
 
     names = [k for k in functions[0]["original"] if k not in ("length", "effort", "cost", "correct", "tokens")]
-    print(f"\n{'rank correlation':18}{'cost':>20}{'effort':>20}")
+    print(f"\n{'rank correlation':18}{'cost':>22}{'effort':>22}")
     for name in ("length", *names):
-        print(f"{name:18}{show(interval(correlations(name, 'cost'))):>20}{show(interval(correlations(name, 'effort'))):>20}")
+        print(f"{name:18}{show(interval(correlations(name, 'cost'))):>22}{show(interval(correlations(name, 'effort'))):>22}")
     difference = [b - t for b, t in zip(correlations("bits", "cost"), correlations("length", "cost"))]
     print("bits minus length, with cost", show(interval(difference)))
 

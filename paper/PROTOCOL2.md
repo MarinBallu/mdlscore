@@ -72,3 +72,6 @@ Whatever the outcome, it is reported. Changes made later are listed below.
 - Added after seeing Sonnet's results, and exploratory: `ordinary.py` packs with ordinary folds
   only, without assignment expressions or other unusual constructs, to see whether these explain
   the effect of packing.
+- The rule "a reply's last line is its answer" could never match six functions whose answer has
+  several lines. A reply is now right if it ends with the answer, line by line, ignoring blank
+  lines and surrounding spaces. This changes accuracy only.

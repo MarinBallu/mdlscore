@@ -4,7 +4,7 @@ import random
 import sys
 from collections import defaultdict
 from itertools import combinations
-from statistics import mean
+from statistics import fmean as mean
 
 MEASURES = ("bits", "tokens", "characters", "lines", "gzip", "halstead", "cyclomatic", "nesting",
             "bits per token")

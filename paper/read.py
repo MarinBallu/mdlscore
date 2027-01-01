@@ -14,10 +14,15 @@ from concurrent.futures import ThreadPoolExecutor
 PROMPT = "What does this Python program print? Reply with just what it prints.\n\n```python\n{code}```\n"
 
 
-def final_answer(reply):
-    """The last line of a reply, without markdown. Models sometimes reason before answering."""
-    lines = [line.strip().strip("`*").strip() for line in reply.splitlines()]
-    return next((line for line in reversed(lines) if line), "")
+def lines(text):
+    """The lines that aren't blank, without markdown or surrounding spaces."""
+    return [line for line in (line.strip().strip("`*").strip() for line in text.splitlines()) if line]
+
+
+def matches(reply, answer):
+    """Whether a reply ends with the answer. Models sometimes reason before answering."""
+    expected = lines(answer)
+    return lines(reply)[-len(expected):] == expected
 
 
 def ask(prompt, model):
@@ -41,7 +46,7 @@ def record(program, reading, reply):
         "thinking_tokens": usage.get("output_tokens_details", {}).get("thinking_tokens"),
         "input_tokens": sum(usage[k] for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
         "answer": answer,
-        "correct": final_answer(answer) == program["answer"],
+        "correct": matches(answer, program["answer"]),
         "stop": reply["stop_reason"],
         "usd": reply["total_cost_usd"],
     }
