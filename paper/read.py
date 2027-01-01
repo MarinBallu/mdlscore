@@ -1,20 +1,72 @@
-"""Ask a Claude model what each program prints. Usage: read.py programs.json out.jsonl model readings [workers]"""
-import json,subprocess,sys,os,tempfile,threading; from concurrent.futures import ThreadPoolExecutor
-PROMPT="What does this Python program print? Reply with just what it prints.\n\n```python\n{}```\n"
-def ask(code,model):
-    with tempfile.TemporaryDirectory() as d:
-        p=subprocess.run(["claude","-p","--model",model,"--tools","","--output-format","json"],input=PROMPT.format(code),capture_output=True,text=True,cwd=d,timeout=600)
-    return json.loads(p.stdout)
-if __name__=="__main__":
-    src,out,model,n=sys.argv[1:5]; W=int(sys.argv[5]) if len(sys.argv)>5 else 8; P=json.load(open(src)); done=set(); lock=threading.Lock()
-    if os.path.exists(out): done={(r["id"],r["reading"]) for r in map(json.loads,open(out))}
-    todo=[(p,k) for k in range(int(n)) for p in P if (p["id"],k) not in done]
-    def go(t):
-        p,k=t
+"""Ask a Claude model about each program, and record what it answers and spends.
+
+Usage: read.py programs.json readings.jsonl model readings [workers]
+Running it again only adds what is missing.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
+
+PROMPT = "What does this Python program print? Reply with just what it prints.\n\n```python\n{code}```\n"
+
+
+def final_answer(reply):
+    """The last line of a reply, without markdown. Models sometimes reason before answering."""
+    lines = [line.strip().strip("`*").strip() for line in reply.splitlines()]
+    return next((line for line in reversed(lines) if line), "")
+
+
+def ask(prompt, model):
+    """Claude Code without tools, in an empty directory."""
+    command = ["claude", "-p", "--model", model, "--tools", "", "--output-format", "json"]
+    with tempfile.TemporaryDirectory() as directory:
+        run = subprocess.run(command, input=prompt, capture_output=True, text=True, cwd=directory, timeout=600)
+    reply = json.loads(run.stdout)
+    if reply["is_error"]:
+        raise RuntimeError(reply.get("result"))
+    return reply
+
+
+def record(program, reading, reply):
+    usage, answer = reply["usage"], (reply.get("result") or "").strip()
+    return {
+        "id": program["id"],
+        "reading": reading,
+        "model": next(iter(reply["modelUsage"])),
+        "output_tokens": usage["output_tokens"],
+        "thinking_tokens": usage.get("output_tokens_details", {}).get("thinking_tokens"),
+        "input_tokens": sum(usage[k] for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")),
+        "answer": answer,
+        "correct": final_answer(answer) == program["answer"],
+        "stop": reply["stop_reason"],
+        "usd": reply["total_cost_usd"],
+    }
+
+
+def main(programs, out, model, readings, workers=8):
+    programs = json.load(open(programs))
+    done = {(r["id"], r["reading"]) for r in map(json.loads, open(out))} if os.path.exists(out) else set()
+    todo = [(p, k) for k in range(int(readings)) for p in programs if (p["id"], k) not in done]
+    lock = threading.Lock()
+
+    def read(job):
+        program, reading = job
         try:
-            r=ask(p["code"],model); u=r["usage"]; a=(r.get("result") or "").strip().strip("`").strip()
-            row=dict(id=p["id"],reading=k,model=list(r["modelUsage"])[0],output_tokens=u["output_tokens"],thinking_tokens=u.get("output_tokens_details",{}).get("thinking_tokens"),input_tokens=u["input_tokens"]+u["cache_creation_input_tokens"]+u["cache_read_input_tokens"],answer=a[:300],correct=a==p["answer"],stop=r["stop_reason"],error=r["is_error"],usd=r["total_cost_usd"])
-        except Exception as e: print("failed",p["id"],k,type(e).__name__,str(e)[:150],flush=True); return
-        if row["error"]: print("error",p["id"],k,row["answer"],flush=True); return
-        with lock: open(out,"a").write(json.dumps(row)+"\n")
-    list(ThreadPoolExecutor(W).map(go,todo)); print("done",len(todo))
+            row = record(program, reading, ask(program.get("prompt") or PROMPT.format(**program), model))
+        except Exception as error:
+            print("failed", program["id"], reading, type(error).__name__, str(error)[:150], flush=True)
+            return
+        with lock, open(out, "a") as file:
+            file.write(json.dumps(row) + "\n")
+
+    with ThreadPoolExecutor(int(workers)) as pool:
+        list(pool.map(read, todo))
+    print("done", len(todo))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])
