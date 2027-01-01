@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mdlscore"
 version = "0.2.0"
-description = "Did your change make the code simpler to describe? A complexity check for coding agents."
+description = "An experiment: did your change make the code simpler to describe?"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
