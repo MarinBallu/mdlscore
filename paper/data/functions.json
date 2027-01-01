@@ -1,0 +1,7022 @@
+[
+ {
+  "id": "pydash:flatten_depth",
+  "pkg": "pydash-8.1.0",
+  "file": "pydash/arrays.py",
+  "name": "flatten_depth",
+  "args": "[[1, 2, 3], [101, 2, 1, 10], [2, 1]]",
+  "result": "[1, 2, 3, 101, 2, 1, 10, 2, 1]",
+  "lines_run": 71,
+  "functions": 3,
+  "words": 110,
+  "checks": [
+   [
+    "(1, 2, 3)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([1, 2, 3],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([1, 2, 3], [4, 5, 6])",
+    "[1, 2, 3, 4, 5, 6]"
+   ],
+   [
+    "([1, 2, 3], [4, 5, 6], [7])",
+    "[1, 2, 3, 4, 5, 6, 7]"
+   ],
+   [
+    "(1, [2], 3, 4)",
+    "[1, 2, 3, 4]"
+   ],
+   [
+    "[1, ['2222'], [3, [[4]]]]",
+    "[1, '2222', 3, [[4]]]"
+   ],
+   [
+    "[{'a': 1}, [2]]",
+    "[{'a': 1}, 2]"
+   ],
+   [
+    "[1, ['2222'], [3, [[4]]]], -1",
+    "[1, '2222', 3, 4]"
+   ],
+   [
+    "[{'a': 1}, [2]], -1",
+    "[{'a': 1}, 2]"
+   ],
+   [
+    "[1, ['2222'], [3, [[4]]]], 2",
+    "[1, '2222', 3, [4]]"
+   ],
+   [
+    "[1, ['2222'], [3, [[4]]]], 3",
+    "[1, '2222', 3, 4]"
+   ],
+   [
+    "([], [], ['2'], [], ['4'], [])",
+    "['2', '4']"
+   ],
+   [
+    "([2, 3],)",
+    "[2, 3]"
+   ],
+   [
+    "([3, 2],)",
+    "[3, 2]"
+   ],
+   [
+    "(3, 2)",
+    "[3, 2]"
+   ],
+   [
+    "(0,)",
+    "[0]"
+   ],
+   [
+    "(5,)",
+    "[5]"
+   ],
+   [
+    "(0, 0)",
+    "[0, 0]"
+   ],
+   [
+    "[[1, 2, 3], [101, 2, 1, 10], [2, 1]]",
+    "[1, 2, 3, 101, 2, 1, 10, 2, 1]"
+   ],
+   [
+    "[[1, 2, 3], [2, 3, 4]]",
+    "[1, 2, 3, 2, 3, 4]"
+   ],
+   [
+    "[[11, 22, 33], [22, 33, 44]]",
+    "[11, 22, 33, 22, 33, 44]"
+   ],
+   [
+    "('a',)",
+    "['a']"
+   ],
+   [
+    "('a', 'b')",
+    "['a', 'b']"
+   ],
+   [
+    "('b',)",
+    "['b']"
+   ],
+   [
+    "(2, 0, 1)",
+    "[2, 0, 1]"
+   ],
+   [
+    "([2, 0, 1],)",
+    "[2, 0, 1]"
+   ],
+   [
+    "(2, 1)",
+    "[2, 1]"
+   ],
+   [
+    "(1,)",
+    "[1]"
+   ],
+   [
+    "(3, 2, 0, 1)",
+    "[3, 2, 0, 1]"
+   ],
+   [
+    "[[], 'level1']",
+    "['level1']"
+   ],
+   [
+    "[['level1'], 'value']",
+    "['level1', 'value']"
+   ],
+   [
+    "[['level1'], 'level2']",
+    "['level1', 'level2']"
+   ],
+   [
+    "[['level1', 'level2'], 'value']",
+    "['level1', 'level2', 'value']"
+   ],
+   [
+    "[['level1', 'level2'], 'level3']",
+    "['level1', 'level2', 'level3']"
+   ],
+   [
+    "[['level1', 'level2', 'level3'], 'value']",
+    "['level1', 'level2', 'level3', 'value']"
+   ],
+   [
+    "[[], 0]",
+    "[0]"
+   ],
+   [
+    "[[0], 0]",
+    "[0, 0]"
+   ],
+   [
+    "[[0], 1]",
+    "[0, 1]"
+   ],
+   [
+    "[[0, 1], 0]",
+    "[0, 1, 0]"
+   ],
+   [
+    "[[0, 1, 0], 0]",
+    "[0, 1, 0, 0]"
+   ],
+   [
+    "[[0, 1, 0], 1]",
+    "[0, 1, 0, 1]"
+   ],
+   [
+    "[[0, 1, 0, 1], 0]",
+    "[0, 1, 0, 1, 0]"
+   ],
+   [
+    "(['a', 'b'],)",
+    "['a', 'b']"
+   ],
+   [
+    "(['a'], ['b'])",
+    "['a', 'b']"
+   ],
+   [
+    "(0, 1)",
+    "[0, 1]"
+   ],
+   [
+    "('a.b.c', 'e')",
+    "['a.b.c', 'e']"
+   ],
+   [
+    "('a[0].c', 'a[1].d')",
+    "['a[0].c', 'a[1].d']"
+   ],
+   [
+    "('a.b', 'a.d')",
+    "['a.b', 'a.d']"
+   ],
+   [
+    "('a[0]', 'a[2]')",
+    "['a[0]', 'a[2]']"
+   ],
+   [
+    "('',), -1",
+    "['']"
+   ],
+   [
+    "('/',), -1",
+    "['/']"
+   ],
+   [
+    "('http://github.com',), -1",
+    "['http://github.com']"
+   ],
+   [
+    "('http://github.com:80',), -1",
+    "['http://github.com:80']"
+   ],
+   [
+    "('/foo', 'bar', '/baz', '/qux/'), -1",
+    "['/foo', 'bar', '/baz', '/qux/']"
+   ],
+   [
+    "('/foo/bar',), -1",
+    "['/foo/bar']"
+   ],
+   [
+    "('/foo/bar?x=5',), -1",
+    "['/foo/bar?x=5']"
+   ],
+   [
+    "('/foo/bar?x=5', 'baz?z=3'), -1",
+    "['/foo/bar?x=5', 'baz?z=3']"
+   ],
+   [
+    "('/foo/bar', 'baz'), -1",
+    "['/foo/bar', 'baz']"
+   ],
+   [
+    "('/foo#bar', 'baz'), -1",
+    "['/foo#bar', 'baz']"
+   ],
+   [
+    "('/foo', 'baz#bar'), -1",
+    "['/foo', 'baz#bar']"
+   ]
+  ]
+ },
+ {
+  "id": "networkx:shortest_path_length",
+  "pkg": "networkx-3.7",
+  "file": "networkx/algorithms/threshold.py",
+  "name": "shortest_path_length",
+  "args": "[3, 1, 2], 1",
+  "result": "[1, 0, 1, 2, 1, 1]",
+  "lines_run": 43,
+  "functions": 2,
+  "words": 324,
+  "checks": [
+   [
+    "[(1, 'd'), (2, 'd'), (3, 'i'), (0, 'd')], 3",
+    "[2, 2, 0, 1]"
+   ],
+   [
+    "['d', 'd', 'i', 'd'], 2",
+    "[2, 2, 0, 1]"
+   ],
+   [
+    "[3, 1, 2], 1",
+    "[1, 0, 1, 2, 1, 1]"
+   ],
+   [
+    "['d', 'd', 'd', 'i', 'd', 'd'], 1",
+    "[1, 0, 1, 2, 1, 1]"
+   ],
+   [
+    "('d', 'd', 'd', 'i', 'd', 'd'), 1",
+    "[1, 0, 1, 2, 1, 1]"
+   ]
+  ]
+ },
+ {
+  "id": "more_itertools:nth_combination_with_replacement",
+  "pkg": "more_itertools-11.2.1",
+  "file": "more_itertools/more.py",
+  "name": "nth_combination_with_replacement",
+  "args": "'abcdefg', 4, 101",
+  "result": "('b', 'b', 'e', 'g')",
+  "lines_run": 74,
+  "functions": 1,
+  "words": 137,
+  "checks": [
+   [
+    "'abcdefg', 4, 0",
+    "('a', 'a', 'a', 'a')"
+   ],
+   [
+    "'abcdefg', 4, 1",
+    "('a', 'a', 'a', 'b')"
+   ],
+   [
+    "'abcdefg', 4, 2",
+    "('a', 'a', 'a', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 3",
+    "('a', 'a', 'a', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 4",
+    "('a', 'a', 'a', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 5",
+    "('a', 'a', 'a', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 6",
+    "('a', 'a', 'a', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 7",
+    "('a', 'a', 'b', 'b')"
+   ],
+   [
+    "'abcdefg', 4, 8",
+    "('a', 'a', 'b', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 9",
+    "('a', 'a', 'b', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 10",
+    "('a', 'a', 'b', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 11",
+    "('a', 'a', 'b', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 12",
+    "('a', 'a', 'b', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 13",
+    "('a', 'a', 'c', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 14",
+    "('a', 'a', 'c', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 15",
+    "('a', 'a', 'c', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 16",
+    "('a', 'a', 'c', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 17",
+    "('a', 'a', 'c', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 18",
+    "('a', 'a', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 19",
+    "('a', 'a', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 20",
+    "('a', 'a', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 21",
+    "('a', 'a', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 22",
+    "('a', 'a', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 23",
+    "('a', 'a', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 24",
+    "('a', 'a', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 25",
+    "('a', 'a', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 26",
+    "('a', 'a', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 27",
+    "('a', 'a', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 28",
+    "('a', 'b', 'b', 'b')"
+   ],
+   [
+    "'abcdefg', 4, 29",
+    "('a', 'b', 'b', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 30",
+    "('a', 'b', 'b', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 31",
+    "('a', 'b', 'b', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 32",
+    "('a', 'b', 'b', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 33",
+    "('a', 'b', 'b', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 34",
+    "('a', 'b', 'c', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 35",
+    "('a', 'b', 'c', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 36",
+    "('a', 'b', 'c', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 37",
+    "('a', 'b', 'c', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 38",
+    "('a', 'b', 'c', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 39",
+    "('a', 'b', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 40",
+    "('a', 'b', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 41",
+    "('a', 'b', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 42",
+    "('a', 'b', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 43",
+    "('a', 'b', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 44",
+    "('a', 'b', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 45",
+    "('a', 'b', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 46",
+    "('a', 'b', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 47",
+    "('a', 'b', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 48",
+    "('a', 'b', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 49",
+    "('a', 'c', 'c', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 50",
+    "('a', 'c', 'c', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 51",
+    "('a', 'c', 'c', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 52",
+    "('a', 'c', 'c', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 53",
+    "('a', 'c', 'c', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 54",
+    "('a', 'c', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 55",
+    "('a', 'c', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 56",
+    "('a', 'c', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 57",
+    "('a', 'c', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 58",
+    "('a', 'c', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 59",
+    "('a', 'c', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 60",
+    "('a', 'c', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 61",
+    "('a', 'c', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 62",
+    "('a', 'c', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 63",
+    "('a', 'c', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 64",
+    "('a', 'd', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 65",
+    "('a', 'd', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 66",
+    "('a', 'd', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 67",
+    "('a', 'd', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 68",
+    "('a', 'd', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 69",
+    "('a', 'd', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 70",
+    "('a', 'd', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 71",
+    "('a', 'd', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 72",
+    "('a', 'd', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 73",
+    "('a', 'd', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 74",
+    "('a', 'e', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 75",
+    "('a', 'e', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 76",
+    "('a', 'e', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 77",
+    "('a', 'e', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 78",
+    "('a', 'e', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 79",
+    "('a', 'e', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 80",
+    "('a', 'f', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 81",
+    "('a', 'f', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 82",
+    "('a', 'f', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 83",
+    "('a', 'g', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 84",
+    "('b', 'b', 'b', 'b')"
+   ],
+   [
+    "'abcdefg', 4, 85",
+    "('b', 'b', 'b', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 86",
+    "('b', 'b', 'b', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 87",
+    "('b', 'b', 'b', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 88",
+    "('b', 'b', 'b', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 89",
+    "('b', 'b', 'b', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 90",
+    "('b', 'b', 'c', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 91",
+    "('b', 'b', 'c', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 92",
+    "('b', 'b', 'c', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 93",
+    "('b', 'b', 'c', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 94",
+    "('b', 'b', 'c', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 95",
+    "('b', 'b', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 96",
+    "('b', 'b', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 97",
+    "('b', 'b', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 98",
+    "('b', 'b', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 99",
+    "('b', 'b', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 100",
+    "('b', 'b', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 101",
+    "('b', 'b', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 102",
+    "('b', 'b', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 103",
+    "('b', 'b', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 104",
+    "('b', 'b', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 105",
+    "('b', 'c', 'c', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 106",
+    "('b', 'c', 'c', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 107",
+    "('b', 'c', 'c', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 108",
+    "('b', 'c', 'c', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 109",
+    "('b', 'c', 'c', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 110",
+    "('b', 'c', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 111",
+    "('b', 'c', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 112",
+    "('b', 'c', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 113",
+    "('b', 'c', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 114",
+    "('b', 'c', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 115",
+    "('b', 'c', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 116",
+    "('b', 'c', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 117",
+    "('b', 'c', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 118",
+    "('b', 'c', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 119",
+    "('b', 'c', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 120",
+    "('b', 'd', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 121",
+    "('b', 'd', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 122",
+    "('b', 'd', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 123",
+    "('b', 'd', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 124",
+    "('b', 'd', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 125",
+    "('b', 'd', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 126",
+    "('b', 'd', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 127",
+    "('b', 'd', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 128",
+    "('b', 'd', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 129",
+    "('b', 'd', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 130",
+    "('b', 'e', 'e', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 131",
+    "('b', 'e', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 132",
+    "('b', 'e', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 133",
+    "('b', 'e', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 134",
+    "('b', 'e', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 135",
+    "('b', 'e', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 136",
+    "('b', 'f', 'f', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 137",
+    "('b', 'f', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 138",
+    "('b', 'f', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 139",
+    "('b', 'g', 'g', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 140",
+    "('c', 'c', 'c', 'c')"
+   ],
+   [
+    "'abcdefg', 4, 141",
+    "('c', 'c', 'c', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 142",
+    "('c', 'c', 'c', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 143",
+    "('c', 'c', 'c', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 144",
+    "('c', 'c', 'c', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 145",
+    "('c', 'c', 'd', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 146",
+    "('c', 'c', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 147",
+    "('c', 'c', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 148",
+    "('c', 'c', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 149",
+    "('c', 'c', 'e', 'e')"
+   ]
+  ]
+ },
+ {
+  "id": "w3lib:_domain",
+  "pkg": "w3lib-2.6.0",
+  "file": "w3lib/_url.py",
+  "name": "_domain",
+  "args": "'%E4%BE%8B%E3%81%88.jp'",
+  "result": "'\u4f8b\u3048.jp'",
+  "lines_run": 98,
+  "functions": 3,
+  "words": 329,
+  "checks": [
+   [
+    "'example.com'",
+    "'example.com'"
+   ],
+   [
+    "'evil.com'",
+    "'evil.com'"
+   ],
+   [
+    "'good.com'",
+    "'good.com'"
+   ],
+   [
+    "'.example'",
+    "'.example'"
+   ],
+   [
+    "'\\x80.example'",
+    "'\\x80.example'"
+   ],
+   [
+    "'%80.example'",
+    "'\ufffd.example'"
+   ],
+   [
+    "'\u00f1.example'",
+    "'\u00f1.example'"
+   ],
+   [
+    "'xn--ida.example'",
+    "'xn--ida.example'"
+   ],
+   [
+    "'stra\u00dfe.de'",
+    "'stra\u00dfe.de'"
+   ],
+   [
+    "'xn--strae-oqa.de'",
+    "'xn--strae-oqa.de'"
+   ],
+   [
+    "'STRASSE.de'",
+    "'strasse.de'"
+   ],
+   [
+    "'strasse.de'",
+    "'strasse.de'"
+   ],
+   [
+    "'STRA\u1e9eE.de'",
+    "'stra\u00dfe.de'"
+   ],
+   [
+    "'stra%C3%9Fe.de'",
+    "'stra\u00dfe.de'"
+   ],
+   [
+    "'www.stra\u00dfe.de.'",
+    "'www.stra\u00dfe.de.'"
+   ],
+   [
+    "'www.xn--strae-oqa.de.'",
+    "'www.xn--strae-oqa.de.'"
+   ],
+   [
+    "'www.stra\u00dfe\u3002de'",
+    "'www.stra\u00dfe\u3002de'"
+   ],
+   [
+    "'www.xn--strae-oqa.de'",
+    "'www.xn--strae-oqa.de'"
+   ],
+   [
+    "'\u03c2.example'",
+    "'\u03c2.example'"
+   ],
+   [
+    "'xn--3xa.example'",
+    "'xn--3xa.example'"
+   ],
+   [
+    "'\u03b1\u03c2.example'",
+    "'\u03b1\u03c2.example'"
+   ],
+   [
+    "'xn--mxa8a.example'",
+    "'xn--mxa8a.example'"
+   ],
+   [
+    "'\u0391\u03a3.example'",
+    "'\u03b1\u03c3.example'"
+   ],
+   [
+    "'xn--mxa0b.example'",
+    "'xn--mxa0b.example'"
+   ],
+   [
+    "'0x7f.1'",
+    "'0x7f.1'"
+   ],
+   [
+    "'2130706433'",
+    "'2130706433'"
+   ],
+   [
+    "'\uff10\uff38\uff17\uff46.1'",
+    "'\uff10\uff58\uff17\uff46.1'"
+   ],
+   [
+    "'0x100000000'",
+    "'0x100000000'"
+   ],
+   [
+    "'foo.0x4'",
+    "'foo.0x4'"
+   ],
+   [
+    "'www.0xyz.example'",
+    "'www.0xyz.example'"
+   ],
+   [
+    "'%30x7f.1'",
+    "'0x7f.1'"
+   ],
+   [
+    "'ex%61mple.COM'",
+    "'example.com'"
+   ],
+   [
+    "'EX%41MPLE.com'",
+    "'example.com'"
+   ],
+   [
+    "'%E4%BE%8B%E3%81%88.jp'",
+    "'\u4f8b\u3048.jp'"
+   ],
+   [
+    "'xn--r8jz45g.jp'",
+    "'xn--r8jz45g.jp'"
+   ],
+   [
+    "'good.example%2F.evil.example'",
+    "'good.example/.evil.example'"
+   ],
+   [
+    "'evil.example%40good.example'",
+    "'evil.example@good.example'"
+   ],
+   [
+    "'ho%25st'",
+    "'ho%st'"
+   ],
+   [
+    "'a<b'",
+    "'a<b'"
+   ],
+   [
+    "'v6a.ip'",
+    "'v6a.ip'"
+   ],
+   [
+    "'exampl\uff45.com'",
+    "'exampl\uff45.com'"
+   ],
+   [
+    "'www.example.org'",
+    "'www.example.org'"
+   ],
+   [
+    "'www.example.com'",
+    "'www.example.com'"
+   ],
+   [
+    "'google.com'",
+    "'google.com'"
+   ],
+   [
+    "'www.f\u00e4rgbolaget.nu'",
+    "'www.f\u00e4rgbolaget.nu'"
+   ],
+   [
+    "'www.r\u00e4ksm\u00f6rg\u00e5s.se'",
+    "'www.r\u00e4ksm\u00f6rg\u00e5s.se'"
+   ],
+   [
+    "'www.br\u00e6ndendek\u00e6rlighed.com'",
+    "'www.br\u00e6ndendek\u00e6rlighed.com'"
+   ],
+   [
+    "'www.\uc608\ube44\uad50\uc0ac.com'",
+    "'www.\uc608\ube44\uad50\uc0ac.com'"
+   ],
+   [
+    "'\u7406\u5bb9\u30ca\u30ab\u30e0\u30e9.com'",
+    "'\u7406\u5bb9\u30ca\u30ab\u30e0\u30e9.com'"
+   ],
+   [
+    "'\u3042\u30fc\u308b\u3044\u3093.com'",
+    "'\u3042\u30fc\u308b\u3044\u3093.com'"
+   ],
+   [
+    "'www.b\u00fccher.de'",
+    "'www.b\u00fccher.de'"
+   ],
+   [
+    "'\u306f\u3058\u3081\u3088\u3046.\u307f\u3093\u306a'",
+    "'\u306f\u3058\u3081\u3088\u3046.\u307f\u3093\u306a'"
+   ],
+   [
+    "'\u043a\u0442\u043e.\u0440\u0444'",
+    "'\u043a\u0442\u043e.\u0440\u0444'"
+   ],
+   [
+    "'\ub0b4\ub3c4\uba54\uc778.\ud55c\uad6d'",
+    "'\ub0b4\ub3c4\uba54\uc778.\ud55c\uad6d'"
+   ],
+   [
+    "'\ub9e8\uccb4\uc2a4\ud130\uc2dc\ud2f0\ucd95\uad6c\ub2e8.\ud55c\uad6d'",
+    "'\ub9e8\uccb4\uc2a4\ud130\uc2dc\ud2f0\ucd95\uad6c\ub2e8.\ud55c\uad6d'"
+   ],
+   [
+    "'nic.\u0634\u0628\u0643\u0629'",
+    "'nic.\u0634\u0628\u0643\u0629'"
+   ],
+   [
+    "'www.\u8d37\u6b3e.\u5728\u7ebf'",
+    "'www.\u8d37\u6b3e.\u5728\u7ebf'"
+   ],
+   [
+    "'www2.xn--0kwr83e.\u5728\u7ebf'",
+    "'www2.xn--0kwr83e.\u5728\u7ebf'"
+   ],
+   [
+    "'www3.\u8d37\u6b3e.xn--3ds443g'",
+    "'www3.\u8d37\u6b3e.xn--3ds443g'"
+   ],
+   [
+    "'www.xn--frgbolaget-q5a.nu'",
+    "'www.xn--frgbolaget-q5a.nu'"
+   ],
+   [
+    "'www.xn--rksmrgs-5wao1o.se'",
+    "'www.xn--rksmrgs-5wao1o.se'"
+   ],
+   [
+    "'www.xn--brndendekrlighed-vobh.com'",
+    "'www.xn--brndendekrlighed-vobh.com'"
+   ],
+   [
+    "'www.xn--9d0bm53a3xbzui.com'",
+    "'www.xn--9d0bm53a3xbzui.com'"
+   ],
+   [
+    "'xn--lck1c3crb1723bpq4a.com'",
+    "'xn--lck1c3crb1723bpq4a.com'"
+   ],
+   [
+    "'xn--l8je6s7a45b.com'",
+    "'xn--l8je6s7a45b.com'"
+   ],
+   [
+    "'www.xn--bcher-kva.de'",
+    "'www.xn--bcher-kva.de'"
+   ],
+   [
+    "'xn--p8j9a0d9c9a.xn--q9jyb4c'",
+    "'xn--p8j9a0d9c9a.xn--q9jyb4c'"
+   ],
+   [
+    "'xn--j1ail.xn--p1ai'",
+    "'xn--j1ail.xn--p1ai'"
+   ],
+   [
+    "'xn--220b31d95hq8o.xn--3e0b707e'",
+    "'xn--220b31d95hq8o.xn--3e0b707e'"
+   ],
+   [
+    "'nic.xn--ngbc5azd'",
+    "'nic.xn--ngbc5azd'"
+   ],
+   [
+    "'www.xn--0kwr83e.xn--3ds443g'",
+    "'www.xn--0kwr83e.xn--3ds443g'"
+   ],
+   [
+    "'www2.xn--0kwr83e.xn--3ds443g'",
+    "'www2.xn--0kwr83e.xn--3ds443g'"
+   ],
+   [
+    "'www3.xn--0kwr83e.xn--3ds443g'",
+    "'www3.xn--0kwr83e.xn--3ds443g'"
+   ],
+   [
+    "'.\u00e9xampl\u00e9.com'",
+    "'.\u00e9xampl\u00e9.com'"
+   ],
+   [
+    "'a..stra\u00dfe.de'",
+    "'a..stra\u00dfe.de'"
+   ],
+   [
+    "'\u65b0\u534e\u7f51.\u4e2d\u56fd'",
+    "'\u65b0\u534e\u7f51.\u4e2d\u56fd'"
+   ],
+   [
+    "'\u27a1.ws'",
+    "'\u27a1.ws'"
+   ],
+   [
+    "'\ufe0fi\u2764\ufe0f.ws'",
+    "'\ufe0fi\u2764\ufe0f.ws'"
+   ],
+   [
+    "'host'",
+    "'host'"
+   ],
+   [
+    "'A.COM'",
+    "'a.com'"
+   ],
+   [
+    "'A.CHASE'",
+    "'a.chase'"
+   ],
+   [
+    "'O.N.d.ChASE'",
+    "'o.n.d.chase'"
+   ],
+   [
+    "'A.ADS'",
+    "'a.ads'"
+   ],
+   [
+    "'A.XN--MGBBH1A'",
+    "'a.xn--mgbbh1a'"
+   ],
+   [
+    "'q.XN--mgbBh1a'",
+    "'q.xn--mgbbh1a'"
+   ],
+   [
+    "'A.XN--MGBAAM7A8H'",
+    "'a.xn--mgbaam7a8h'"
+   ],
+   [
+    "'n.K.F.Xn--mGbaAM7a8H'",
+    "'n.k.f.xn--mgbaam7a8h'"
+   ],
+   [
+    "'A.BW'",
+    "'a.bw'"
+   ],
+   [
+    "'n.bw'",
+    "'n.bw'"
+   ],
+   [
+    "'T.bw'",
+    "'t.bw'"
+   ],
+   [
+    "'l.QlV.ABe7IKrBVFta.iST'",
+    "'l.qlv.abe7ikrbvfta.ist'"
+   ],
+   [
+    "'l.QlV.AlV.iST'",
+    "'l.qlv.alv.ist'"
+   ],
+   [
+    "'QlV.QlV.AlV.iST'",
+    "'qlv.qlv.alv.ist'"
+   ],
+   [
+    "'Qll.QlV.AlV.iST'",
+    "'qll.qlv.alv.ist'"
+   ],
+   [
+    "'Qll.QlV.AlV.isT'",
+    "'qll.qlv.alv.ist'"
+   ],
+   [
+    "'Qll.QlV.AQV.isT'",
+    "'qll.qlv.aqv.ist'"
+   ],
+   [
+    "'h5B.pE5--jHk.P.c0.xN--30rr7Y'",
+    "'h5b.pe5--jhk.p.c0.xn--30rr7y'"
+   ],
+   [
+    "'h0.pE5--jHk.P.c0.xN--30rr7Y'",
+    "'h0.pe5--jhk.p.c0.xn--30rr7y'"
+   ],
+   [
+    "'h0.pE5--jHk.c0.c0.xN--30rr7Y'",
+    "'h0.pe5--jhk.c0.c0.xn--30rr7y'"
+   ],
+   [
+    "'h0.pE5--jHk.h0.c0.xN--30rr7Y'",
+    "'h0.pe5--jhk.h0.c0.xn--30rr7y'"
+   ],
+   [
+    "'u0.Fo'",
+    "'u0.fo'"
+   ],
+   [
+    "'bV.r3QhyA9I9g.gP'",
+    "'bv.r3qhya9i9g.gp'"
+   ],
+   [
+    "'bV.bV.gP'",
+    "'bv.bv.gp'"
+   ],
+   [
+    "'b0.gP'",
+    "'b0.gp'"
+   ],
+   [
+    "'bb0.gP'",
+    "'bb0.gp'"
+   ],
+   [
+    "'G.le6vE.javA'",
+    "'g.le6ve.java'"
+   ],
+   [
+    "'le6vE.le6vE.javA'",
+    "'le6ve.le6ve.java'"
+   ],
+   [
+    "'le6v6.le6vE.javA'",
+    "'le6v6.le6ve.java'"
+   ],
+   [
+    "'le6v6.le6v6.javA'",
+    "'le6v6.le6v6.java'"
+   ],
+   [
+    "'F.kIndLe'",
+    "'f.kindle'"
+   ],
+   [
+    "'A.kIndLe'",
+    "'a.kindle'"
+   ],
+   [
+    "'A.kindLe'",
+    "'a.kindle'"
+   ],
+   [
+    "'A.KindLe'",
+    "'a.kindle'"
+   ],
+   [
+    "'QO.sJ'",
+    "'qo.sj'"
+   ],
+   [
+    "'QQ.sJ'",
+    "'qq.sj'"
+   ],
+   [
+    "'A.sJ'",
+    "'a.sj'"
+   ],
+   [
+    "'A.SJ'",
+    "'a.sj'"
+   ],
+   [
+    "'A.COm'",
+    "'a.com'"
+   ],
+   [
+    "'cUz7.geA'",
+    "'cuz7.gea'"
+   ],
+   [
+    "'cUU7.geA'",
+    "'cuu7.gea'"
+   ],
+   [
+    "'UUU7.geA'",
+    "'uuu7.gea'"
+   ],
+   [
+    "'UUUU.geA'",
+    "'uuuu.gea'"
+   ],
+   [
+    "'UUUU.gEA'",
+    "'uuuu.gea'"
+   ],
+   [
+    "'UUUU.cOM'",
+    "'uuuu.com'"
+   ],
+   [
+    "'T.Pk'",
+    "'t.pk'"
+   ],
+   [
+    "'T.pk'",
+    "'t.pk'"
+   ]
+  ]
+ },
+ {
+  "id": "babel:untokenize_pattern",
+  "pkg": "babel-2.19.0",
+  "file": "babel/dates.py",
+  "name": "untokenize_pattern",
+  "args": "[('field', ('E', 1)), ('chars', ' '), ('field', ('d', 1)), ('chars', '.'), ('field', ('M', 1)), ('chars', '. \u2013 ')]",
+  "result": "'E d.M. \u2013 '",
+  "lines_run": 36,
+  "functions": 1,
+  "words": 528,
+  "checks": [
+   [
+    "[('field', ('E', 1)), ('chars', ' '), ('field', ('d', 1)), ('chars', '.'), ('field', ('M', 1)), ('chars', '. \u2013 ')]",
+    "'E d.M. \u2013 '"
+   ],
+   [
+    "[('field', ('E', 1)), ('chars', ' '), ('field', ('d', 1)), ('chars', '.'), ('field', ('M', 1)), ('chars', '.')]",
+    "'E d.M.'"
+   ],
+   [
+    "[('field', ('Y', 1)), ('chars', ' '), ('chars', 'text ')]",
+    "\"Y 'text '\""
+   ],
+   [
+    "[('field', ('Y', 1)), ('chars', ' '), ('chars', 'more text')]",
+    "\"Y 'more text'\""
+   ],
+   [
+    "[('field', ('E', 1)), ('chars', ', '), ('field', ('M', 3)), ('chars', ' '), ('field', ('d', 1)), ('chars', ' \u2013 ')]",
+    "'E, MMM d \u2013 '"
+   ],
+   [
+    "[('field', ('E', 1))]",
+    "'E'"
+   ],
+   [
+    "[('field', ('M', 3)), ('chars', ' '), ('field', ('d', 1))]",
+    "'MMM d'"
+   ],
+   [
+    "[('field', ('y', 1)), ('chars', ' '), ('field', ('G', 1))]",
+    "'y G'"
+   ],
+   [
+    "[('field', ('M', 3)), ('chars', ' '), ('field', ('d', 1)), ('chars', ' \u2013 ')]",
+    "'MMM d \u2013 '"
+   ],
+   [
+    "[('field', ('d', 1))]",
+    "'d'"
+   ]
+  ]
+ },
+ {
+  "id": "pydash:flatten_deep",
+  "pkg": "pydash-8.1.0",
+  "file": "pydash/arrays.py",
+  "name": "flatten_deep",
+  "args": "[1, ['2222'], [3, [[4]]]]",
+  "result": "[1, '2222', 3, 4]",
+  "lines_run": 49,
+  "functions": 4,
+  "words": 126,
+  "checks": [
+   [
+    "[1, ['2222'], [3, [[4]]]]",
+    "[1, '2222', 3, 4]"
+   ],
+   [
+    "[{'a': 1}, [2]]",
+    "[{'a': 1}, 2]"
+   ],
+   [
+    "('',)",
+    "['']"
+   ],
+   [
+    "('/',)",
+    "['/']"
+   ],
+   [
+    "('http://github.com',)",
+    "['http://github.com']"
+   ],
+   [
+    "('http://github.com:80',)",
+    "['http://github.com:80']"
+   ],
+   [
+    "('/foo', 'bar', '/baz', '/qux/')",
+    "['/foo', 'bar', '/baz', '/qux/']"
+   ],
+   [
+    "('/foo/bar',)",
+    "['/foo/bar']"
+   ],
+   [
+    "('/foo/bar?x=5',)",
+    "['/foo/bar?x=5']"
+   ],
+   [
+    "('/foo/bar?x=5', 'baz?z=3')",
+    "['/foo/bar?x=5', 'baz?z=3']"
+   ],
+   [
+    "('/foo/bar', 'baz')",
+    "['/foo/bar', 'baz']"
+   ],
+   [
+    "('/foo#bar', 'baz')",
+    "['/foo#bar', 'baz']"
+   ],
+   [
+    "('/foo', 'baz#bar')",
+    "['/foo', 'baz#bar']"
+   ]
+  ]
+ },
+ {
+  "id": "more_itertools:polynomial_from_roots",
+  "pkg": "more_itertools-11.2.1",
+  "file": "more_itertools/recipes.py",
+  "name": "polynomial_from_roots",
+  "args": "(1, 2, 3)",
+  "result": "[1, -6, 11, -6]",
+  "lines_run": 48,
+  "functions": 2,
+  "words": 122,
+  "checks": [
+   [
+    "(2, 1, -1)",
+    "[1, -2, -1, 2]"
+   ],
+   [
+    "(2, 3)",
+    "[1, -5, 6]"
+   ],
+   [
+    "(1, 2, 3)",
+    "[1, -6, 11, -6]"
+   ],
+   [
+    "(2, 4, 1)",
+    "[1, -7, 14, -8]"
+   ]
+  ]
+ },
+ {
+  "id": "more_itertools:nth_combination",
+  "pkg": "more_itertools-11.2.1",
+  "file": "more_itertools/recipes.py",
+  "name": "nth_combination",
+  "args": "'abcdefg', 4, 12",
+  "result": "('a', 'c', 'd', 'g')",
+  "lines_run": 33,
+  "functions": 1,
+  "words": 130,
+  "checks": [
+   [
+    "'abcdefg', 4, 0",
+    "('a', 'b', 'c', 'd')"
+   ],
+   [
+    "'abcdefg', 4, 1",
+    "('a', 'b', 'c', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 2",
+    "('a', 'b', 'c', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 3",
+    "('a', 'b', 'c', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 4",
+    "('a', 'b', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 5",
+    "('a', 'b', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 6",
+    "('a', 'b', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 7",
+    "('a', 'b', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 8",
+    "('a', 'b', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 9",
+    "('a', 'b', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 10",
+    "('a', 'c', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 11",
+    "('a', 'c', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 12",
+    "('a', 'c', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 13",
+    "('a', 'c', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 14",
+    "('a', 'c', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 15",
+    "('a', 'c', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 16",
+    "('a', 'd', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 17",
+    "('a', 'd', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 18",
+    "('a', 'd', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 19",
+    "('a', 'e', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 20",
+    "('b', 'c', 'd', 'e')"
+   ],
+   [
+    "'abcdefg', 4, 21",
+    "('b', 'c', 'd', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 22",
+    "('b', 'c', 'd', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 23",
+    "('b', 'c', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 24",
+    "('b', 'c', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 25",
+    "('b', 'c', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 26",
+    "('b', 'd', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 27",
+    "('b', 'd', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 28",
+    "('b', 'd', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 29",
+    "('b', 'e', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 30",
+    "('c', 'd', 'e', 'f')"
+   ],
+   [
+    "'abcdefg', 4, 31",
+    "('c', 'd', 'e', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 32",
+    "('c', 'd', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 33",
+    "('c', 'e', 'f', 'g')"
+   ],
+   [
+    "'abcdefg', 4, 34",
+    "('d', 'e', 'f', 'g')"
+   ]
+  ]
+ },
+ {
+  "id": "babel:_extract_locations",
+  "pkg": "babel-2.19.0",
+  "file": "babel/messages/pofile.py",
+  "name": "_extract_locations",
+  "args": "'file1.po \\u2068\\u2069 file2.po'",
+  "result": "['file1.po', 'file2.po']",
+  "lines_run": 114,
+  "functions": 1,
+  "words": 191,
+  "checks": [
+   [
+    "' main.py:1'",
+    "['main.py:1']"
+   ],
+   [
+    "' main.py:3'",
+    "['main.py:3']"
+   ],
+   [
+    "' project/file1.py:8'",
+    "['project/file1.py:8']"
+   ],
+   [
+    "' project/file2.py:9'",
+    "['project/file2.py:9']"
+   ],
+   [
+    "' foo.py:1'",
+    "['foo.py:1']"
+   ],
+   [
+    "' simple.py:1'",
+    "['simple.py:1']"
+   ],
+   [
+    "' simple.py:10'",
+    "['simple.py:10']"
+   ],
+   [
+    "' simple.py:100'",
+    "['simple.py:100']"
+   ],
+   [
+    "' simple.py:1000'",
+    "['simple.py:1000']"
+   ],
+   [
+    "' simple.py:2000'",
+    "['simple.py:2000']"
+   ],
+   [
+    "' hard.py:1'",
+    "['hard.py:1']"
+   ],
+   [
+    "' hard.py:10'",
+    "['hard.py:10']"
+   ],
+   [
+    "' hard.py:1000'",
+    "['hard.py:1000']"
+   ],
+   [
+    "' hard.py:100'",
+    "['hard.py:100']"
+   ],
+   [
+    "' hard.py:2000'",
+    "['hard.py:2000']"
+   ],
+   [
+    "' hard.py:100 simple.py:100'",
+    "['hard.py:100', 'simple.py:100']"
+   ],
+   [
+    "' hard.py:1000 simple.py:1000'",
+    "['hard.py:1000', 'simple.py:1000']"
+   ],
+   [
+    "' hard.py:2000 simple.py:2000'",
+    "['hard.py:2000', 'simple.py:2000']"
+   ],
+   [
+    "' project/issue_1224_test.py:6'",
+    "['project/issue_1224_test.py:6']"
+   ],
+   [
+    "' project/issue_1224_test.py:8'",
+    "['project/issue_1224_test.py:8']"
+   ],
+   [
+    "' project/issue_1224_test.py:10'",
+    "['project/issue_1224_test.py:10']"
+   ],
+   [
+    "' project/issue_1224_test.py:12'",
+    "['project/issue_1224_test.py:12']"
+   ],
+   [
+    "' \\u2068main 1.py\\u2069:1'",
+    "['main 1.py:1']"
+   ],
+   [
+    "' other.py:2'",
+    "['other.py:2']"
+   ],
+   [
+    "' \\u2068main 1.py\\u2069:3 other.py:4'",
+    "['main 1.py:3', 'other.py:4']"
+   ],
+   [
+    "'\\u2068file1.po\\u2069'",
+    "['file1.po']"
+   ],
+   [
+    "'file1.po \\u2068file 2.po\\u2069 file3.po'",
+    "['file1.po', 'file 2.po', 'file3.po']"
+   ],
+   [
+    "'file1.po  file2.po'",
+    "['file1.po', 'file2.po']"
+   ],
+   [
+    "'file1.po \\u2068\\u2069 file2.po'",
+    "['file1.po', 'file2.po']"
+   ],
+   [
+    "' main.py:2'",
+    "['main.py:2']"
+   ],
+   [
+    "' broken_file.py'",
+    "['broken_file.py']"
+   ],
+   [
+    "' broken_file.py:broken_line_number'",
+    "['broken_file.py:broken_line_number']"
+   ]
+  ]
+ },
+ {
+  "id": "polyline:_trans",
+  "pkg": "polyline-2.0.5",
+  "file": "polyline/polyline.py",
+  "name": "_trans",
+  "args": "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 13",
+  "result": "(1609128496, 20)",
+  "lines_run": 46,
+  "functions": 1,
+  "words": 88,
+  "checks": [
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 0",
+    "(4064100, 5)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 5",
+    "(-865400, 10)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 10",
+    "(0, 11)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 11",
+    "(0, 12)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 12",
+    "(0, 13)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 13",
+    "(-200, 15)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 15",
+    "(100, 17)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 17",
+    "(0, 18)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 18",
+    "(0, 19)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 19",
+    "(100, 21)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 21",
+    "(0, 22)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 22",
+    "(0, 23)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 23",
+    "(0, 24)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 24",
+    "(0, 25)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 25",
+    "(0, 26)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 26",
+    "(200, 28)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 28",
+    "(0, 29)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 29",
+    "(0, 30)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 30",
+    "(0, 31)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 31",
+    "(0, 32)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 32",
+    "(-100, 34)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 34",
+    "(0, 35)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 35",
+    "(0, 36)"
+   ],
+   [
+    "'gu`wFnfys@???nKgE??gE?????oK????fE??fE', 36",
+    "(-100, 38)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 0",
+    "(40641120, 6)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 6",
+    "(-8654000, 11)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 11",
+    "(-120, 13)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 13",
+    "(0, 14)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 14",
+    "(0, 15)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 15",
+    "(-2000, 18)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 18",
+    "(1000, 21)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 21",
+    "(0, 22)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 22",
+    "(0, 23)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 23",
+    "(1000, 26)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 26",
+    "(0, 27)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 27",
+    "(0, 28)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 28",
+    "(0, 29)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 29",
+    "(0, 30)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 30",
+    "(0, 31)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 31",
+    "(2000, 34)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 34",
+    "(0, 35)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 35",
+    "(0, 36)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 36",
+    "(0, 37)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 37",
+    "(0, 38)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 38",
+    "(-1000, 41)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 41",
+    "(0, 42)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 42",
+    "(0, 43)"
+   ],
+   [
+    "'_epolA~ieoOnF??~{Bo}@??o}@?????_|B????n}@??n}@', 43",
+    "(-1000, 46)"
+   ],
+   [
+    "'_p~iF~ps|U_ulLnnqC_mqNvxq`@', 0",
+    "(3850000, 5)"
+   ],
+   [
+    "'_p~iF~ps|U_ulLnnqC_mqNvxq`@', 5",
+    "(-12020000, 10)"
+   ],
+   [
+    "'_p~iF~ps|U_ulLnnqC_mqNvxq`@', 10",
+    "(220000, 14)"
+   ],
+   [
+    "'_p~iF~ps|U_ulLnnqC_mqNvxq`@', 14",
+    "(-75000, 18)"
+   ],
+   [
+    "'_p~iF~ps|U_ulLnnqC_mqNvxq`@', 18",
+    "(255200, 22)"
+   ],
+   [
+    "'_p~iF~ps|U_ulLnnqC_mqNvxq`@', 22",
+    "(-550300, 27)"
+   ],
+   [
+    "'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI', 0",
+    "(38500000, 6)"
+   ],
+   [
+    "'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI', 6",
+    "(-120200000, 12)"
+   ],
+   [
+    "'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI', 12",
+    "(2200000, 17)"
+   ],
+   [
+    "'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI', 17",
+    "(-750000, 22)"
+   ],
+   [
+    "'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI', 22",
+    "(2552000, 27)"
+   ],
+   [
+    "'_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI', 27",
+    "(-5503000, 32)"
+   ],
+   [
+    "'gu`wFf`ys@', 0",
+    "(4064100, 5)"
+   ],
+   [
+    "'gu`wFf`ys@', 5",
+    "(-865300, 10)"
+   ],
+   [
+    "'o}oolAnkcoO', 0",
+    "(40641000, 6)"
+   ],
+   [
+    "'o}oolAnkcoO', 6",
+    "(-8653000, 11)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 0",
+    "(1553921, 5)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 5",
+    "(1586536, 10)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 10",
+    "(-2815415, 15)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 15",
+    "(-69293, 19)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 19",
+    "(2820086, 24)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 24",
+    "(-3152405, 29)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 29",
+    "(-1457793, 34)"
+   ],
+   [
+    "'a_z}Aouy_BlzyjDxifCk~bkDh`l_E`g~wAoredE', 34",
+    "(3231032, 39)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 0",
+    "(-1778850, 5)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 5",
+    "(137248, 9)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 9",
+    "(1379098, 14)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 14",
+    "(-1722140, 19)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 19",
+    "(2132799, 24)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 24",
+    "(827844, 29)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 29",
+    "(-2246696, 34)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 34",
+    "(2011034, 39)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 39",
+    "(-1123850, 44)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 44",
+    "(-3053370, 49)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 49",
+    "(966045, 54)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 54",
+    "(2916182, 59)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 59",
+    "(-965646, 64)"
+   ],
+   [
+    "'biqkB_akGspdsAvpbhB}rdaCg{oq@nachCsxvyBr_rcArrjyDyx}y@kt~pDz_}y@zkvJ', 64",
+    "(-192206, 68)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 0",
+    "(-256995753, 6)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 6",
+    "(-1795032877, 13)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 13",
+    "(1609128496, 20)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 20",
+    "(3357414154, 27)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 27",
+    "(-2094633524, 34)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 34",
+    "(-1045329936, 41)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 41",
+    "(2311477453, 48)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 48",
+    "(471539071, 54)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 54",
+    "(-2066240303, 61)"
+   ],
+   [
+    "'pywdiNxqbw~iB_bld|~AsohwbgEfbhez{B~_{xh}@ykkxwhC}vmkb[|qh`dzBqtl`zc@', 61",
+    "(618158937, 68)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 0",
+    "(136919449, 6)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 6",
+    "(38729238, 12)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 12",
+    "(-282966376, 18)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 18",
+    "(-129522502, 24)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 24",
+    "(74546305, 30)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 30",
+    "(-51939168, 36)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 36",
+    "(-14023573, 41)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 41",
+    "(85211274, 47)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 47",
+    "(254221315, 53)"
+   ],
+   [
+    "'qx{cdGk`zzhAnu{uzOjsl`vFag}dmC~tbabBhx|vYsg{oaDe_m{cNi{n~@', 53",
+    "(1040325, 58)"
+   ],
+   [
+    "'}dqxSpmn}pFgais`Ao|grzC', 0",
+    "(10904671, 5)"
+   ],
+   [
+    "'}dqxSpmn}pFgais`Ao|grzC', 5",
+    "(-126852841, 11)"
+   ],
+   [
+    "'}dqxSpmn}pFgais`Ao|grzC', 11",
+    "(34411556, 17)"
+   ],
+   [
+    "'}dqxSpmn}pFgais`Ao|grzC', 17",
+    "(81580504, 23)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 0",
+    "(-17939605, 6)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 6",
+    "(-8402498, 11)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 11",
+    "(9969617, 16)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 16",
+    "(5888352, 21)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 21",
+    "(-4633018, 26)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 26",
+    "(4432462, 31)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 31",
+    "(19954402, 37)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 37",
+    "(-15054328, 42)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 42",
+    "(-22315517, 48)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 48",
+    "(10752597, 53)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 53",
+    "(31919682, 59)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 59",
+    "(11669397, 64)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 64",
+    "(-1559618, 69)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 69",
+    "(-16675959, 74)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 74",
+    "(2584945, 79)"
+   ],
+   [
+    "'hh}ea@bcz_Oa|n_R_ukfJrzwyG{cpmGcm|`e@n~yu[x~_qi@idhoSccf{{@ixfgUbce~Alfyx^avw|Co`nR', 79",
+    "(319000, 83)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 0",
+    "(5178223, 5)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 5",
+    "(5566243, 10)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 10",
+    "(2693251, 15)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 15",
+    "(10478453, 20)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 20",
+    "(5993223, 25)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 25",
+    "(-13472443, 30)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 30",
+    "(-21316690, 36)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 36",
+    "(10806027, 41)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 41",
+    "(-9359299, 46)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 46",
+    "(-2604047, 51)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 51",
+    "(8723052, 56)"
+   ],
+   [
+    "'}u`{HeqvrIegkcDivp~RmoxlJtjhuXbdatg@uoprSd{fzP|_}}CwelsOw}}xC', 56",
+    "(2522604, 61)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 0",
+    "(273301321, 6)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 6",
+    "(-1224865445, 13)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 13",
+    "(-810286190, 20)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 20",
+    "(-144741020, 26)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 26",
+    "(2197279525, 33)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 33",
+    "(2353627656, 40)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 40",
+    "(-332848706, 46)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 46",
+    "(-1945759297, 53)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 53",
+    "(-122570034, 59)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 59",
+    "(1624649820, 66)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 66",
+    "(-680587918, 73)"
+   ],
+   [
+    "'qs~ghOhizf_hAze}nho@vhhasGiqh~}aCo_`ehkCbcnzyR`cvf~rBbraxhFwdwwy_Bzgxbqg@|qkgmeB`e_xy_A}pclauA', 73",
+    "(-1718753583, 80)"
+   ]
+  ]
+ },
+ {
+  "id": "pydash:flatten",
+  "pkg": "pydash-8.1.0",
+  "file": "pydash/arrays.py",
+  "name": "flatten",
+  "args": "[[1, 2, 3], [101, 2, 1, 10], [2, 1]]",
+  "result": "[1, 2, 3, 101, 2, 1, 10, 2, 1]",
+  "lines_run": 72,
+  "functions": 4,
+  "words": 125,
+  "checks": [
+   [
+    "(1, 2, 3)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([1, 2, 3],)",
+    "[1, 2, 3]"
+   ],
+   [
+    "([1, 2, 3], [4, 5, 6])",
+    "[1, 2, 3, 4, 5, 6]"
+   ],
+   [
+    "([1, 2, 3], [4, 5, 6], [7])",
+    "[1, 2, 3, 4, 5, 6, 7]"
+   ],
+   [
+    "(1, [2], 3, 4)",
+    "[1, 2, 3, 4]"
+   ],
+   [
+    "[1, ['2222'], [3, [[4]]]]",
+    "[1, '2222', 3, [[4]]]"
+   ],
+   [
+    "[{'a': 1}, [2]]",
+    "[{'a': 1}, 2]"
+   ],
+   [
+    "([], [], ['2'], [], ['4'], [])",
+    "['2', '4']"
+   ],
+   [
+    "([2, 3],)",
+    "[2, 3]"
+   ],
+   [
+    "([3, 2],)",
+    "[3, 2]"
+   ],
+   [
+    "(3, 2)",
+    "[3, 2]"
+   ],
+   [
+    "(0,)",
+    "[0]"
+   ],
+   [
+    "(5,)",
+    "[5]"
+   ],
+   [
+    "(0, 0)",
+    "[0, 0]"
+   ],
+   [
+    "[[1, 2, 3], [101, 2, 1, 10], [2, 1]]",
+    "[1, 2, 3, 101, 2, 1, 10, 2, 1]"
+   ],
+   [
+    "[[1, 2, 3], [2, 3, 4]]",
+    "[1, 2, 3, 2, 3, 4]"
+   ],
+   [
+    "[[11, 22, 33], [22, 33, 44]]",
+    "[11, 22, 33, 22, 33, 44]"
+   ],
+   [
+    "('a',)",
+    "['a']"
+   ],
+   [
+    "('a', 'b')",
+    "['a', 'b']"
+   ],
+   [
+    "('b',)",
+    "['b']"
+   ],
+   [
+    "(2, 0, 1)",
+    "[2, 0, 1]"
+   ],
+   [
+    "([2, 0, 1],)",
+    "[2, 0, 1]"
+   ],
+   [
+    "(2, 1)",
+    "[2, 1]"
+   ],
+   [
+    "(1,)",
+    "[1]"
+   ],
+   [
+    "(3, 2, 0, 1)",
+    "[3, 2, 0, 1]"
+   ],
+   [
+    "[[], 'level1']",
+    "['level1']"
+   ],
+   [
+    "[['level1'], 'value']",
+    "['level1', 'value']"
+   ],
+   [
+    "[['level1'], 'level2']",
+    "['level1', 'level2']"
+   ],
+   [
+    "[['level1', 'level2'], 'value']",
+    "['level1', 'level2', 'value']"
+   ],
+   [
+    "[['level1', 'level2'], 'level3']",
+    "['level1', 'level2', 'level3']"
+   ],
+   [
+    "[['level1', 'level2', 'level3'], 'value']",
+    "['level1', 'level2', 'level3', 'value']"
+   ],
+   [
+    "[[], 0]",
+    "[0]"
+   ],
+   [
+    "[[0], 0]",
+    "[0, 0]"
+   ],
+   [
+    "[[0], 1]",
+    "[0, 1]"
+   ],
+   [
+    "[[0, 1], 0]",
+    "[0, 1, 0]"
+   ],
+   [
+    "[[0, 1, 0], 0]",
+    "[0, 1, 0, 0]"
+   ],
+   [
+    "[[0, 1, 0], 1]",
+    "[0, 1, 0, 1]"
+   ],
+   [
+    "[[0, 1, 0, 1], 0]",
+    "[0, 1, 0, 1, 0]"
+   ],
+   [
+    "(['a', 'b'],)",
+    "['a', 'b']"
+   ],
+   [
+    "(['a'], ['b'])",
+    "['a', 'b']"
+   ],
+   [
+    "(0, 1)",
+    "[0, 1]"
+   ],
+   [
+    "('a.b.c', 'e')",
+    "['a.b.c', 'e']"
+   ],
+   [
+    "('a[0].c', 'a[1].d')",
+    "['a[0].c', 'a[1].d']"
+   ],
+   [
+    "('a.b', 'a.d')",
+    "['a.b', 'a.d']"
+   ],
+   [
+    "('a[0]', 'a[2]')",
+    "['a[0]', 'a[2]']"
+   ]
+  ]
+ },
+ {
+  "id": "tinycss2:_consume_unicode_range",
+  "pkg": "tinycss2-1.5.1",
+  "file": "tinycss2/tokenizer.py",
+  "name": "_consume_unicode_range",
+  "args": "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 52",
+  "result": "(1048576, 1048591, 65)",
+  "lines_run": 40,
+  "functions": 1,
+  "words": 197,
+  "checks": [
+   [
+    "'u+1 U+10 U+100 U+1000 U+10000 U+100000 U+1000000', 2",
+    "(1, 1, 3)"
+   ],
+   [
+    "'u+1 U+10 U+100 U+1000 U+10000 U+100000 U+1000000', 6",
+    "(16, 16, 8)"
+   ],
+   [
+    "'u+1 U+10 U+100 U+1000 U+10000 U+100000 U+1000000', 11",
+    "(256, 256, 14)"
+   ],
+   [
+    "'u+1 U+10 U+100 U+1000 U+10000 U+100000 U+1000000', 17",
+    "(4096, 4096, 21)"
+   ],
+   [
+    "'u+1 U+10 U+100 U+1000 U+10000 U+100000 U+1000000', 24",
+    "(65536, 65536, 29)"
+   ],
+   [
+    "'u+1 U+10 U+100 U+1000 U+10000 U+100000 U+1000000', 32",
+    "(1048576, 1048576, 38)"
+   ],
+   [
+    "'u+1 U+10 U+100 U+1000 U+10000 U+100000 U+1000000', 41",
+    "(1048576, 1048576, 47)"
+   ],
+   [
+    "'u+? u+1? U+10? U+100? U+1000? U+10000? U+100000?', 2",
+    "(0, 15, 3)"
+   ],
+   [
+    "'u+? u+1? U+10? U+100? U+1000? U+10000? U+100000?', 6",
+    "(16, 31, 8)"
+   ],
+   [
+    "'u+? u+1? U+10? U+100? U+1000? U+10000? U+100000?', 11",
+    "(256, 271, 14)"
+   ],
+   [
+    "'u+? u+1? U+10? U+100? U+1000? U+10000? U+100000?', 17",
+    "(4096, 4111, 21)"
+   ],
+   [
+    "'u+? u+1? U+10? U+100? U+1000? U+10000? U+100000?', 24",
+    "(65536, 65551, 29)"
+   ],
+   [
+    "'u+? u+1? U+10? U+100? U+1000? U+10000? U+100000?', 32",
+    "(1048576, 1048591, 38)"
+   ],
+   [
+    "'u+? u+1? U+10? U+100? U+1000? U+10000? U+100000?', 41",
+    "(1048576, 1048576, 47)"
+   ],
+   [
+    "'u+?? U+1?? U+10?? U+100?? U+1000?? U+10000??', 2",
+    "(0, 255, 4)"
+   ],
+   [
+    "'u+?? U+1?? U+10?? U+100?? U+1000?? U+10000??', 7",
+    "(256, 511, 10)"
+   ],
+   [
+    "'u+?? U+1?? U+10?? U+100?? U+1000?? U+10000??', 13",
+    "(4096, 4351, 17)"
+   ],
+   [
+    "'u+?? U+1?? U+10?? U+100?? U+1000?? U+10000??', 20",
+    "(65536, 65791, 25)"
+   ],
+   [
+    "'u+?? U+1?? U+10?? U+100?? U+1000?? U+10000??', 28",
+    "(1048576, 1048831, 34)"
+   ],
+   [
+    "'u+?? U+1?? U+10?? U+100?? U+1000?? U+10000??', 37",
+    "(1048576, 1048591, 43)"
+   ],
+   [
+    "'u+??? U+1??? U+10??? U+100??? U+1000???', 2",
+    "(0, 4095, 5)"
+   ],
+   [
+    "'u+??? U+1??? U+10??? U+100??? U+1000???', 8",
+    "(4096, 8191, 12)"
+   ],
+   [
+    "'u+??? U+1??? U+10??? U+100??? U+1000???', 15",
+    "(65536, 69631, 20)"
+   ],
+   [
+    "'u+??? U+1??? U+10??? U+100??? U+1000???', 23",
+    "(1048576, 1052671, 29)"
+   ],
+   [
+    "'u+??? U+1??? U+10??? U+100??? U+1000???', 32",
+    "(1048576, 1048831, 38)"
+   ],
+   [
+    "'u+???? U+1???? U+10???? U+100????', 2",
+    "(0, 65535, 6)"
+   ],
+   [
+    "'u+???? U+1???? U+10???? U+100????', 9",
+    "(65536, 131071, 14)"
+   ],
+   [
+    "'u+???? U+1???? U+10???? U+100????', 17",
+    "(1048576, 1114111, 23)"
+   ],
+   [
+    "'u+???? U+1???? U+10???? U+100????', 26",
+    "(1048576, 1052671, 32)"
+   ],
+   [
+    "'u+????? U+1????? U+10?????', 2",
+    "(0, 1048575, 7)"
+   ],
+   [
+    "'u+????? U+1????? U+10?????', 10",
+    "(1048576, 2097151, 16)"
+   ],
+   [
+    "'u+????? U+1????? U+10?????', 19",
+    "(1048576, 1114111, 25)"
+   ],
+   [
+    "'u+?????? U+1??????', 2",
+    "(0, 16777215, 8)"
+   ],
+   [
+    "'u+?????? U+1??????', 11",
+    "(1048576, 2097151, 17)"
+   ],
+   [
+    "'u+1-2 U+100000-2 U+1000000-2 U+10-200000', 2",
+    "(1, 2, 5)"
+   ],
+   [
+    "'u+1-2 U+100000-2 U+1000000-2 U+10-200000', 8",
+    "(1048576, 2, 16)"
+   ],
+   [
+    "'u+1-2 U+100000-2 U+1000000-2 U+10-200000', 19",
+    "(1048576, 1048576, 25)"
+   ],
+   [
+    "'u+1-2 U+100000-2 U+1000000-2 U+10-200000', 31",
+    "(16, 2097152, 40)"
+   ],
+   [
+    "'\u00f9+12 \u00dc+12 u +12 U+ 12 U+12 - 20 U+1?2 U+1?-50', 24",
+    "(18, 18, 26)"
+   ],
+   [
+    "'\u00f9+12 \u00dc+12 u +12 U+ 12 U+12 - 20 U+1?2 U+1?-50', 34",
+    "(16, 31, 36)"
+   ],
+   [
+    "'\u00f9+12 \u00dc+12 u +12 U+ 12 U+12 - 20 U+1?2 U+1?-50', 40",
+    "(16, 31, 42)"
+   ],
+   [
+    "'U+1 U+10 U+100 U+1000 U+10000 U+100000 U+100000/**/0', 2",
+    "(1, 1, 3)"
+   ],
+   [
+    "'U+1 U+10 U+100 U+1000 U+10000 U+100000 U+100000/**/0', 6",
+    "(16, 16, 8)"
+   ],
+   [
+    "'U+1 U+10 U+100 U+1000 U+10000 U+100000 U+100000/**/0', 11",
+    "(256, 256, 14)"
+   ],
+   [
+    "'U+1 U+10 U+100 U+1000 U+10000 U+100000 U+100000/**/0', 17",
+    "(4096, 4096, 21)"
+   ],
+   [
+    "'U+1 U+10 U+100 U+1000 U+10000 U+100000 U+100000/**/0', 24",
+    "(65536, 65536, 29)"
+   ],
+   [
+    "'U+1 U+10 U+100 U+1000 U+10000 U+100000 U+100000/**/0', 32",
+    "(1048576, 1048576, 38)"
+   ],
+   [
+    "'U+1 U+10 U+100 U+1000 U+10000 U+100000 U+100000/**/0', 41",
+    "(1048576, 1048576, 47)"
+   ],
+   [
+    "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 2",
+    "(0, 15, 5)"
+   ],
+   [
+    "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 8",
+    "(16, 31, 13)"
+   ],
+   [
+    "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 16",
+    "(256, 271, 23)"
+   ],
+   [
+    "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 26",
+    "(4096, 4111, 35)"
+   ],
+   [
+    "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 38",
+    "(65536, 65551, 49)"
+   ],
+   [
+    "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 52",
+    "(1048576, 1048591, 65)"
+   ],
+   [
+    "'U+0-F U+10-1F U+100-10F U+1000-100F U+10000-1000F U+100000-10000F U+100000/**/?', 68",
+    "(1048576, 1048576, 74)"
+   ],
+   [
+    "'U+0-FF U+100-1FF U+1000-10FF U+10000-100FF U+100000-1000FF U+100000-10000F/**/?', 2",
+    "(0, 255, 6)"
+   ],
+   [
+    "'U+0-FF U+100-1FF U+1000-10FF U+10000-100FF U+100000-1000FF U+100000-10000F/**/?', 9",
+    "(256, 511, 16)"
+   ],
+   [
+    "'U+0-FF U+100-1FF U+1000-10FF U+10000-100FF U+100000-1000FF U+100000-10000F/**/?', 19",
+    "(4096, 4351, 28)"
+   ],
+   [
+    "'U+0-FF U+100-1FF U+1000-10FF U+10000-100FF U+100000-1000FF U+100000-10000F/**/?', 31",
+    "(65536, 65791, 42)"
+   ],
+   [
+    "'U+0-FF U+100-1FF U+1000-10FF U+10000-100FF U+100000-1000FF U+100000-10000F/**/?', 45",
+    "(1048576, 1048831, 58)"
+   ],
+   [
+    "'U+0-FF U+100-1FF U+1000-10FF U+10000-100FF U+100000-1000FF U+100000-10000F/**/?', 61",
+    "(1048576, 1048591, 74)"
+   ],
+   [
+    "'U+0-FFF U+1000-1FFF U+10000-10FFF U+100000-100FFF U+100000-1000FF/**/?', 2",
+    "(0, 4095, 7)"
+   ],
+   [
+    "'U+0-FFF U+1000-1FFF U+10000-10FFF U+100000-100FFF U+100000-1000FF/**/?', 10",
+    "(4096, 8191, 19)"
+   ],
+   [
+    "'U+0-FFF U+1000-1FFF U+10000-10FFF U+100000-100FFF U+100000-1000FF/**/?', 22",
+    "(65536, 69631, 33)"
+   ],
+   [
+    "'U+0-FFF U+1000-1FFF U+10000-10FFF U+100000-100FFF U+100000-1000FF/**/?', 36",
+    "(1048576, 1052671, 49)"
+   ],
+   [
+    "'U+0-FFF U+1000-1FFF U+10000-10FFF U+100000-100FFF U+100000-1000FF/**/?', 52",
+    "(1048576, 1048831, 65)"
+   ],
+   [
+    "'U+0-FFFF U+10000-1FFFF U+100000-10FFFF U+100000-100FFF/**/?', 2",
+    "(0, 65535, 8)"
+   ],
+   [
+    "'U+0-FFFF U+10000-1FFFF U+100000-10FFFF U+100000-100FFF/**/?', 11",
+    "(65536, 131071, 22)"
+   ],
+   [
+    "'U+0-FFFF U+10000-1FFFF U+100000-10FFFF U+100000-100FFF/**/?', 25",
+    "(1048576, 1114111, 38)"
+   ],
+   [
+    "'U+0-FFFF U+10000-1FFFF U+100000-10FFFF U+100000-100FFF/**/?', 41",
+    "(1048576, 1052671, 54)"
+   ],
+   [
+    "'U+0-FFFFF U+100000-1FFFFF U+100000-10FFFF/**/?', 2",
+    "(0, 1048575, 9)"
+   ],
+   [
+    "'U+0-FFFFF U+100000-1FFFFF U+100000-10FFFF/**/?', 12",
+    "(1048576, 2097151, 25)"
+   ],
+   [
+    "'U+0-FFFFF U+100000-1FFFFF U+100000-10FFFF/**/?', 28",
+    "(1048576, 1114111, 41)"
+   ],
+   [
+    "'U+0-FFFFFF U+100000-1FFFFF/**/?', 2",
+    "(0, 16777215, 10)"
+   ],
+   [
+    "'U+0-FFFFFF U+100000-1FFFFF/**/?', 13",
+    "(1048576, 2097151, 26)"
+   ],
+   [
+    "'U+1-2 U+100000-2 U+100000/**/0/**/-2 U+10-200000', 2",
+    "(1, 2, 5)"
+   ],
+   [
+    "'U+1-2 U+100000-2 U+100000/**/0/**/-2 U+10-200000', 8",
+    "(1048576, 2, 16)"
+   ],
+   [
+    "'U+1-2 U+100000-2 U+100000/**/0/**/-2 U+10-200000', 19",
+    "(1048576, 1048576, 25)"
+   ],
+   [
+    "'U+1-2 U+100000-2 U+100000/**/0/**/-2 U+10-200000', 39",
+    "(16, 2097152, 48)"
+   ],
+   [
+    "'\u00f9/**/+12 \u00dc/**/+12 u +12 U+ 12 U+12 - 20 U+10-1F/**/2 U+10-1F/**/-50', 32",
+    "(18, 18, 34)"
+   ],
+   [
+    "'\u00f9/**/+12 \u00dc/**/+12 u +12 U+ 12 U+12 - 20 U+10-1F/**/2 U+10-1F/**/-50', 42",
+    "(16, 31, 47)"
+   ],
+   [
+    "'\u00f9/**/+12 \u00dc/**/+12 u +12 U+ 12 U+12 - 20 U+10-1F/**/2 U+10-1F/**/-50', 55",
+    "(16, 31, 60)"
+   ]
+  ]
+ },
+ {
+  "id": "markdown_it_py:escapedSplit",
+  "pkg": "markdown_it_py-4.4.0",
+  "file": "markdown_it/rules_block/table.py",
+  "name": "escapedSplit",
+  "args": "'| \\\\\\\\\\\\`|\\\\\\\\\\\\`'",
+  "result": "['', ' \\\\\\\\\\\\`', '\\\\\\\\\\\\`']",
+  "lines_run": 99,
+  "functions": 2,
+  "words": 147,
+  "checks": [
+   [
+    "'a | b'",
+    "['a ', ' b']"
+   ],
+   [
+    "'1 | 2'",
+    "['1 ', ' 2']"
+   ],
+   [
+    "'| a | b |'",
+    "['', ' a ', ' b ', '']"
+   ],
+   [
+    "'| Heading 1 | Heading 2'",
+    "['', ' Heading 1 ', ' Heading 2']"
+   ],
+   [
+    "'| Cell 1    | Cell 2'",
+    "['', ' Cell 1    ', ' Cell 2']"
+   ],
+   [
+    "'| Cell 3    | Cell 4'",
+    "['', ' Cell 3    ', ' Cell 4']"
+   ],
+   [
+    "'foo|foo'",
+    "['foo', 'foo']"
+   ],
+   [
+    "'bar|bar'",
+    "['bar', 'bar']"
+   ],
+   [
+    "'| foo'",
+    "['', ' foo']"
+   ],
+   [
+    "'| test2'",
+    "['', ' test2']"
+   ],
+   [
+    "'-   foo|foo'",
+    "['-   foo', 'foo']"
+   ],
+   [
+    "'|\\tfoo\\t|\\tbar\\t|'",
+    "['', '\\tfoo\\t', '\\tbar\\t', '']"
+   ],
+   [
+    "'|\\tbaz\\t|\\tquux\\t|'",
+    "['', '\\tbaz\\t', '\\tquux\\t', '']"
+   ],
+   [
+    "'paragraph'",
+    "['paragraph']"
+   ],
+   [
+    "'| Heading 1 \\\\\\\\\\\\\\\\| Heading 2'",
+    "['', ' Heading 1 \\\\\\\\\\\\| Heading 2']"
+   ],
+   [
+    "'| `Cell\\\\|1` | Cell 2'",
+    "['', ' `Cell|1` ', ' Cell 2']"
+   ],
+   [
+    "'| `Cell|3` | Cell 4'",
+    "['', ' `Cell', '3` ', ' Cell 4']"
+   ],
+   [
+    "'| Cell 1 | Cell 2'",
+    "['', ' Cell 1 ', ' Cell 2']"
+   ],
+   [
+    "'| `Cell 3| Cell 4'",
+    "['', ' `Cell 3', ' Cell 4']"
+   ],
+   [
+    "'| \\\\\\\\\\\\`|\\\\\\\\\\\\`'",
+    "['', ' \\\\\\\\\\\\`', '\\\\\\\\\\\\`']"
+   ],
+   [
+    "'# | 1 | 2'",
+    "['# ', ' 1 ', ' 2']"
+   ],
+   [
+    "'x | `\\\\` | `x`'",
+    "['x ', ' `\\\\` ', ' `x`']"
+   ],
+   [
+    "'x | \\\\`\\\\` | `x`'",
+    "['x ', ' \\\\`\\\\` ', ' `x`']"
+   ],
+   [
+    "'| 1 | 2 |'",
+    "['', ' 1 ', ' 2 ', '']"
+   ],
+   [
+    "'| 3 | 4 | 5 | 6 |'",
+    "['', ' 3 ', ' 4 ', ' 5 ', ' 6 ', '']"
+   ],
+   [
+    "'| 1 | 2 | 3 | 4 |'",
+    "['', ' 1 ', ' 2 ', ' 3 ', ' 4 ', '']"
+   ],
+   [
+    "'| 5 | 6 |'",
+    "['', ' 5 ', ' 6 ', '']"
+   ],
+   [
+    "'| foo |'",
+    "['', ' foo ', '']"
+   ],
+   [
+    "'| bar |'",
+    "['', ' bar ', '']"
+   ],
+   [
+    "'| Col1a | Col2a |'",
+    "['', ' Col1a ', ' Col2a ', '']"
+   ],
+   [
+    "'| Col1b | Col2b |'",
+    "['', ' Col1b ', ' Col2b ', '']"
+   ],
+   [
+    "'Col1a | Col1b | Col1c'",
+    "['Col1a ', ' Col1b ', ' Col1c']"
+   ],
+   [
+    "'| `Cell 3\\\\|` | Cell 4'",
+    "['', ' `Cell 3|` ', ' Cell 4']"
+   ],
+   [
+    "'| `Cell 3\\\\\\\\|` | Cell 4'",
+    "['', ' `Cell 3\\\\|` ', ' Cell 4']"
+   ],
+   [
+    "'| Column 1 | Column 2 |'",
+    "['', ' Column 1 ', ' Column 2 ', '']"
+   ],
+   [
+    "'| abcdefgh | ijklmnop |'",
+    "['', ' abcdefgh ', ' ijklmnop ', '']"
+   ],
+   [
+    "'| foo | bar |'",
+    "['', ' foo ', ' bar ', '']"
+   ],
+   [
+    "'| baz | bim |'",
+    "['', ' baz ', ' bim ', '']"
+   ],
+   [
+    "'| abc | defghi |'",
+    "['', ' abc ', ' defghi ', '']"
+   ],
+   [
+    "'bar | baz'",
+    "['bar ', ' baz']"
+   ],
+   [
+    "'| f\\\\|oo  |'",
+    "['', ' f|oo  ', '']"
+   ],
+   [
+    "'| b `\\\\|` az |'",
+    "['', ' b `|` az ', '']"
+   ],
+   [
+    "'| b **\\\\|** im |'",
+    "['', ' b **|** im ', '']"
+   ],
+   [
+    "'| abc | def |'",
+    "['', ' abc ', ' def ', '']"
+   ],
+   [
+    "'| bar | baz |'",
+    "['', ' bar ', ' baz ', '']"
+   ],
+   [
+    "'bar'",
+    "['bar']"
+   ],
+   [
+    "'| bar | baz | boo |'",
+    "['', ' bar ', ' baz ', ' boo ', '']"
+   ],
+   [
+    "'|a|'",
+    "['', 'a', '']"
+   ],
+   [
+    "'|c\\x85|'",
+    "['', 'c\\x85', '']"
+   ]
+  ]
+ },
+ {
+  "id": "w3lib:_remove_dot_segments",
+  "pkg": "w3lib-2.6.0",
+  "file": "w3lib/url.py",
+  "name": "_remove_dot_segments",
+  "args": "'/a/b/c/./../../g'",
+  "result": "'/a/g'",
+  "lines_run": 39,
+  "functions": 1,
+  "words": 237,
+  "checks": [
+   [
+    "'/'",
+    "'/'"
+   ],
+   [
+    "'/%C2%A9'",
+    "'/%C2%A9'"
+   ],
+   [
+    "'/ab'",
+    "'/ab'"
+   ],
+   [
+    "'/://example.com'",
+    "'/://example.com'"
+   ],
+   [
+    "'/example.com'",
+    "'/example.com'"
+   ],
+   [
+    "'/@good.com/'",
+    "'/@good.com/'"
+   ],
+   [
+    "'/@evil.com/'",
+    "'/@evil.com/'"
+   ],
+   [
+    "'/path'",
+    "'/path'"
+   ],
+   [
+    "'/a'",
+    "'/a'"
+   ],
+   [
+    "'/a/b'",
+    "'/a/b'"
+   ],
+   [
+    "'/%22%%3C%3E%5B%5D%5E%60%7B%7C%7D%7F'",
+    "'/%22%%3C%3E%5B%5D%5E%60%7B%7C%7D%7F'"
+   ],
+   [
+    "'/%C3%B1'",
+    "'/%C3%B1'"
+   ],
+   [
+    "'/%C3%B1%C3%B1'",
+    "'/%C3%B1%C3%B1'"
+   ],
+   [
+    "'/%3F'",
+    "'/%3F'"
+   ],
+   [
+    "'/%23'",
+    "'/%23'"
+   ],
+   [
+    "'/%5Bx%5D'",
+    "'/%5Bx%5D'"
+   ],
+   [
+    "'/a%5Db'",
+    "'/a%5Db'"
+   ],
+   [
+    "'/search'",
+    "'/search'"
+   ],
+   [
+    "'/p'",
+    "'/p'"
+   ],
+   [
+    "'/..//x'",
+    "'//x'"
+   ],
+   [
+    "'//x'",
+    "'//x'"
+   ],
+   [
+    "'/test'",
+    "'/test'"
+   ],
+   [
+    "'/Brochures_&_Paint_Cards&PageSize=200'",
+    "'/Brochures_&_Paint_Cards&PageSize=200'"
+   ],
+   [
+    "'/%C2%A3'",
+    "'/%C2%A3'"
+   ],
+   [
+    "'/%A3'",
+    "'/%A3'"
+   ],
+   [
+    "'/test.html'",
+    "'/test.html'"
+   ],
+   [
+    "'/test%07.html'",
+    "'/test%07.html'"
+   ],
+   [
+    "'/%22hello%22'",
+    "'/%22hello%22'"
+   ],
+   [
+    "'/\"hello\"'",
+    "'/\"hello\"'"
+   ],
+   [
+    "'/%C2%B5'",
+    "'/%C2%B5'"
+   ],
+   [
+    "'/country/%D0%EE%F1%F1%E8%FF'",
+    "'/country/%D0%EE%F1%F1%E8%FF'"
+   ],
+   [
+    "'/f%C3%A4rgbolaget'",
+    "'/f%C3%A4rgbolaget'"
+   ],
+   [
+    "'/br%C3%A6ndende/k%C3%A6rlighed'",
+    "'/br%C3%A6ndende/k%C3%A6rlighed'"
+   ],
+   [
+    "'/index.php'",
+    "'/index.php'"
+   ],
+   [
+    "'/r%C3%A9sum%C3%A9'",
+    "'/r%C3%A9sum%C3%A9'"
+   ],
+   [
+    "'/path/to/%23/foo/bar'",
+    "'/path/to/%23/foo/bar'"
+   ],
+   [
+    "'/admin'",
+    "'/admin'"
+   ],
+   [
+    "'/../'",
+    "'/'"
+   ],
+   [
+    "'/../../images/../image'",
+    "'/image'"
+   ],
+   [
+    "'/dir/'",
+    "'/dir/'"
+   ],
+   [
+    "'/dir'",
+    "'/dir'"
+   ],
+   [
+    "'/dir/%2e%2e/secret'",
+    "'/secret'"
+   ],
+   [
+    "'/%2E%2E/%2E%2E/images/%2e%2e/image'",
+    "'/image'"
+   ],
+   [
+    "'/dir/.%2e/%2e./a/%2e/b'",
+    "'/a/b'"
+   ],
+   [
+    "'/a%2eb/%2ec/'",
+    "'/a%2eb/%2ec/'"
+   ],
+   [
+    "'/cz/-%0D1bPy1f%7DA'",
+    "'/cz/-%0D1bPy1f%7DA'"
+   ],
+   [
+    "'/-//y2J(yr%5C0'",
+    "'/-//y2J(yr%5C0'"
+   ],
+   [
+    "'/H%3A'",
+    "'/H%3A'"
+   ],
+   [
+    "'/EW%22/rJm//0IAy.%0A/%3AV/~%25'",
+    "'/EW%22/rJm//0IAy.%0A/%3AV/~%25'"
+   ],
+   [
+    "'////%7DmUZ2/%22u4qKA%5Ep3YW%3F2h'",
+    "'////%7DmUZ2/%22u4qKA%5Ep3YW%3F2h'"
+   ],
+   [
+    "'/b'",
+    "'/b'"
+   ],
+   [
+    "'/zv/test/IPeh/n%3FMy%5E%2FWWP*s_//'",
+    "'/zv/test/IPeh/n%3FMy%5E%2FWWP*s_//'"
+   ],
+   [
+    "'/%5CKT'",
+    "'/%5CKT'"
+   ],
+   [
+    "'/A'",
+    "'/A'"
+   ],
+   [
+    "'/f9%40%5CI%0Ay,Shw/%60/%26/PK/else'",
+    "'/f9%40%5CI%0Ay,Shw/%60/%26/PK/else'"
+   ],
+   [
+    "'/f9%40%5CI%0Ay,Shw/%60/%26/PK/S'",
+    "'/f9%40%5CI%0Ay,Shw/%60/%26/PK/S'"
+   ],
+   [
+    "'/f9%40%5CI%0Ay,Shw/%60/%26/PK/%26'",
+    "'/f9%40%5CI%0Ay,Shw/%60/%26/PK/%26'"
+   ],
+   [
+    "'///LL(ybr+ILKECPd~9/'",
+    "'///LL(ybr+ILKECPd~9/'"
+   ],
+   [
+    "'/%2FyBU-q%0C8r%60mchT'",
+    "'/%2FyBU-q%0C8r%60mchT'"
+   ],
+   [
+    "'/%7D%20ho'",
+    "'/%7D%20ho'"
+   ],
+   [
+    "'/Z'",
+    "'/Z'"
+   ],
+   [
+    "'/kA'",
+    "'/kA'"
+   ],
+   [
+    "'/u/s/T/2/X/g/0/x/9/P/K/f/w/3'",
+    "'/u/s/T/2/X/g/0/x/9/P/K/f/w/3'"
+   ],
+   [
+    "'//K/%0D%5BzOO/r//44b%3Am'",
+    "'//K/%0D%5BzOO/r//44b%3Am'"
+   ],
+   [
+    "'//skEn56%608/%60k//%3E%3D/G8pP9y'",
+    "'//skEn56%608/%60k//%3E%3D/G8pP9y'"
+   ],
+   [
+    "'//skEn56%608/%60k//%3E%3D/%60k'",
+    "'//skEn56%608/%60k//%3E%3D/%60k'"
+   ],
+   [
+    "'/%40/%7D$VV%26%09zG/p51/T0$9mPP'",
+    "'/%40/%7D$VV%26%09zG/p51/T0$9mPP'"
+   ],
+   [
+    "'/%0BLoOT9uUrG'",
+    "'/%0BLoOT9uUrG'"
+   ],
+   [
+    "'//%093)c'",
+    "'//%093)c'"
+   ],
+   [
+    "'//Y6%7DI/nil'",
+    "'//Y6%7DI/nil'"
+   ],
+   [
+    "'///nil'",
+    "'///nil'"
+   ],
+   [
+    "'///'",
+    "'///'"
+   ],
+   [
+    "'/N8sH%5C%3Ae2eW%0CT///%5B%7B%7D%5D+'",
+    "'/N8sH%5C%3Ae2eW%0CT///%5B%7B%7D%5D+'"
+   ],
+   [
+    "\"/$)z'+/cjgk%3AwfsU\"",
+    "\"/$)z'+/cjgk%3AwfsU\""
+   ],
+   [
+    "'/r%2FhM//%3A'",
+    "'/r%2FhM//%3A'"
+   ],
+   [
+    "'/%3Doy/,/%60.mjs/I'",
+    "'/%3Doy/,/%60.mjs/I'"
+   ],
+   [
+    "\"/w%5D%25ZC8ELA'%5CQH//%23/Slg/c_ahF_/\"",
+    "\"/w%5D%25ZC8ELA'%5CQH//%23/Slg/c_ahF_/\""
+   ],
+   [
+    "'/6/*Wg/5%09'",
+    "'/6/*Wg/5%09'"
+   ],
+   [
+    "'/g/P/k/4/z/O/N/y/E/w'",
+    "'/g/P/k/4/z/O/N/y/E/w'"
+   ],
+   [
+    "'/g/P/w/4/z/O/N/y/E/w'",
+    "'/g/P/w/4/z/O/N/y/E/w'"
+   ],
+   [
+    "'/O'",
+    "'/O'"
+   ],
+   [
+    "'/-i/'",
+    "'/-i/'"
+   ],
+   [
+    "'//'",
+    "'//'"
+   ],
+   [
+    "'/c'",
+    "'/c'"
+   ],
+   [
+    "'/Cq,J%3D_V/z6%40%5EuZ%3EQYA5%7B+'",
+    "'/Cq,J%3D_V/z6%40%5EuZ%3EQYA5%7B+'"
+   ],
+   [
+    "'/Cq,J%3D_V/Cq,J%3D_V'",
+    "'/Cq,J%3D_V/Cq,J%3D_V'"
+   ],
+   [
+    "'/G/aeN/%20%3Cz%2FHcj%3FhkmY'",
+    "'/G/aeN/%20%3Cz%2FHcj%3FhkmY'"
+   ],
+   [
+    "'/o'",
+    "'/o'"
+   ],
+   [
+    "'/$c/RFM%5E'",
+    "'/$c/RFM%5E'"
+   ],
+   [
+    "'/RFM%5E/RFM%5E'",
+    "'/RFM%5E/RFM%5E'"
+   ],
+   [
+    "'//%5CQ%22)/%7CR%0D0Fr-n/%60%7Cx%09%0Da'",
+    "'//%5CQ%22)/%7CR%0D0Fr-n/%60%7Cx%09%0Da'"
+   ],
+   [
+    "'/97'",
+    "'/97'"
+   ],
+   [
+    "'/d'",
+    "'/d'"
+   ],
+   [
+    "'/do'",
+    "'/do'"
+   ],
+   [
+    "'/r%c3%a9sum%c3%a9'",
+    "'/r%c3%a9sum%c3%a9'"
+   ],
+   [
+    "'/a%a3do'",
+    "'/a%a3do'"
+   ],
+   [
+    "'/a%23b%2cc'",
+    "'/a%23b%2cc'"
+   ],
+   [
+    "'/a%23b,c'",
+    "'/a%23b,c'"
+   ],
+   [
+    "'/a%20do'",
+    "'/a%20do'"
+   ],
+   [
+    "'/a%20%20do'",
+    "'/a%20%20do'"
+   ],
+   [
+    "'/a%20do%C2%A3.html'",
+    "'/a%20do%C2%A3.html'"
+   ],
+   [
+    "'/caf%E9-con-leche.htm'",
+    "'/caf%E9-con-leche.htm'"
+   ],
+   [
+    "'/a/b/../../c'",
+    "'/c'"
+   ],
+   [
+    "'/a/./b'",
+    "'/a/b'"
+   ],
+   [
+    "'/a/b/..'",
+    "'/a/'"
+   ],
+   [
+    "'/a/b/../'",
+    "'/a/'"
+   ],
+   [
+    "'/../a'",
+    "'/a'"
+   ],
+   [
+    "'/%2E%2E/a'",
+    "'/a'"
+   ],
+   [
+    "'/a//b'",
+    "'/a//b'"
+   ],
+   [
+    "'/a///b'",
+    "'/a///b'"
+   ],
+   [
+    "'/a/b//'",
+    "'/a/b//'"
+   ],
+   [
+    "'/a//../b'",
+    "'/a/b'"
+   ],
+   [
+    "'/a/b/c/./../../g'",
+    "'/a/g'"
+   ],
+   [
+    "'/a/.'",
+    "'/a/'"
+   ],
+   [
+    "'/a/..'",
+    "'/'"
+   ]
+  ]
+ },
+ {
+  "id": "cssselect:_serialize_ident",
+  "pkg": "cssselect-1.6.0",
+  "file": "cssselect/parser.py",
+  "name": "_serialize_ident",
+  "args": "'first-child'",
+  "result": "'first-child'",
+  "lines_run": 102,
+  "functions": 1,
+  "words": 218,
+  "checks": [
+   [
+    "'foo'",
+    "'foo'"
+   ],
+   [
+    "'Foo'",
+    "'Foo'"
+   ],
+   [
+    "'empty'",
+    "'empty'"
+   ],
+   [
+    "'before'",
+    "'before'"
+   ],
+   [
+    "'nth-child'",
+    "'nth-child'"
+   ],
+   [
+    "'bar'",
+    "'bar'"
+   ],
+   [
+    "'baz'",
+    "'baz'"
+   ],
+   [
+    "'attr'",
+    "'attr'"
+   ],
+   [
+    "'ns'",
+    "'ns'"
+   ],
+   [
+    "'lipsum'",
+    "'lipsum'"
+   ],
+   [
+    "'div'",
+    "'div'"
+   ],
+   [
+    "'p'",
+    "'p'"
+   ],
+   [
+    "'focused'",
+    "'focused'"
+   ],
+   [
+    "'visited'",
+    "'visited'"
+   ],
+   [
+    "'arg'",
+    "'arg'"
+   ],
+   [
+    "'name'",
+    "'name'"
+   ],
+   [
+    "'first-line'",
+    "'first-line'"
+   ],
+   [
+    "'ipsum'",
+    "'ipsum'"
+   ],
+   [
+    "'first-child'",
+    "'first-child'"
+   ],
+   [
+    "'lorem'",
+    "'lorem'"
+   ],
+   [
+    "'di[v'",
+    "'di\\\\[v'"
+   ],
+   [
+    "'e'",
+    "'e'"
+   ],
+   [
+    "'cl@ss'",
+    "'cl\\\\@ss'"
+   ],
+   [
+    "'fo.o'",
+    "'fo\\\\.o'"
+   ],
+   [
+    "'a.b'",
+    "'a\\\\.b'"
+   ],
+   [
+    "'h]ref'",
+    "'h\\\\]ref'"
+   ],
+   [
+    "'ba.r'",
+    "'ba\\\\.r'"
+   ],
+   [
+    "'n.s'",
+    "'n\\\\.s'"
+   ],
+   [
+    "'123'",
+    "'\\\\31 23'"
+   ],
+   [
+    "'e\\x01x'",
+    "'e\\\\1 x'"
+   ],
+   [
+    "'-'",
+    "'\\\\-'"
+   ],
+   [
+    "'-x'",
+    "'-x'"
+   ],
+   [
+    "'e\ufffdx'",
+    "'e\ufffdx'"
+   ],
+   [
+    "'--x'",
+    "'\\\\--x'"
+   ],
+   [
+    "'--'",
+    "'\\\\--'"
+   ],
+   [
+    "'e--x'",
+    "'e--x'"
+   ],
+   [
+    "'td'",
+    "'td'"
+   ],
+   [
+    "'span'",
+    "'span'"
+   ],
+   [
+    "'a'",
+    "'a'"
+   ],
+   [
+    "'label'",
+    "'label'"
+   ],
+   [
+    "'b'",
+    "'b'"
+   ],
+   [
+    "'c'",
+    "'c'"
+   ],
+   [
+    "'d'",
+    "'d'"
+   ],
+   [
+    "'th'",
+    "'th'"
+   ]
+  ]
+ },
+ {
+  "id": "more_itertools:combination_with_replacement_index",
+  "pkg": "more_itertools-11.2.1",
+  "file": "more_itertools/more.py",
+  "name": "combination_with_replacement_index",
+  "args": "('a', 'a', 'a', 'g'), 'abcdefg'",
+  "result": "6",
+  "lines_run": 60,
+  "functions": 1,
+  "words": 148,
+  "checks": [
+   [
+    "('a', 'a', 'c'), 'abacba'",
+    "3"
+   ],
+   [
+    "('a', 'b', 'b'), 'abacba'",
+    "6"
+   ],
+   [
+    "('a', 'b', 'a'), 'abacba'",
+    "7"
+   ],
+   [
+    "('a', 'b', 'c'), 'abacba'",
+    "8"
+   ],
+   [
+    "('a', 'c', 'c'), 'abacba'",
+    "15"
+   ],
+   [
+    "('a', 'c', 'b'), 'abacba'",
+    "16"
+   ],
+   [
+    "('a', 'c', 'a'), 'abacba'",
+    "17"
+   ],
+   [
+    "('b', 'b', 'b'), 'abacba'",
+    "21"
+   ],
+   [
+    "('b', 'b', 'a'), 'abacba'",
+    "22"
+   ],
+   [
+    "('b', 'b', 'c'), 'abacba'",
+    "23"
+   ],
+   [
+    "('b', 'a', 'a'), 'abacba'",
+    "26"
+   ],
+   [
+    "('b', 'a', 'c'), 'abacba'",
+    "27"
+   ],
+   [
+    "('b', 'a', 'b'), 'abacba'",
+    "28"
+   ],
+   [
+    "('b', 'c', 'c'), 'abacba'",
+    "30"
+   ],
+   [
+    "('b', 'c', 'b'), 'abacba'",
+    "31"
+   ],
+   [
+    "('b', 'c', 'a'), 'abacba'",
+    "32"
+   ],
+   [
+    "('c', 'c', 'c'), 'abacba'",
+    "46"
+   ],
+   [
+    "('c', 'c', 'b'), 'abacba'",
+    "47"
+   ],
+   [
+    "('c', 'c', 'a'), 'abacba'",
+    "48"
+   ],
+   [
+    "('c', 'b', 'b'), 'abacba'",
+    "49"
+   ],
+   [
+    "('c', 'b', 'a'), 'abacba'",
+    "50"
+   ],
+   [
+    "('c', 'a', 'a'), 'abacba'",
+    "51"
+   ],
+   [
+    "('a', 'a', 'a', 'c'), 'abcd'",
+    "2"
+   ],
+   [
+    "('a', 'a', 'a', 'd'), 'abcd'",
+    "3"
+   ],
+   [
+    "('a', 'a', 'b', 'b'), 'abcd'",
+    "4"
+   ],
+   [
+    "('a', 'a', 'b', 'c'), 'abcd'",
+    "5"
+   ],
+   [
+    "('a', 'a', 'b', 'd'), 'abcd'",
+    "6"
+   ],
+   [
+    "('a', 'a', 'c', 'c'), 'abcd'",
+    "7"
+   ],
+   [
+    "('a', 'a', 'c', 'd'), 'abcd'",
+    "8"
+   ],
+   [
+    "('a', 'a', 'd', 'd'), 'abcd'",
+    "9"
+   ],
+   [
+    "('a', 'b', 'b', 'b'), 'abcd'",
+    "10"
+   ],
+   [
+    "('a', 'b', 'b', 'c'), 'abcd'",
+    "11"
+   ],
+   [
+    "('a', 'b', 'b', 'd'), 'abcd'",
+    "12"
+   ],
+   [
+    "('a', 'b', 'c', 'c'), 'abcd'",
+    "13"
+   ],
+   [
+    "('a', 'b', 'c', 'd'), 'abcd'",
+    "14"
+   ],
+   [
+    "('a', 'b', 'd', 'd'), 'abcd'",
+    "15"
+   ],
+   [
+    "('a', 'c', 'c', 'c'), 'abcd'",
+    "16"
+   ],
+   [
+    "('a', 'c', 'c', 'd'), 'abcd'",
+    "17"
+   ],
+   [
+    "('a', 'c', 'd', 'd'), 'abcd'",
+    "18"
+   ],
+   [
+    "('a', 'd', 'd', 'd'), 'abcd'",
+    "19"
+   ],
+   [
+    "('b', 'b', 'b', 'b'), 'abcd'",
+    "20"
+   ],
+   [
+    "('b', 'b', 'b', 'c'), 'abcd'",
+    "21"
+   ],
+   [
+    "('b', 'b', 'b', 'd'), 'abcd'",
+    "22"
+   ],
+   [
+    "('b', 'b', 'c', 'c'), 'abcd'",
+    "23"
+   ],
+   [
+    "('b', 'b', 'c', 'd'), 'abcd'",
+    "24"
+   ],
+   [
+    "('b', 'b', 'd', 'd'), 'abcd'",
+    "25"
+   ],
+   [
+    "('b', 'c', 'c', 'c'), 'abcd'",
+    "26"
+   ],
+   [
+    "('b', 'c', 'c', 'd'), 'abcd'",
+    "27"
+   ],
+   [
+    "('b', 'c', 'd', 'd'), 'abcd'",
+    "28"
+   ],
+   [
+    "('b', 'd', 'd', 'd'), 'abcd'",
+    "29"
+   ],
+   [
+    "('c', 'c', 'c', 'c'), 'abcd'",
+    "30"
+   ],
+   [
+    "('c', 'c', 'c', 'd'), 'abcd'",
+    "31"
+   ],
+   [
+    "('c', 'c', 'd', 'd'), 'abcd'",
+    "32"
+   ],
+   [
+    "('c', 'd', 'd', 'd'), 'abcd'",
+    "33"
+   ],
+   [
+    "('d', 'd', 'd', 'd'), 'abcd'",
+    "34"
+   ],
+   [
+    "('a', 'a', 'a', 'c'), 'abcdefg'",
+    "2"
+   ],
+   [
+    "('a', 'a', 'a', 'd'), 'abcdefg'",
+    "3"
+   ],
+   [
+    "('a', 'a', 'a', 'e'), 'abcdefg'",
+    "4"
+   ],
+   [
+    "('a', 'a', 'a', 'f'), 'abcdefg'",
+    "5"
+   ],
+   [
+    "('a', 'a', 'a', 'g'), 'abcdefg'",
+    "6"
+   ],
+   [
+    "('a', 'a', 'b', 'b'), 'abcdefg'",
+    "7"
+   ],
+   [
+    "('a', 'a', 'b', 'c'), 'abcdefg'",
+    "8"
+   ],
+   [
+    "('a', 'a', 'b', 'd'), 'abcdefg'",
+    "9"
+   ],
+   [
+    "('a', 'a', 'b', 'e'), 'abcdefg'",
+    "10"
+   ],
+   [
+    "('a', 'a', 'b', 'f'), 'abcdefg'",
+    "11"
+   ],
+   [
+    "('a', 'a', 'b', 'g'), 'abcdefg'",
+    "12"
+   ],
+   [
+    "('a', 'a', 'c', 'c'), 'abcdefg'",
+    "13"
+   ],
+   [
+    "('a', 'a', 'c', 'd'), 'abcdefg'",
+    "14"
+   ],
+   [
+    "('a', 'a', 'c', 'e'), 'abcdefg'",
+    "15"
+   ],
+   [
+    "('a', 'a', 'c', 'f'), 'abcdefg'",
+    "16"
+   ],
+   [
+    "('a', 'a', 'c', 'g'), 'abcdefg'",
+    "17"
+   ],
+   [
+    "('a', 'a', 'd', 'd'), 'abcdefg'",
+    "18"
+   ],
+   [
+    "('a', 'a', 'd', 'e'), 'abcdefg'",
+    "19"
+   ],
+   [
+    "('a', 'a', 'd', 'f'), 'abcdefg'",
+    "20"
+   ],
+   [
+    "('a', 'a', 'd', 'g'), 'abcdefg'",
+    "21"
+   ],
+   [
+    "('a', 'a', 'e', 'e'), 'abcdefg'",
+    "22"
+   ],
+   [
+    "('a', 'a', 'e', 'f'), 'abcdefg'",
+    "23"
+   ],
+   [
+    "('a', 'a', 'e', 'g'), 'abcdefg'",
+    "24"
+   ],
+   [
+    "('a', 'a', 'f', 'f'), 'abcdefg'",
+    "25"
+   ],
+   [
+    "('a', 'a', 'f', 'g'), 'abcdefg'",
+    "26"
+   ],
+   [
+    "('a', 'a', 'g', 'g'), 'abcdefg'",
+    "27"
+   ],
+   [
+    "('a', 'b', 'b', 'b'), 'abcdefg'",
+    "28"
+   ],
+   [
+    "('a', 'b', 'b', 'c'), 'abcdefg'",
+    "29"
+   ],
+   [
+    "('a', 'b', 'b', 'd'), 'abcdefg'",
+    "30"
+   ],
+   [
+    "('a', 'b', 'b', 'e'), 'abcdefg'",
+    "31"
+   ],
+   [
+    "('a', 'b', 'b', 'f'), 'abcdefg'",
+    "32"
+   ],
+   [
+    "('a', 'b', 'b', 'g'), 'abcdefg'",
+    "33"
+   ],
+   [
+    "('a', 'b', 'c', 'c'), 'abcdefg'",
+    "34"
+   ],
+   [
+    "('a', 'b', 'c', 'd'), 'abcdefg'",
+    "35"
+   ],
+   [
+    "('a', 'b', 'c', 'e'), 'abcdefg'",
+    "36"
+   ],
+   [
+    "('a', 'b', 'c', 'f'), 'abcdefg'",
+    "37"
+   ],
+   [
+    "('a', 'b', 'c', 'g'), 'abcdefg'",
+    "38"
+   ],
+   [
+    "('a', 'b', 'd', 'd'), 'abcdefg'",
+    "39"
+   ],
+   [
+    "('a', 'b', 'd', 'e'), 'abcdefg'",
+    "40"
+   ],
+   [
+    "('a', 'b', 'd', 'f'), 'abcdefg'",
+    "41"
+   ],
+   [
+    "('a', 'b', 'd', 'g'), 'abcdefg'",
+    "42"
+   ],
+   [
+    "('a', 'b', 'e', 'e'), 'abcdefg'",
+    "43"
+   ],
+   [
+    "('a', 'b', 'e', 'f'), 'abcdefg'",
+    "44"
+   ],
+   [
+    "('a', 'b', 'e', 'g'), 'abcdefg'",
+    "45"
+   ],
+   [
+    "('a', 'b', 'f', 'f'), 'abcdefg'",
+    "46"
+   ],
+   [
+    "('a', 'b', 'f', 'g'), 'abcdefg'",
+    "47"
+   ],
+   [
+    "('a', 'b', 'g', 'g'), 'abcdefg'",
+    "48"
+   ],
+   [
+    "('a', 'c', 'c', 'c'), 'abcdefg'",
+    "49"
+   ],
+   [
+    "('a', 'c', 'c', 'd'), 'abcdefg'",
+    "50"
+   ],
+   [
+    "('a', 'c', 'c', 'e'), 'abcdefg'",
+    "51"
+   ],
+   [
+    "('a', 'c', 'c', 'f'), 'abcdefg'",
+    "52"
+   ],
+   [
+    "('a', 'c', 'c', 'g'), 'abcdefg'",
+    "53"
+   ],
+   [
+    "('a', 'c', 'd', 'd'), 'abcdefg'",
+    "54"
+   ],
+   [
+    "('a', 'c', 'd', 'e'), 'abcdefg'",
+    "55"
+   ],
+   [
+    "('a', 'c', 'd', 'f'), 'abcdefg'",
+    "56"
+   ],
+   [
+    "('a', 'c', 'd', 'g'), 'abcdefg'",
+    "57"
+   ],
+   [
+    "('a', 'c', 'e', 'e'), 'abcdefg'",
+    "58"
+   ],
+   [
+    "('a', 'c', 'e', 'f'), 'abcdefg'",
+    "59"
+   ],
+   [
+    "('a', 'c', 'e', 'g'), 'abcdefg'",
+    "60"
+   ],
+   [
+    "('a', 'c', 'f', 'f'), 'abcdefg'",
+    "61"
+   ],
+   [
+    "('a', 'c', 'f', 'g'), 'abcdefg'",
+    "62"
+   ],
+   [
+    "('a', 'c', 'g', 'g'), 'abcdefg'",
+    "63"
+   ],
+   [
+    "('a', 'd', 'd', 'd'), 'abcdefg'",
+    "64"
+   ],
+   [
+    "('a', 'd', 'd', 'e'), 'abcdefg'",
+    "65"
+   ],
+   [
+    "('a', 'd', 'd', 'f'), 'abcdefg'",
+    "66"
+   ],
+   [
+    "('a', 'd', 'd', 'g'), 'abcdefg'",
+    "67"
+   ],
+   [
+    "('a', 'd', 'e', 'e'), 'abcdefg'",
+    "68"
+   ],
+   [
+    "('a', 'd', 'e', 'f'), 'abcdefg'",
+    "69"
+   ],
+   [
+    "('a', 'd', 'e', 'g'), 'abcdefg'",
+    "70"
+   ],
+   [
+    "('a', 'd', 'f', 'f'), 'abcdefg'",
+    "71"
+   ],
+   [
+    "('a', 'd', 'f', 'g'), 'abcdefg'",
+    "72"
+   ],
+   [
+    "('a', 'd', 'g', 'g'), 'abcdefg'",
+    "73"
+   ],
+   [
+    "('a', 'e', 'e', 'e'), 'abcdefg'",
+    "74"
+   ],
+   [
+    "('a', 'e', 'e', 'f'), 'abcdefg'",
+    "75"
+   ],
+   [
+    "('a', 'e', 'e', 'g'), 'abcdefg'",
+    "76"
+   ],
+   [
+    "('a', 'e', 'f', 'f'), 'abcdefg'",
+    "77"
+   ],
+   [
+    "('a', 'e', 'f', 'g'), 'abcdefg'",
+    "78"
+   ],
+   [
+    "('a', 'e', 'g', 'g'), 'abcdefg'",
+    "79"
+   ],
+   [
+    "('a', 'f', 'f', 'f'), 'abcdefg'",
+    "80"
+   ],
+   [
+    "('a', 'f', 'f', 'g'), 'abcdefg'",
+    "81"
+   ],
+   [
+    "('a', 'f', 'g', 'g'), 'abcdefg'",
+    "82"
+   ],
+   [
+    "('a', 'g', 'g', 'g'), 'abcdefg'",
+    "83"
+   ],
+   [
+    "('b', 'b', 'b', 'b'), 'abcdefg'",
+    "84"
+   ],
+   [
+    "('b', 'b', 'b', 'c'), 'abcdefg'",
+    "85"
+   ],
+   [
+    "('b', 'b', 'b', 'd'), 'abcdefg'",
+    "86"
+   ],
+   [
+    "('b', 'b', 'b', 'e'), 'abcdefg'",
+    "87"
+   ],
+   [
+    "('b', 'b', 'b', 'f'), 'abcdefg'",
+    "88"
+   ],
+   [
+    "('b', 'b', 'b', 'g'), 'abcdefg'",
+    "89"
+   ]
+  ]
+ },
+ {
+  "id": "tabulate:_remove_separating_lines",
+  "pkg": "tabulate-0.10.0",
+  "file": "tabulate/__init__.py",
+  "name": "_remove_separating_lines",
+  "args": "[[0, 101], '\\x01', [1, 102], [2, 103]]",
+  "result": "([[0, 101], [1, 102], [2, 103]], [1])",
+  "lines_run": 36,
+  "functions": 3,
+  "words": 157,
+  "checks": [
+   [
+    "[[0, 1, 2, 3, 4], [5, 4, 3, 2, 1]]",
+    "([[0, 1, 2, 3, 4], [5, 4, 3, 2, 1]], [])"
+   ],
+   [
+    "[[1, 2], [3, 4]]",
+    "([[1, 2], [3, 4]], [])"
+   ],
+   [
+    "[[3, 4, 5]]",
+    "([[3, 4, 5]], [])"
+   ],
+   [
+    "[['ABCDE', 12345]]",
+    "([['ABCDE', 12345]], [])"
+   ],
+   [
+    "[[1, 2], [1, 2]]",
+    "([[1, 2], [1, 2]], [])"
+   ],
+   [
+    "[[2, 'foo\\nbar']]",
+    "([[2, 'foo\\nbar']], [])"
+   ],
+   [
+    "[['1', 'very long data']]",
+    "([['1', 'very long data']], [])"
+   ],
+   [
+    "[[3, 4]]",
+    "([[3, 4]], [])"
+   ],
+   [
+    "[['Data\\n5', '33\\n3']]",
+    "([['Data\\n5', '33\\n3']], [])"
+   ],
+   [
+    "[['A', ''], ['', 'B']]",
+    "([['A', ''], ['', 'B']], [])"
+   ],
+   [
+    "[['', 'spam'], ['', 'eggs']]",
+    "([['', 'spam'], ['', 'eggs']], [])"
+   ],
+   [
+    "[]",
+    "([], [])"
+   ],
+   [
+    "[[10000], [10]]",
+    "([[10000], [10]], [])"
+   ],
+   [
+    "[[82642], ['1500'], [2463]]",
+    "([[82642], ['1500'], [2463]], [])"
+   ],
+   [
+    "[[1, 2], [111, 222]]",
+    "([[1, 2], [111, 222]], [])"
+   ],
+   [
+    "[[1, 'bar']]",
+    "([[1, 'bar']], [])"
+   ],
+   [
+    "[['Alice', 10], ['Bob', None]]",
+    "([['Alice', 10], ['Bob', None]], [])"
+   ],
+   [
+    "[['Alice', 1], ['Bob', 333]]",
+    "([['Alice', 1], ['Bob', 333]], [])"
+   ],
+   [
+    "[[101], [102], [103]]",
+    "([[101], [102], [103]], [])"
+   ],
+   [
+    "[[0, 101], [1, 102], [2, 103]]",
+    "([[0, 101], [1, 102], [2, 103]], [])"
+   ],
+   [
+    "[[0, 101], '\\x01', [1, 102], [2, 103]]",
+    "([[0, 101], [1, 102], [2, 103]], [1])"
+   ],
+   [
+    "[['foo', 'bar', '42992e1']]",
+    "([['foo', 'bar', '42992e1']], [])"
+   ],
+   [
+    "[['  foo', ' bar   ', 'foo']]",
+    "([['  foo', ' bar   ', 'foo']], [])"
+   ],
+   [
+    "[['  foo1', ' bar2   ', 'foo3']]",
+    "([['  foo1', ' bar2   ', 'foo3']], [])"
+   ],
+   [
+    "[[0, 1, 2], [0, 1, 2], [0, 1, 2]]",
+    "([[0, 1, 2], [0, 1, 2], [0, 1, 2]], [])"
+   ],
+   [
+    "[['spam', 'eggs']]",
+    "([['spam', 'eggs']], [])"
+   ],
+   [
+    "[[1, 2]]",
+    "([[1, 2]], [])"
+   ],
+   [
+    "[[1], [2]]",
+    "([[1], [2]], [])"
+   ],
+   [
+    "[['&%^_$#{}<>~']]",
+    "([['&%^_$#{}<>~']], [])"
+   ],
+   [
+    "[['Foo', set()]]",
+    "([['Foo', set()]], [])"
+   ],
+   [
+    "[[18446744073709551614]]",
+    "([[18446744073709551614]], [])"
+   ],
+   [
+    "[[1], [234]]",
+    "([[1], [234]], [])"
+   ],
+   [
+    "[[False, True], [True, False]]",
+    "([[False, True], [True, False]], [])"
+   ],
+   [
+    "[['foo', 1], ['', 2], ['bar', 3]]",
+    "([['foo', 1], ['', 2], ['bar', 3]], [])"
+   ],
+   [
+    "[[1, 2, 3], [1, 2], [1, 2, 3, 4]]",
+    "([[1, 2, 3], [1, 2], [1, 2, 3, 4]], [])"
+   ],
+   [
+    "[['foo', 'bar'], ['baz', 'qux']]",
+    "([['foo', 'bar'], ['baz', 'qux']], [])"
+   ],
+   [
+    "[['126,000']]",
+    "([['126,000']], [])"
+   ],
+   [
+    "[['a'], ['b'], ['c']]",
+    "([['a'], ['b'], ['c']], [])"
+   ],
+   [
+    "[[1, 'a'], [2, 'b'], [3, 'c']]",
+    "([[1, 'a'], [2, 'b'], [3, 'c']], [])"
+   ],
+   [
+    "[['123456789 bbb\\nccc']]",
+    "([['123456789 bbb\\nccc']], [])"
+   ],
+   [
+    "[['False'], ['1.']]",
+    "([['False'], ['1.']], [])"
+   ]
+  ]
+ },
+ {
+  "id": "hashids:_ensure_length",
+  "pkg": "hashids-1.3.1",
+  "file": "hashids.py",
+  "name": "_ensure_length",
+  "args": "'axurio', 16, 'kbeovmxgypqnzdjar', 'wl', 6",
+  "result": "'pnovxlaxuriowydb'",
+  "lines_run": 119,
+  "functions": 2,
+  "words": 262,
+  "checks": [
+   [
+    "'86jzc6krI416', 25, '0n12MowzRE94KyglV6ZxYXWALOkjGp3PrqDQ78NvJBm5', 'abde', 173",
+    "'pO3K69b86jzc6krI416enr2B5'"
+   ],
+   [
+    "'o2fXhV', 25, 'Z1zV6OoW725ENmJrB30Mj9n8vpgKGXlRwDAx4qYQLykP', 'abde', 6",
+    "'gyOwl4B97bo2fXhVaDR0Znjrq'"
+   ],
+   [
+    "'rRmW', 25, 'Zk0R82m9YEgMXBV7qp5Nv6nolWGrx4D13wOAzLjPJKQy', 'abde', 97",
+    "'Nz7x3VXyMYerRmWeOBQn6LlRG'"
+   ],
+   [
+    "'3lKfD', 25, 'JpmX7R29GxWoZVY8L0ABw5O4vDgj6qNzKMPlk3EQ1nyr', 'abde', 124",
+    "'k91nqP3RBe3lKfDaLJrvy8XjV'"
+   ],
+   [
+    "'ygqxeunkatjgkr', 16, 'knapjdgqvebmxzory', 'wl', 173",
+    "'wygqxeunkatjgkrw'"
+   ],
+   [
+    "'axurio', 16, 'kbeovmxgypqnzdjar', 'wl', 6",
+    "'pnovxlaxuriowydb'"
+   ],
+   [
+    "'jrjxm', 16, 'xzkojgveyabnrmqpd', 'wl', 25",
+    "'jkbgxljrjxmlaonp'"
+   ],
+   [
+    "'rgouox', 16, 'povamjkqxgybndzre', 'wl', 124",
+    "'erdjpwrgouoxlvbx'"
+   ],
+   [
+    "'jR', 6, 'QR2qZY08nvAOL56JgBMVkPNK9Wwjm4r13lDpozXExyG7', 'abde', 1",
+    "'lejRej'"
+   ]
+  ]
+ },
+ {
+  "id": "boltons:format_int_list",
+  "pkg": "boltons-26.2.0",
+  "file": "boltons/strutils.py",
+  "name": "format_int_list",
+  "args": "[1, 3, 5, 6, 7, 8, 10, 11, 15]",
+  "result": "'1,3,5-8,10-11,15'",
+  "lines_run": 72,
+  "functions": 1,
+  "words": 302,
+  "checks": [
+   [
+    "[1, 3, 5, 6, 7, 8, 10, 11, 15]",
+    "'1,3,5-8,10-11,15'"
+   ],
+   [
+    "[5, 6, 7, 8]",
+    "'5-8'"
+   ],
+   [
+    "[1, 3, 5, 6, 7, 8, 10, 11, 15], ',', '-', True",
+    "'1, 3, 5-8, 10-11, 15'"
+   ],
+   [
+    "[5, 6, 7, 8], ',', '-', True",
+    "'5-8'"
+   ]
+  ]
+ },
+ {
+  "id": "w3lib:url_query_cleaner",
+  "pkg": "w3lib-2.6.0",
+  "file": "w3lib/url.py",
+  "name": "url_query_cleaner",
+  "args": "'product.html?d=1&e=b&d=2&d=3&other=other', ['d']",
+  "result": "'product.html?d=1'",
+  "lines_run": 53,
+  "functions": 1,
+  "words": 265,
+  "checks": [
+   [
+    "'product.html?'",
+    "'product.html'"
+   ],
+   [
+    "'product.html?&'",
+    "'product.html'"
+   ],
+   [
+    "'product.html?id=200&foo=bar&name=wired', ['id']",
+    "'product.html?id=200'"
+   ],
+   [
+    "'product.html?&id=200&&foo=bar&name=wired', ['id']",
+    "'product.html?id=200'"
+   ],
+   [
+    "'product.html?foo=bar&name=wired', ['id']",
+    "'product.html'"
+   ],
+   [
+    "'product.html?id=200&foo=bar&name=wired', ['id', 'name']",
+    "'product.html?id=200&name=wired'"
+   ],
+   [
+    "'product.html?id&other=3&novalue=', ['id']",
+    "'product.html?id'"
+   ],
+   [
+    "'product.html?d=1&e=b&d=2&d=3&other=other', ['d']",
+    "'product.html?d=1'"
+   ],
+   [
+    "'product.html?d=1&e=b&d=2&d=3&other=other', ['d'], '&', '=', False, False",
+    "'product.html?d=1&d=2&d=3'"
+   ],
+   [
+    "'product.html?id=200&foo=bar&name=wired#id20', ['id', 'foo']",
+    "'product.html?id=200&foo=bar'"
+   ],
+   [
+    "'product.html?id=200&foo=bar&name=wired', ['id'], '&', '=', True",
+    "'product.html?foo=bar&name=wired'"
+   ],
+   [
+    "'product.html?id=2&foo=bar&name=wired', ['id', 'foo'], '&', '=', True",
+    "'product.html?name=wired'"
+   ],
+   [
+    "'product.html?id=2&foo=bar&name=wired', ['id', 'footo'], '&', '=', True",
+    "'product.html?foo=bar&name=wired'"
+   ],
+   [
+    "'product.html', ['id'], '&', '=', True",
+    "'product.html'"
+   ],
+   [
+    "'product.html?&', ['id'], '&', '=', True",
+    "'product.html'"
+   ],
+   [
+    "'product.html?foo=bar&name=wired', 'foo'",
+    "'product.html?foo=bar'"
+   ],
+   [
+    "'product.html?foo=bar&foobar=wired', 'foobar'",
+    "'product.html?foobar=wired'"
+   ],
+   [
+    "'product.html?id=200&foo=bar&name=wired#foo', ['id'], '&', '=', False, True, True",
+    "'product.html?id=200#foo'"
+   ],
+   [
+    "'product.html?id=200&foo=bar&name=wired', ['id'], '&', '=', False, True, True",
+    "'product.html?id=200'"
+   ],
+   [
+    "'product.html', ['id'], '&', '=', False, True, True",
+    "'product.html'"
+   ],
+   [
+    "'product.html?', ['id'], '&', '=', False, True, True",
+    "'product.html'"
+   ],
+   [
+    "'http://A.COM/'",
+    "'http://A.COM/'"
+   ],
+   [
+    "'https://A.COM/'",
+    "'https://A.COM/'"
+   ],
+   [
+    "'https://c.kYi.V.Pt:170/W%40T,R#%32E%8B%23%F7%5D'",
+    "'https://c.kYi.V.Pt:170/W%40T,R'"
+   ],
+   [
+    "'http://A.FIRESTONE/'",
+    "'http://A.FIRESTONE/'"
+   ],
+   [
+    "'https://A.IKANO/'",
+    "'https://A.IKANO/'"
+   ],
+   [
+    "'https://A.RUGBY/'",
+    "'https://A.RUGBY/'"
+   ],
+   [
+    "'https://A.MU/'",
+    "'https://A.MU/'"
+   ],
+   [
+    "'http://A.NL/'",
+    "'http://A.NL/'"
+   ],
+   [
+    "'http://A.A.g.g.nL/'",
+    "'http://A.A.g.g.nL/'"
+   ],
+   [
+    "'http://A.cOm/A'",
+    "'http://A.cOm/A'"
+   ],
+   [
+    "'http://A.cOm/'",
+    "'http://A.cOm/'"
+   ],
+   [
+    "'http://Kb0.K.Tn0.Wn.BEStBuy/'",
+    "'http://Kb0.K.Tn0.Wn.BEStBuy/'"
+   ],
+   [
+    "'http://Kb0.K.Kb0.Wn.BEStBuy/'",
+    "'http://Kb0.K.Kb0.Wn.BEStBuy/'"
+   ],
+   [
+    "'http://K.K.Kb0.Wn.BEStBuy/'",
+    "'http://K.K.Kb0.Wn.BEStBuy/'"
+   ],
+   [
+    "'http://K.K.KK0.Wn.BEStBuy/'",
+    "'http://K.K.KK0.Wn.BEStBuy/'"
+   ],
+   [
+    "'http://K.K0.Wn.BEStBuy/'",
+    "'http://K.K0.Wn.BEStBuy/'"
+   ],
+   [
+    "'https://S84-0pz6GGRVvJHxXx0.nfl:1/'",
+    "'https://S84-0pz6GGRVvJHxXx0.nfl:1/'"
+   ],
+   [
+    "'https://A.ac/'",
+    "'https://A.ac/'"
+   ],
+   [
+    "'https://RLL.g.MAp/DTN(#%2Fd'",
+    "'https://RLL.g.MAp/DTN('"
+   ],
+   [
+    "'https://RLL.g.MAp:1/'",
+    "'https://RLL.g.MAp:1/'"
+   ],
+   [
+    "'https://R.g.MAp:1/'",
+    "'https://R.g.MAp:1/'"
+   ],
+   [
+    "'https://g.g.MAp:1/'",
+    "'https://g.g.MAp:1/'"
+   ],
+   [
+    "'https://g.g.MAp/'",
+    "'https://g.g.MAp/'"
+   ],
+   [
+    "'http://Q.LaWYEr:155//'",
+    "'http://Q.LaWYEr:155//'"
+   ],
+   [
+    "'http://Q.LaWyEr:155//'",
+    "'http://Q.LaWyEr:155//'"
+   ],
+   [
+    "'http://Q.LaWyEr:1/'",
+    "'http://Q.LaWyEr:1/'"
+   ],
+   [
+    "'https://Z.Z.IJrFGVTq.W.vJrFGVTq.PROD/'",
+    "'https://Z.Z.IJrFGVTq.W.vJrFGVTq.PROD/'"
+   ],
+   [
+    "'http://p.app/$y%5D.%3B)x!uxe#%33%D7('",
+    "'http://p.app/$y%5D.%3B)x!uxe'"
+   ],
+   [
+    "'http://p.app/3/'",
+    "'http://p.app/3/'"
+   ],
+   [
+    "'http://p.app/'",
+    "'http://p.app/'"
+   ],
+   [
+    "'http://J0.z.D.pIN//kk//TRUE/%0Alla7/#%D1%4A%AC%CC%08'",
+    "'http://J0.z.D.pIN//kk//TRUE/%0Alla7/'"
+   ],
+   [
+    "'http://J0.z.D.cOM//kk//TRUE/%0Alla7/#%D1%4A%AC%CC%08'",
+    "'http://J0.z.D.cOM//kk//TRUE/%0Alla7/'"
+   ],
+   [
+    "'http://J0.D.D.cOM//kk//TRUE/%0Alla7/#%D1%4A%AC%CC%08'",
+    "'http://J0.D.D.cOM//kk//TRUE/%0Alla7/'"
+   ],
+   [
+    "'http://J0.D.D.cOM//kk//TRUE/%0Alla7/#%D1%08%AC%CC%08'",
+    "'http://J0.D.D.cOM//kk//TRUE/%0Alla7/'"
+   ],
+   [
+    "'http://J0.D.D.cOM:1/'",
+    "'http://J0.D.D.cOM:1/'"
+   ],
+   [
+    "'http://D.D.D.cOM:1/'",
+    "'http://D.D.D.cOM:1/'"
+   ],
+   [
+    "'http://D.D.D.cOM/'",
+    "'http://D.D.D.cOM/'"
+   ],
+   [
+    "'http://I.tf:351/C~J_UyOnGS/37O0Y/)/V'",
+    "'http://I.tf:351/C~J_UyOnGS/37O0Y/)/V'"
+   ],
+   [
+    "'http://I.tf:351/C~J_UyOnGS/'",
+    "'http://I.tf:351/C~J_UyOnGS/'"
+   ],
+   [
+    "'http://I.tf:351/'",
+    "'http://I.tf:351/'"
+   ],
+   [
+    "'http://I.tf/'",
+    "'http://I.tf/'"
+   ],
+   [
+    "'http://I.tf/I'",
+    "'http://I.tf/I'"
+   ],
+   [
+    "'https://i.M9c12EMq-0sEg.H.K0.XXw.NEC/'",
+    "'https://i.M9c12EMq-0sEg.H.K0.XXw.NEC/'"
+   ],
+   [
+    "'https://i.i.H.K0.XXw.NEC/'",
+    "'https://i.i.H.K0.XXw.NEC/'"
+   ],
+   [
+    "'https://i.H.H.K0.XXw.NEC/'",
+    "'https://i.H.H.K0.XXw.NEC/'"
+   ],
+   [
+    "'https://i.H.H.K.XXw.NEC/'",
+    "'https://i.H.H.K.XXw.NEC/'"
+   ],
+   [
+    "'http://N6sY9zy0.EE/'",
+    "'http://N6sY9zy0.EE/'"
+   ],
+   [
+    "'http://A.N0.EE/'",
+    "'http://A.N0.EE/'"
+   ],
+   [
+    "'http://A.A.EE/'",
+    "'http://A.A.EE/'"
+   ],
+   [
+    "'http://A.EE/'",
+    "'http://A.EE/'"
+   ]
+  ]
+ },
+ {
+  "id": "babel:split_interval_pattern",
+  "pkg": "babel-2.19.0",
+  "file": "babel/dates.py",
+  "name": "split_interval_pattern",
+  "args": "'MMM d'",
+  "result": "['MMM d']",
+  "lines_run": 93,
+  "functions": 3,
+  "words": 890,
+  "checks": [
+   [
+    "'E d.M. \u2013 E d.M.'",
+    "['E d.M. \u2013 ', 'E d.M.']"
+   ],
+   [
+    "\"Y 'text' Y 'more text'\"",
+    "[\"Y 'text '\", \"Y 'more text'\"]"
+   ],
+   [
+    "'E, MMM d \u2013 E'",
+    "['E, MMM d \u2013 ', 'E']"
+   ],
+   [
+    "'MMM d'",
+    "['MMM d']"
+   ],
+   [
+    "'y G'",
+    "['y G']"
+   ],
+   [
+    "'MMM d \u2013 d'",
+    "['MMM d \u2013 ', 'd']"
+   ]
+  ]
+ },
+ {
+  "id": "networkx:make_compact",
+  "pkg": "networkx-3.7",
+  "file": "networkx/algorithms/threshold.py",
+  "name": "make_compact",
+  "args": "['d', 'd', 'd', 'i', 'd', 'd']",
+  "result": "[3, 1, 2]",
+  "lines_run": 25,
+  "functions": 1,
+  "words": 127,
+  "checks": [
+   [
+    "[(1, 'd'), (2, 'd'), (3, 'i'), (0, 'd')]",
+    "[2, 1, 1]"
+   ],
+   [
+    "['d', 'd', 'd', 'i', 'd', 'd']",
+    "[3, 1, 2]"
+   ],
+   [
+    "[3, 1, 2]",
+    "[3, 1, 2]"
+   ],
+   [
+    "[(3, 'd'), (1, 'd'), (2, 'd'), (0, 'd')]",
+    "[4]"
+   ]
+  ]
+ },
+ {
+  "id": "sympy:digits",
+  "pkg": "sympy-1.14.0",
+  "file": "sympy/ntheory/digits.py",
+  "name": "digits",
+  "args": "55, 2",
+  "result": "[2, 1, 1, 0, 1, 1, 1]",
+  "lines_run": 34,
+  "functions": 2,
+  "words": 278,
+  "checks": [
+   [
+    "0, 2",
+    "[2, 0]"
+   ],
+   [
+    "1, 2",
+    "[2, 1]"
+   ],
+   [
+    "2, 2",
+    "[2, 1, 0]"
+   ],
+   [
+    "3, 2",
+    "[2, 1, 1]"
+   ],
+   [
+    "4, 2",
+    "[2, 1, 0, 0]"
+   ],
+   [
+    "5, 2",
+    "[2, 1, 0, 1]"
+   ],
+   [
+    "6, 2",
+    "[2, 1, 1, 0]"
+   ],
+   [
+    "7, 2",
+    "[2, 1, 1, 1]"
+   ],
+   [
+    "8, 2",
+    "[2, 1, 0, 0, 0]"
+   ],
+   [
+    "9, 2",
+    "[2, 1, 0, 0, 1]"
+   ],
+   [
+    "10, 2",
+    "[2, 1, 0, 1, 0]"
+   ],
+   [
+    "11, 2",
+    "[2, 1, 0, 1, 1]"
+   ],
+   [
+    "12, 2",
+    "[2, 1, 1, 0, 0]"
+   ],
+   [
+    "13, 2",
+    "[2, 1, 1, 0, 1]"
+   ],
+   [
+    "14, 2",
+    "[2, 1, 1, 1, 0]"
+   ],
+   [
+    "15, 2",
+    "[2, 1, 1, 1, 1]"
+   ],
+   [
+    "16, 2",
+    "[2, 1, 0, 0, 0, 0]"
+   ],
+   [
+    "17, 2",
+    "[2, 1, 0, 0, 0, 1]"
+   ],
+   [
+    "18, 2",
+    "[2, 1, 0, 0, 1, 0]"
+   ],
+   [
+    "19, 2",
+    "[2, 1, 0, 0, 1, 1]"
+   ],
+   [
+    "0, 8",
+    "[8, 0]"
+   ],
+   [
+    "1, 8",
+    "[8, 1]"
+   ],
+   [
+    "2, 8",
+    "[8, 2]"
+   ],
+   [
+    "3, 8",
+    "[8, 3]"
+   ],
+   [
+    "4, 8",
+    "[8, 4]"
+   ],
+   [
+    "5, 8",
+    "[8, 5]"
+   ],
+   [
+    "6, 8",
+    "[8, 6]"
+   ],
+   [
+    "7, 8",
+    "[8, 7]"
+   ],
+   [
+    "8, 8",
+    "[8, 1, 0]"
+   ],
+   [
+    "9, 8",
+    "[8, 1, 1]"
+   ],
+   [
+    "10, 8",
+    "[8, 1, 2]"
+   ],
+   [
+    "11, 8",
+    "[8, 1, 3]"
+   ],
+   [
+    "12, 8",
+    "[8, 1, 4]"
+   ],
+   [
+    "13, 8",
+    "[8, 1, 5]"
+   ],
+   [
+    "14, 8",
+    "[8, 1, 6]"
+   ],
+   [
+    "15, 8",
+    "[8, 1, 7]"
+   ],
+   [
+    "16, 8",
+    "[8, 2, 0]"
+   ],
+   [
+    "17, 8",
+    "[8, 2, 1]"
+   ],
+   [
+    "18, 8",
+    "[8, 2, 2]"
+   ],
+   [
+    "19, 8",
+    "[8, 2, 3]"
+   ],
+   [
+    "0, 16",
+    "[16, 0]"
+   ],
+   [
+    "1, 16",
+    "[16, 1]"
+   ],
+   [
+    "2, 16",
+    "[16, 2]"
+   ],
+   [
+    "3, 16",
+    "[16, 3]"
+   ],
+   [
+    "4, 16",
+    "[16, 4]"
+   ],
+   [
+    "5, 16",
+    "[16, 5]"
+   ],
+   [
+    "6, 16",
+    "[16, 6]"
+   ],
+   [
+    "7, 16",
+    "[16, 7]"
+   ],
+   [
+    "8, 16",
+    "[16, 8]"
+   ],
+   [
+    "9, 16",
+    "[16, 9]"
+   ],
+   [
+    "10, 16",
+    "[16, 10]"
+   ],
+   [
+    "11, 16",
+    "[16, 11]"
+   ],
+   [
+    "12, 16",
+    "[16, 12]"
+   ],
+   [
+    "13, 16",
+    "[16, 13]"
+   ],
+   [
+    "14, 16",
+    "[16, 14]"
+   ],
+   [
+    "15, 16",
+    "[16, 15]"
+   ],
+   [
+    "16, 16",
+    "[16, 1, 0]"
+   ],
+   [
+    "17, 16",
+    "[16, 1, 1]"
+   ],
+   [
+    "18, 16",
+    "[16, 1, 2]"
+   ],
+   [
+    "19, 16",
+    "[16, 1, 3]"
+   ],
+   [
+    "2345, 34",
+    "[34, 2, 0, 33]"
+   ],
+   [
+    "384753, 71",
+    "[71, 1, 5, 23, 4]"
+   ],
+   [
+    "93409",
+    "[10, 9, 3, 4, 0, 9]"
+   ],
+   [
+    "-92838, 11",
+    "[-11, 6, 3, 8, 2, 9]"
+   ],
+   [
+    "35",
+    "[10, 3, 5]"
+   ],
+   [
+    "35, 10, 3",
+    "[10, 0, 3, 5]"
+   ],
+   [
+    "-35, 10, 4",
+    "[-10, 0, 0, 3, 5]"
+   ],
+   [
+    "55, 2",
+    "[2, 1, 1, 0, 1, 1, 1]"
+   ],
+   [
+    "55",
+    "[10, 5, 5]"
+   ],
+   [
+    "123",
+    "[10, 1, 2, 3]"
+   ],
+   [
+    "-11",
+    "[-10, 1, 1]"
+   ],
+   [
+    "11",
+    "[10, 1, 1]"
+   ],
+   [
+    "81, 8",
+    "[8, 1, 2, 1]"
+   ]
+  ]
+ },
+ {
+  "id": "tabulate:_prepend_row_index",
+  "pkg": "tabulate-0.10.0",
+  "file": "tabulate/__init__.py",
+  "name": "_prepend_row_index",
+  "args": "[[0, 101], [1, 102], [2, 103]], [0, 1, 2]",
+  "result": "[[0, 0, 101], [1, 1, 102], [2, 2, 103]]",
+  "lines_run": 48,
+  "functions": 5,
+  "words": 322,
+  "checks": [
+   [
+    "[[101], [102], [103]], [0, 1, 2]",
+    "[[0, 101], [1, 102], [2, 103]]"
+   ],
+   [
+    "[[0, 101], [1, 102], [2, 103]], [0, 1, 2]",
+    "[[0, 0, 101], [1, 1, 102], [2, 2, 103]]"
+   ],
+   [
+    "[[0, 101], [1, 102], [2, 103]], [1, 2, 3]",
+    "[[1, 0, 101], [2, 1, 102], [3, 2, 103]]"
+   ]
+  ]
+ },
+ {
+  "id": "boltons:args2cmd",
+  "pkg": "boltons-26.2.0",
+  "file": "boltons/strutils.py",
+  "name": "args2cmd",
+  "args": "['a a', 'bb'], '|'",
+  "result": "'\"a a\"|bb'",
+  "lines_run": 49,
+  "functions": 1,
+  "words": 357,
+  "checks": [
+   [
+    "['aa', 'bb']",
+    "'aa bb'"
+   ],
+   [
+    "['aa', 'bb'], '|'",
+    "'aa|bb'"
+   ],
+   [
+    "['a a', 'bb'], '|'",
+    "'\"a a\"|bb'"
+   ]
+  ]
+ },
+ {
+  "id": "sympy:gcdext",
+  "pkg": "sympy-1.14.0",
+  "file": "sympy/external/ntheory.py",
+  "name": "gcdext",
+  "args": "41, 16807",
+  "result": "(1, 5739, -14)",
+  "lines_run": 41,
+  "functions": 2,
+  "words": 171,
+  "checks": [
+   [
+    "2, 3",
+    "(1, -1, 1)"
+   ],
+   [
+    "1, 3",
+    "(1, 1, 0)"
+   ],
+   [
+    "1, 27",
+    "(1, 1, 0)"
+   ],
+   [
+    "2, 5",
+    "(1, -2, 1)"
+   ],
+   [
+    "3, 5",
+    "(1, 2, -1)"
+   ],
+   [
+    "1, 5",
+    "(1, 1, 0)"
+   ],
+   [
+    "2, 625",
+    "(1, -312, 1)"
+   ],
+   [
+    "1, 125",
+    "(1, 1, 0)"
+   ],
+   [
+    "6, 7",
+    "(1, -1, 1)"
+   ],
+   [
+    "2, 7",
+    "(1, -3, 1)"
+   ],
+   [
+    "1, 7",
+    "(1, 1, 0)"
+   ],
+   [
+    "5, 7",
+    "(1, 3, -2)"
+   ],
+   [
+    "13, 16807",
+    "(1, -7757, 6)"
+   ],
+   [
+    "8, 2401",
+    "(1, -300, 1)"
+   ],
+   [
+    "5, 729",
+    "(1, 146, -1)"
+   ],
+   [
+    "4, 7",
+    "(1, 2, -1)"
+   ],
+   [
+    "41, 16807",
+    "(1, 5739, -14)"
+   ],
+   [
+    "2, 81",
+    "(1, -40, 1)"
+   ],
+   [
+    "1, 625",
+    "(1, 1, 0)"
+   ],
+   [
+    "1, 9",
+    "(1, 1, 0)"
+   ]
+  ]
+ },
+ {
+  "id": "netaddr:_nmap_octet_target_values",
+  "pkg": "netaddr-1.3.0",
+  "file": "netaddr/ip/nmap.py",
+  "name": "_nmap_octet_target_values",
+  "args": "'3-5,7,10-12,13,14'",
+  "result": "[3, 4, 5, 7, 10, 11, 12, 13, 14]",
+  "lines_run": 50,
+  "functions": 1,
+  "words": 202,
+  "checks": [
+   [
+    "'192'",
+    "[192]"
+   ],
+   [
+    "'0'",
+    "[0]"
+   ],
+   [
+    "'2'",
+    "[2]"
+   ],
+   [
+    "'1'",
+    "[1]"
+   ],
+   [
+    "'2-3'",
+    "[2, 3]"
+   ],
+   [
+    "'168'",
+    "[168]"
+   ],
+   [
+    "'3-5,7'",
+    "[3, 4, 5, 7]"
+   ],
+   [
+    "'3-5,7,10-12,13,14'",
+    "[3, 4, 5, 7, 10, 11, 12, 13, 14]"
+   ],
+   [
+    "'255'",
+    "[255]"
+   ],
+   [
+    "'1-7'",
+    "[1, 2, 3, 4, 5, 6, 7]"
+   ],
+   [
+    "'1-3,5,7-9'",
+    "[1, 2, 3, 5, 7, 8, 9]"
+   ],
+   [
+    "'10'",
+    "[10]"
+   ],
+   [
+    "'42,42-42'",
+    "[42]"
+   ]
+  ]
+ },
+ {
+  "id": "babel:tokenize_pattern",
+  "pkg": "babel-2.19.0",
+  "file": "babel/dates.py",
+  "name": "tokenize_pattern",
+  "args": "'ggggggggg'",
+  "result": "[('field', ('g', 9))]",
+  "lines_run": 79,
+  "functions": 1,
+  "words": 698,
+  "checks": [
+   [
+    "'d.\u2013'",
+    "[('field', ('d', 1)), ('chars', '.\u2013')]"
+   ],
+   [
+    "'H'",
+    "[('field', ('H', 1))]"
+   ],
+   [
+    "'M'",
+    "[('field', ('M', 1))]"
+   ],
+   [
+    "'MMM'",
+    "[('field', ('M', 3))]"
+   ],
+   [
+    "'MMMM'",
+    "[('field', ('M', 4))]"
+   ],
+   [
+    "'d'",
+    "[('field', ('d', 1))]"
+   ],
+   [
+    "'h'",
+    "[('field', ('h', 1))]"
+   ],
+   [
+    "'y'",
+    "[('field', ('y', 1))]"
+   ],
+   [
+    "'xxx'",
+    "[('field', ('x', 3))]"
+   ],
+   [
+    "'E'",
+    "[('field', ('E', 1))]"
+   ],
+   [
+    "'g'",
+    "[('field', ('g', 1))]"
+   ],
+   [
+    "'ggggggggg'",
+    "[('field', ('g', 9))]"
+   ],
+   [
+    "'z'",
+    "[('field', ('z', 1))]"
+   ],
+   [
+    "'zz'",
+    "[('field', ('z', 2))]"
+   ],
+   [
+    "'zzz'",
+    "[('field', ('z', 3))]"
+   ],
+   [
+    "'zzzz'",
+    "[('field', ('z', 4))]"
+   ],
+   [
+    "'Z'",
+    "[('field', ('Z', 1))]"
+   ],
+   [
+    "'ZZ'",
+    "[('field', ('Z', 2))]"
+   ],
+   [
+    "'ZZZ'",
+    "[('field', ('Z', 3))]"
+   ],
+   [
+    "'ZZZZ'",
+    "[('field', ('Z', 4))]"
+   ],
+   [
+    "'ZZZZZ'",
+    "[('field', ('Z', 5))]"
+   ],
+   [
+    "'OOOO'",
+    "[('field', ('O', 4))]"
+   ],
+   [
+    "'VV'",
+    "[('field', ('V', 2))]"
+   ],
+   [
+    "'VVV'",
+    "[('field', ('V', 3))]"
+   ],
+   [
+    "'X'",
+    "[('field', ('X', 1))]"
+   ],
+   [
+    "'XX'",
+    "[('field', ('X', 2))]"
+   ],
+   [
+    "'XXX'",
+    "[('field', ('X', 3))]"
+   ],
+   [
+    "'XXXX'",
+    "[('field', ('X', 4))]"
+   ],
+   [
+    "'XXXXX'",
+    "[('field', ('X', 5))]"
+   ],
+   [
+    "'x'",
+    "[('field', ('x', 1))]"
+   ],
+   [
+    "'xx'",
+    "[('field', ('x', 2))]"
+   ],
+   [
+    "'xxxx'",
+    "[('field', ('x', 4))]"
+   ],
+   [
+    "'xxxxx'",
+    "[('field', ('x', 5))]"
+   ],
+   [
+    "'G'",
+    "[('field', ('G', 1))]"
+   ],
+   [
+    "'w'",
+    "[('field', ('w', 1))]"
+   ],
+   [
+    "'k'",
+    "[('field', ('k', 1))]"
+   ],
+   [
+    "'W'",
+    "[('field', ('W', 1))]"
+   ]
+  ]
+ },
+ {
+  "id": "jsonpatch:_sorted_members",
+  "pkg": "jsonpatch-1.49",
+  "file": "jsonpatch.py",
+  "name": "_sorted_members",
+  "args": "[{}, [], [None], {}]",
+  "result": "[{}, [], [None], {}]",
+  "lines_run": 25,
+  "functions": 1,
+  "words": 86,
+  "checks": [
+   [
+    "275157",
+    "275157"
+   ],
+   [
+    "-5189",
+    "-5189"
+   ],
+   [
+    "'.'",
+    "'.'"
+   ],
+   [
+    "-2959",
+    "-2959"
+   ],
+   [
+    "'\ud864\udf55.#'",
+    "'\ud864\udf55.#'"
+   ],
+   [
+    "'\\x03\u6bf9*\\U000c65c1\u00ce'",
+    "'\\x03\u6bf9*\\U000c65c1\u00ce'"
+   ],
+   [
+    "-1306434449",
+    "-1306434449"
+   ],
+   [
+    "'\ud872\uddcf'",
+    "'\ud872\uddcf'"
+   ],
+   [
+    "[False]",
+    "[False]"
+   ],
+   [
+    "-447272005",
+    "-447272005"
+   ],
+   [
+    "['\ud864\udf55.#', None]",
+    "['\ud864\udf55.#', None]"
+   ],
+   [
+    "132662",
+    "132662"
+   ],
+   [
+    "-3080212",
+    "-3080212"
+   ],
+   [
+    "'a.0.b'",
+    "'a.0.b'"
+   ],
+   [
+    "2325",
+    "2325"
+   ],
+   [
+    "[None, 2325]",
+    "[None, 2325]"
+   ],
+   [
+    "-236249",
+    "-236249"
+   ],
+   [
+    "406432379153909",
+    "406432379153909"
+   ],
+   [
+    "[False, True]",
+    "[False, True]"
+   ],
+   [
+    "['', [False, True]]",
+    "['', [False, True]]"
+   ],
+   [
+    "[True, [False, True]]",
+    "[True, [False, True]]"
+   ],
+   [
+    "[True, None]",
+    "[True, None]"
+   ],
+   [
+    "['']",
+    "['']"
+   ],
+   [
+    "-537",
+    "-537"
+   ],
+   [
+    "1952",
+    "1952"
+   ],
+   [
+    "'\\xa0\\x0eG'",
+    "'\\xa0\\x0eG'"
+   ],
+   [
+    "-471886",
+    "-471886"
+   ],
+   [
+    "278",
+    "278"
+   ],
+   [
+    "-137377",
+    "-137377"
+   ],
+   [
+    "'\u00a7\u00aaI\u00d1\u00bf'",
+    "'\u00a7\u00aaI\u00d1\u00bf'"
+   ],
+   [
+    "[None]",
+    "[None]"
+   ],
+   [
+    "{'a/b~c': ''}",
+    "{'a/b~c': ''}"
+   ],
+   [
+    "'\u00fa%\ud85d\udc02'",
+    "'\u00fa%\ud85d\udc02'"
+   ],
+   [
+    "[True, None, '\u00fa%\ud85d\udc02']",
+    "[True, None, '\u00fa%\ud85d\udc02']"
+   ],
+   [
+    "['\u00fa%\ud85d\udc02', None, '\u00fa%\ud85d\udc02']",
+    "['\u00fa%\ud85d\udc02', None, '\u00fa%\ud85d\udc02']"
+   ],
+   [
+    "[None, True, '']",
+    "[None, True, '']"
+   ],
+   [
+    "'`\u00b9\\x1c\\U000b4d46\u00f1'",
+    "'`\u00b9\\x1c\\U000b4d46\u00f1'"
+   ],
+   [
+    "['`\u00b9\\x1c\\U000b4d46\u00f1', True, None]",
+    "['`\u00b9\\x1c\\U000b4d46\u00f1', True, None]"
+   ],
+   [
+    "149053",
+    "149053"
+   ],
+   [
+    "[False, True, None]",
+    "[False, True, None]"
+   ],
+   [
+    "[True]",
+    "[True]"
+   ],
+   [
+    "[None, None, True]",
+    "[None, None, True]"
+   ],
+   [
+    "-1037",
+    "-1037"
+   ],
+   [
+    "'l\u00b0'",
+    "'l\u00b0'"
+   ],
+   [
+    "[{}]",
+    "[{}]"
+   ],
+   [
+    "{'\\U0005fd49': None}",
+    "{'\\U0005fd49': None}"
+   ],
+   [
+    "'\u00e6\\U000bed46b'",
+    "'\u00e6\\U000bed46b'"
+   ],
+   [
+    "{'~1': '\u00e6\\U000bed46b', '~': False}",
+    "{'~': False, '~1': '\u00e6\\U000bed46b'}"
+   ],
+   [
+    "[[], {'~1': '\u00e6\\U000bed46b', '~': False}]",
+    "[[], {'~': False, '~1': '\u00e6\\U000bed46b'}]"
+   ],
+   [
+    "'\\x99\\U0008613c\\x8f@d'",
+    "'\\x99\\U0008613c\\x8f@d'"
+   ],
+   [
+    "['\\x99\\U0008613c\\x8f@d']",
+    "['\\x99\\U0008613c\\x8f@d']"
+   ],
+   [
+    "[{}, [], [None], {}]",
+    "[{}, [], [None], {}]"
+   ],
+   [
+    "{'': 0}",
+    "{'': 0}"
+   ],
+   [
+    "[{'': 0}]",
+    "[{'': 0}]"
+   ],
+   [
+    "[[None], None]",
+    "[[None], None]"
+   ],
+   [
+    "[[None]]",
+    "[[None]]"
+   ],
+   [
+    "'\u00e5;'",
+    "'\u00e5;'"
+   ],
+   [
+    "-28246403",
+    "-28246403"
+   ],
+   [
+    "'('",
+    "'('"
+   ],
+   [
+    "'M\\x15\u00ab8y'",
+    "'M\\x15\u00ab8y'"
+   ],
+   [
+    "-25556286803694",
+    "-25556286803694"
+   ],
+   [
+    "'\\xad\u00ccb\\x1e\\U000edc50'",
+    "'\\xad\u00ccb\\x1e\\U000edc50'"
+   ],
+   [
+    "'\\to\u00c3\\U000bc578\u00f0'",
+    "'\\to\u00c3\\U000bc578\u00f0'"
+   ],
+   [
+    "'\u00e7\\U00081823\\U001007d4'",
+    "'\u00e7\\U00081823\\U001007d4'"
+   ],
+   [
+    "'\u00dd\u00b6\ubb0eG\u00f0'",
+    "'\u00dd\u00b6\ubb0eG\u00f0'"
+   ],
+   [
+    "74239",
+    "74239"
+   ],
+   [
+    "-519969",
+    "-519969"
+   ],
+   [
+    "[0, False, 1, 0, True]",
+    "[0, False, 1, 0, True]"
+   ],
+   [
+    "'a'",
+    "'a'"
+   ],
+   [
+    "{'-': 0, 'b': 0, '1': False}",
+    "{'-': 0, '1': False, 'b': 0}"
+   ],
+   [
+    "[{'-': 0, 'b': 0, '1': False}]",
+    "[{'-': 0, '1': False, 'b': 0}]"
+   ],
+   [
+    "{'a': 1, 'b': None}",
+    "{'a': 1, 'b': None}"
+   ],
+   [
+    "[{'a': 1, 'b': None}, 1, []]",
+    "[{'a': 1, 'b': None}, 1, []]"
+   ],
+   [
+    "{'-': False, 'a': True, 'b': True}",
+    "{'-': False, 'a': True, 'b': True}"
+   ],
+   [
+    "['a', 'a']",
+    "['a', 'a']"
+   ]
+  ]
+ },
+ {
+  "id": "sympy:_series",
+  "pkg": "sympy-1.14.0",
+  "file": "sympy/ntheory/bbp_pi.py",
+  "name": "_series",
+  "args": "1, -1",
+  "result": "18579274271434686378",
+  "lines_run": 107,
+  "functions": 2,
+  "words": 157,
+  "checks": [
+   [
+    "1, -1",
+    "18579274271434686378"
+   ],
+   [
+    "4, -1",
+    "4711534773952136853"
+   ],
+   [
+    "5, -1",
+    "3781629715174996602"
+   ],
+   [
+    "6, -1",
+    "3160242158042492458"
+   ],
+   [
+    "1, 0",
+    "2120483163602156280"
+   ],
+   [
+    "4, 0",
+    "75384556383234189763"
+   ],
+   [
+    "5, 0",
+    "60506075442799945752"
+   ],
+   [
+    "6, 0",
+    "50563874528679879436"
+   ],
+   [
+    "1, 9999",
+    "5902028646333744226851285163"
+   ],
+   [
+    "4, 9999",
+    "5821389338085205590038535191"
+   ],
+   [
+    "5, 9999",
+    "5935341344273345811700148510"
+   ],
+   [
+    "6, 9999",
+    "5953337928938595572614679110"
+   ],
+   [
+    "1, 12",
+    "10619546782988759243081"
+   ],
+   [
+    "4, 12",
+    "24914389868214701067983"
+   ],
+   [
+    "5, 12",
+    "24691093549797551101492"
+   ],
+   [
+    "6, 12",
+    "24463928159126321430757"
+   ],
+   [
+    "1, -1, 3",
+    "1056107"
+   ],
+   [
+    "4, -1, 3",
+    "267818"
+   ],
+   [
+    "5, -1, 3",
+    "214959"
+   ],
+   [
+    "6, -1, 3",
+    "179637"
+   ]
+  ]
+ },
+ {
+  "id": "networkx:eigenvalues",
+  "pkg": "networkx-3.7",
+  "file": "networkx/algorithms/threshold.py",
+  "name": "eigenvalues",
+  "args": "'dddiiid'",
+  "result": "[0, 1, 1, 1, 4, 4, 7]",
+  "lines_run": 101,
+  "functions": 2,
+  "words": 141,
+  "checks": [
+   [
+    "'ddiiddid'",
+    "[0, 1, 3, 3, 5, 7, 7, 8]"
+   ],
+   [
+    "'dddiii'",
+    "[0, 0, 0, 0, 3, 3]"
+   ],
+   [
+    "'dddiiid'",
+    "[0, 1, 1, 1, 4, 4, 7]"
+   ]
+  ]
+ },
+ {
+  "id": "python_slugify:smart_truncate",
+  "pkg": "python_slugify-10.0.1",
+  "file": "slugify/slugify.py",
+  "name": "smart_truncate",
+  "args": "'a  b oversized', 5, True",
+  "result": "'a b'",
+  "lines_run": 27,
+  "functions": 1,
+  "words": 164,
+  "checks": [
+   [
+    "':alpha:', 0, False, '::'",
+    "'alpha'"
+   ],
+   [
+    "'abcdef', -1",
+    "'abcde'"
+   ],
+   [
+    "'aaa bbb', 3, False, ''",
+    "'aaa'"
+   ],
+   [
+    "'aaa bbb', 10, True, ''",
+    "'aaa bbb'"
+   ],
+   [
+    "'aaa bbb', 0, True, ''",
+    "'aaa bbb'"
+   ],
+   [
+    "'oversized a b', 3, True",
+    "'a b'"
+   ],
+   [
+    "'oversized a b', 3, True, ' ', True",
+    "'ove'"
+   ],
+   [
+    "'a  b oversized', 5, True",
+    "'a b'"
+   ],
+   [
+    "'abcdef', 3, True",
+    "'abc'"
+   ],
+   [
+    "'1,000 reasons you are #1'",
+    "'1,000 reasons you are #1'"
+   ],
+   [
+    "'1,000 reasons you are #1', 100, False, '_'",
+    "'1,000 reasons you are #1'"
+   ]
+  ]
+ },
+ {
+  "id": "netaddr:words_to_int",
+  "pkg": "netaddr-1.3.0",
+  "file": "netaddr/strategy/__init__.py",
+  "name": "words_to_int",
+  "args": "(0, 0, 0, 0, 0, 0, 65535, 65534), 16, 8",
+  "result": "4294967294",
+  "lines_run": 57,
+  "functions": 2,
+  "words": 135,
+  "checks": [
+   [
+    "(0, 15, 31, 18, 231, 51), 8, 6",
+    "64945841971"
+   ],
+   [
+    "[0, 15, 31, 18, 231, 51], 8, 6",
+    "64945841971"
+   ],
+   [
+    "(0, 0, 0, 0, 0, 0, 65535, 65534), 16, 8",
+    "4294967294"
+   ],
+   [
+    "[0, 0, 0, 0, 0, 0, 65535, 65534], 16, 8",
+    "4294967294"
+   ]
+  ]
+ },
+ {
+  "id": "hashids:_encode",
+  "pkg": "hashids-1.3.1",
+  "file": "hashids.py",
+  "name": "_encode",
+  "args": "(1, 2, 3), '', 0, 'AB', 'fhistuCFHISTU', 'c'",
+  "result": "'AAhBAiAA'",
+  "lines_run": 100,
+  "functions": 4,
+  "words": 463,
+  "checks": [
+   [
+    "(1, 2, 3), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'o2fXhV'"
+   ],
+   [
+    "(12345,), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'j0gW'"
+   ],
+   [
+    "(1,), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'jR'"
+   ],
+   [
+    "(22,), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'Lw'"
+   ],
+   [
+    "(333,), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'Z0E'"
+   ],
+   [
+    "(9999,), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'w0rR'"
+   ],
+   [
+    "(683, 94108, 123, 5), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'vJvi7On9cXGtD'"
+   ],
+   [
+    "(2, 4, 6), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'xGhmsW'"
+   ],
+   [
+    "(99, 25), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'3lKfD'"
+   ],
+   [
+    "(683, 94108, 123, 5), 'Arbitrary string', 0, 'Xlj47EnGaWQeLK3mP2MDZNg6bwr01ovqdROBJV8xkyzY', 'tHCsfFhISTUiuc', '5p9A'",
+    "'QWyf8yboH7KT2'"
+   ],
+   [
+    "(1, 2, 3), 'Arbitrary string', 0, 'Xlj47EnGaWQeLK3mP2MDZNg6bwr01ovqdROBJV8xkyzY', 'tHCsfFhISTUiuc', '5p9A'",
+    "'neHrCa'"
+   ],
+   [
+    "(2, 4, 6), 'Arbitrary string', 0, 'Xlj47EnGaWQeLK3mP2MDZNg6bwr01ovqdROBJV8xkyzY', 'tHCsfFhISTUiuc', '5p9A'",
+    "'LRCgf2'"
+   ],
+   [
+    "(99, 25), 'Arbitrary string', 0, 'Xlj47EnGaWQeLK3mP2MDZNg6bwr01ovqdROBJV8xkyzY', 'tHCsfFhISTUiuc', '5p9A'",
+    "'JOMh1'"
+   ],
+   [
+    "(2839, 12, 32, 5), '', 0, '123456789:;<=>ABDEGJKLMNOPQRVWXYZ_`abdegjklmnopqrvwxyz~', 'cfhistuCFHISTU!\"#%&', \"',-/0\"",
+    "'_nJUNTVU3'"
+   ],
+   [
+    "(1, 2, 3), '', 0, '123456789:;<=>ABDEGJKLMNOPQRVWXYZ_`abdegjklmnopqrvwxyz~', 'cfhistuCFHISTU!\"#%&', \"',-/0\"",
+    "'7xfYh2'"
+   ],
+   [
+    "(23832,), '', 0, '123456789:;<=>ABDEGJKLMNOPQRVWXYZ_`abdegjklmnopqrvwxyz~', 'cfhistuCFHISTU!\"#%&', \"',-/0\"",
+    "'Z6R>'"
+   ],
+   [
+    "(99, 25), '', 0, '123456789:;<=>ABDEGJKLMNOPQRVWXYZ_`abdegjklmnopqrvwxyz~', 'cfhistuCFHISTU!\"#%&', \"',-/0\"",
+    "'AYyIB'"
+   ],
+   [
+    "(2839, 12, 32, 5), '', 0, 'AB', 'fhistuCFHISTU', 'c'",
+    "'AABAABBBABAAAuBBAAUABBBBBCBAB'"
+   ],
+   [
+    "(1, 2, 3), '', 0, 'AB', 'fhistuCFHISTU', 'c'",
+    "'AAhBAiAA'"
+   ],
+   [
+    "(23832,), '', 0, 'AB', 'fhistuCFHISTU', 'c'",
+    "'AABAAABABBBAABBB'"
+   ],
+   [
+    "(99, 25), '', 0, 'AB', 'fhistuCFHISTU', 'c'",
+    "'AAABBBAAHBBAAB'"
+   ],
+   [
+    "(7452, 2967, 21401), '', 25, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'pO3K69b86jzc6krI416enr2B5'"
+   ],
+   [
+    "(1, 2, 3), '', 25, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'gyOwl4B97bo2fXhVaDR0Znjrq'"
+   ],
+   [
+    "(6097,), '', 25, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'Nz7x3VXyMYerRmWeOBQn6LlRG'"
+   ],
+   [
+    "(99, 25), '', 25, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'k91nqP3RBe3lKfDaLJrvy8XjV'"
+   ],
+   [
+    "(7452, 2967, 21401), 'arbitrary salt', 16, 'bpzydraojmgxkqnev', 'suictfh', 'wl'",
+    "'wygqxeunkatjgkrw'"
+   ],
+   [
+    "(1, 2, 3), 'arbitrary salt', 16, 'bpzydraojmgxkqnev', 'suictfh', 'wl'",
+    "'pnovxlaxuriowydb'"
+   ],
+   [
+    "(60125,), 'arbitrary salt', 16, 'bpzydraojmgxkqnev', 'suictfh', 'wl'",
+    "'jkbgxljrjxmlaonp'"
+   ],
+   [
+    "(99, 25), 'arbitrary salt', 16, 'bpzydraojmgxkqnev', 'suictfh', 'wl'",
+    "'erdjpwrgouoxlvbx'"
+   ],
+   [
+    "(7452, 2967, 21401), '', 0, 'yzABDEGJKLMNOPQRVWXYZ1234567890', 'abdegjklmnopqr', 'vwx'",
+    "'X50Yg6VPoAO4'"
+   ],
+   [
+    "(1, 2, 3), '', 0, 'yzABDEGJKLMNOPQRVWXYZ1234567890', 'abdegjklmnopqr', 'vwx'",
+    "'GAbDdR'"
+   ],
+   [
+    "(60125,), '', 0, 'yzABDEGJKLMNOPQRVWXYZ1234567890', 'abdegjklmnopqr', 'vwx'",
+    "'5NMPD'"
+   ],
+   [
+    "(99, 25), '', 0, 'yzABDEGJKLMNOPQRVWXYZ1234567890', 'abdegjklmnopqr', 'vwx'",
+    "'yGya5'"
+   ],
+   [
+    "(7452, 2967, 21401), '', 0, 'wxyzABDEGJKLMNOPQRVWXYZ1234567890', 'uCabdegjklmnop', 'qrv'",
+    "'GJNNmKYzbPBw'"
+   ],
+   [
+    "(1, 2, 3), '', 0, 'wxyzABDEGJKLMNOPQRVWXYZ1234567890', 'uCabdegjklmnop', 'qrv'",
+    "'DQCXa4'"
+   ],
+   [
+    "(60125,), '', 0, 'wxyzABDEGJKLMNOPQRVWXYZ1234567890', 'uCabdegjklmnop', 'qrv'",
+    "'38V1D'"
+   ],
+   [
+    "(99, 25), '', 0, 'wxyzABDEGJKLMNOPQRVWXYZ1234567890', 'uCabdegjklmnop', 'qrv'",
+    "'373az'"
+   ],
+   [
+    "(369981895720184, 401148221820945), '', 0, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'y42LW46J9luq3Xq9XMly'"
+   ],
+   [
+    "(1,), '', 6, 'gjklmnopqrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', 'cfhistuCFHISTU', 'abde'",
+    "'lejRej'"
+   ]
+  ]
+ },
+ {
+  "id": "pycodestyle:expand_indent",
+  "pkg": "pycodestyle-2.15.0",
+  "file": "pycodestyle.py",
+  "name": "expand_indent",
+  "args": "'        \\t'",
+  "result": "16",
+  "lines_run": 40,
+  "functions": 1,
+  "words": 85,
+  "checks": [
+   [
+    "'    '",
+    "4"
+   ],
+   [
+    "'\\t'",
+    "8"
+   ],
+   [
+    "'       \\t'",
+    "8"
+   ],
+   [
+    "'        \\t'",
+    "16"
+   ]
+  ]
+ },
+ {
+  "id": "hashids:_reorder",
+  "pkg": "hashids-1.3.1",
+  "file": "hashids.py",
+  "name": "_reorder",
+  "args": "'bpzydraojmgxkqnev', 'aarbitrary saltbp'",
+  "result": "'nxyrkegmvapqjbdoz'",
+  "lines_run": 103,
+  "functions": 1,
+  "words": 118,
+  "checks": [
+   [
+    "'cfhistuCFHISTU', ''",
+    "'cfhistuCFHISTU'"
+   ],
+   [
+    "'cfhistuCFHISTU', 'Arbitrary string'",
+    "'tHCsfFhISTUiuc'"
+   ],
+   [
+    "'AB', ''",
+    "'AB'"
+   ],
+   [
+    "'AB', 'AA'",
+    "'BA'"
+   ],
+   [
+    "'BA', 'AB'",
+    "'AB'"
+   ],
+   [
+    "'cfhistu', 'arbitrary salt'",
+    "'suictfh'"
+   ],
+   [
+    "'abdegjklmnopqrvwxyz', 'arbitrary salt'",
+    "'wlbpzydraojmgxkqnev'"
+   ],
+   [
+    "'bpzydraojmgxkqnev', 'yarbitrary saltbp'",
+    "'dgmaonekqyrvjxbpz'"
+   ],
+   [
+    "'dgmaonekqyrvjxbpz', 'yarbitrary saltdg'",
+    "'oryekbpjxanzqvdgm'"
+   ],
+   [
+    "'oryekbpjxanzqvdgm', 'yarbitrary saltor'",
+    "'knapjdgqvebmxzory'"
+   ],
+   [
+    "'bpzydraojmgxkqnev', 'aarbitrary saltbp'",
+    "'nxyrkegmvapqjbdoz'"
+   ],
+   [
+    "'nxyrkegmvapqjbdoz', 'aarbitrary saltnx'",
+    "'dqrejopazgxbvnkmy'"
+   ],
+   [
+    "'dqrejopazgxbvnkmy', 'aarbitrary saltdq'",
+    "'kbeovmxgypqnzdjar'"
+   ],
+   [
+    "'kbeovmxgypqnzdjar', 'kbeovmxgypqnzdjar'",
+    "'ydbegrajzmkqpnovx'"
+   ],
+   [
+    "'bpzydraojmgxkqnev', 'jarbitrary saltbp'",
+    "'xzkojgveyabnrmqpd'"
+   ],
+   [
+    "'xzkojgveyabnrmqpd', 'xzkojgveyabnrmqpd'",
+    "'aonpydrqmvzejkbgx'"
+   ],
+   [
+    "'bpzydraojmgxkqnev', 'rarbitrary saltbp'",
+    "'knqxegbzyrjapvomd'"
+   ],
+   [
+    "'knqxegbzyrjapvomd', 'rarbitrary saltkn'",
+    "'povamjkqxgybndzre'"
+   ],
+   [
+    "'povamjkqxgybndzre', 'povamjkqxgybndzre'",
+    "'vbxngkqmoyazerdjp'"
+   ],
+   [
+    "'vwxyzABDEGJKLMNOPQRVWXYZ1234567890', ''",
+    "'vwxyzABDEGJKLMNOPQRVWXYZ1234567890'"
+   ],
+   [
+    "'yzABDEGJKLMNOPQRVWXYZ1234567890', 'XyzABDEGJKLMNOPQRVWXYZ123456789'",
+    "'KL7WNMV5D2P4YZ1X8QGRzy30AB9EJO6'"
+   ],
+   [
+    "'KL7WNMV5D2P4YZ1X8QGRzy30AB9EJO6', 'XKL7WNMV5D2P4YZ1X8QGRzy30AB9EJO'",
+    "'O8V6KGYXJzW3AMy0D4B1ZEP7RQNL259'"
+   ],
+   [
+    "'O8V6KGYXJzW3AMy0D4B1ZEP7RQNL259', 'XO8V6KGYXJzW3AMy0D4B1ZEP7RQNL25'",
+    "'RJPYM327OQD4LV5z9X1Ey6AKWBGZ80N'"
+   ],
+   [
+    "'yzABDEGJKLMNOPQRVWXYZ1234567890', 'GyzABDEGJKLMNOPQRVWXYZ123456789'",
+    "'KA9EOVPyBY73zM5ZGQJ06DW8LN1RX42'"
+   ],
+   [
+    "'KA9EOVPyBY73zM5ZGQJ06DW8LN1RX42', 'GKA9EOVPyBY73zM5ZGQJ06DW8LN1RX4'",
+    "'2GDXEyV8N43BMZzYP5A7QRL9JK6O10W'"
+   ],
+   [
+    "'2GDXEyV8N43BMZzYP5A7QRL9JK6O10W', 'G2GDXEyV8N43BMZzYP5A7QRL9JK6O10'",
+    "'0QNR1DK6G97W423XzVYBMyAE5PJ8ZOL'"
+   ],
+   [
+    "'yzABDEGJKLMNOPQRVWXYZ1234567890', '5yzABDEGJKLMNOPQRVWXYZ123456789'",
+    "'MANWLK067OZ3QEYzDP259J18RXB4yGV'"
+   ],
+   [
+    "'yzABDEGJKLMNOPQRVWXYZ1234567890', 'yyzABDEGJKLMNOPQRVWXYZ123456789'",
+    "'J4WGR6y3Z1D0X9ELKPBMQ8z257YNOVA'"
+   ],
+   [
+    "'J4WGR6y3Z1D0X9ELKPBMQ8z257YNOVA', 'yJ4WGR6y3Z1D0X9ELKPBMQ8z257YNOV'",
+    "'6R93VEPKDYGBN2LyJ7zO0QAZ45XM81W'"
+   ],
+   [
+    "'uC', ''",
+    "'uC'"
+   ],
+   [
+    "'qrvwxyzABDEGJKLMNOPQRVWXYZ1234567890', ''",
+    "'qrvwxyzABDEGJKLMNOPQRVWXYZ1234567890'"
+   ],
+   [
+    "'wxyzABDEGJKLMNOPQRVWXYZ1234567890', 'GwxyzABDEGJKLMNOPQRVWXYZ123456789'",
+    "'ZWxG8VJz52P137RX69YLB0QDK4yNEAMwO'"
+   ],
+   [
+    "'ZWxG8VJz52P137RX69YLB0QDK4yNEAMwO', 'GZWxG8VJz52P137RX69YLB0QDK4yNEAMw'",
+    "'9QK4BX35wJV2yM0Z7xOGEWAYL1D6PNz8R'"
+   ],
+   [
+    "'9QK4BX35wJV2yM0Z7xOGEWAYL1D6PNz8R', 'G9QK4BX35wJV2yM0Z7xOGEWAYL1D6PNz8'",
+    "'6xQ2VKGZz4J71DWOEw3PXBYM5LyN8RA90'"
+   ],
+   [
+    "'wxyzABDEGJKLMNOPQRVWXYZ1234567890', 'DwxyzABDEGJKLMNOPQRVWXYZ123456789'",
+    "'WQ4BMD8wZ5P1R7VX9OY0yLNzE23KAxJ6G'"
+   ],
+   [
+    "'WQ4BMD8wZ5P1R7VX9OY0yLNzE23KAxJ6G', 'DWQ4BMD8wZ5P1R7VX9OY0yLNzE23KAxJ6'",
+    "'OVXPB1x79yD2JA8GLzN4w6KR5YQWME03Z'"
+   ],
+   [
+    "'OVXPB1x79yD2JA8GLzN4w6KR5YQWME03Z', 'DOVXPB1x79yD2JA8GLzN4w6KR5YQWME03'",
+    "'27B4KEX1GQOP8VwLNJz0RZ5M3AWYyx6D9'"
+   ],
+   [
+    "'wxyzABDEGJKLMNOPQRVWXYZ1234567890', '3wxyzABDEGJKLMNOPQRVWXYZ123456789'",
+    "'38x7y91AYQ5R0W4wz2MKB6VJOEGXPNZLD'"
+   ],
+   [
+    "'38x7y91AYQ5R0W4wz2MKB6VJOEGXPNZLD', '338x7y91AYQ5R0W4wz2MKB6VJOEGXPNZL'",
+    "'BJ596w8PN7MKEYV02R4XyQLAGzxW3ODZ1'"
+   ],
+   [
+    "'cfhi', ''",
+    "'cfhi'"
+   ],
+   [
+    "'abdegjklmnop', ''",
+    "'abdegjklmnop'"
+   ],
+   [
+    "'bdegjklmnop', 'qbdegjklmno'",
+    "'pmgbdeonkjl'"
+   ]
+  ]
+ },
+ {
+  "id": "networkx:flatten",
+  "pkg": "networkx-3.7",
+  "file": "networkx/utils/misc.py",
+  "name": "flatten",
+  "args": "(2, 3, {4, (5, 6), 7}, [8, 9]), ['existing', 1]",
+  "result": "('existing', 1, 2, 3, 4, 5, 6, 7, 8, 9)",
+  "lines_run": 49,
+  "functions": 1,
+  "words": 93,
+  "checks": [
+   [
+    "(7,), [1, 2, 3, 4, 5, 6]",
+    "(1, 2, 3, 4, 5, 6, 7)"
+   ],
+   [
+    "(9, 10), [1, 2, 3, 4, 5, 6, 7, 8]",
+    "(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)"
+   ],
+   [
+    "(8, (9, 10), 11), [1, 2, 3, 4, 5, 6, 7]",
+    "(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   ],
+   [
+    "(7,), ['existing', 1, 2, 3, 4, 5, 6]",
+    "('existing', 1, 2, 3, 4, 5, 6, 7)"
+   ],
+   [
+    "(5, 6), [1, 2, 3, 4]",
+    "(1, 2, 3, 4, 5, 6)"
+   ],
+   [
+    "{4, (5, 6), 7}, [1, 2, 3]",
+    "(1, 2, 3, 4, 5, 6, 7)"
+   ],
+   [
+    "[8, 9], [1, 2, 3, 4, 5, 6, 7]",
+    "(1, 2, 3, 4, 5, 6, 7, 8, 9)"
+   ],
+   [
+    "(2, 3, {4, (5, 6), 7}, [8, 9]), [1]",
+    "(1, 2, 3, 4, 5, 6, 7, 8, 9)"
+   ],
+   [
+    "(5, 6), ['existing', 1, 2, 3, 4]",
+    "('existing', 1, 2, 3, 4, 5, 6)"
+   ],
+   [
+    "{4, (5, 6), 7}, ['existing', 1, 2, 3]",
+    "('existing', 1, 2, 3, 4, 5, 6, 7)"
+   ],
+   [
+    "[8, 9], ['existing', 1, 2, 3, 4, 5, 6, 7]",
+    "('existing', 1, 2, 3, 4, 5, 6, 7, 8, 9)"
+   ],
+   [
+    "(2, 3, {4, (5, 6), 7}, [8, 9]), ['existing', 1]",
+    "('existing', 1, 2, 3, 4, 5, 6, 7, 8, 9)"
+   ],
+   [
+    "(1, 2, 3, 4), []",
+    "(1, 2, 3, 4)"
+   ],
+   [
+    "(5, 6, 7, 8, 9), [1, 2, 3, 4]",
+    "(1, 2, 3, 4, 5, 6, 7, 8, 9)"
+   ],
+   [
+    "(1, 2, 3, 4), ['existing']",
+    "('existing', 1, 2, 3, 4)"
+   ],
+   [
+    "(5, 6, 7, 8, 9), ['existing', 1, 2, 3, 4]",
+    "('existing', 1, 2, 3, 4, 5, 6, 7, 8, 9)"
+   ],
+   [
+    "(1, 2, 3, 4), ['existing1', 'existing2']",
+    "('existing1', 'existing2', 1, 2, 3, 4)"
+   ]
+  ]
+ },
+ {
+  "id": "sympy:pi_hex_digits",
+  "pkg": "sympy-1.14.0",
+  "file": "sympy/ntheory/bbp_pi.py",
+  "name": "pi_hex_digits",
+  "args": "0, 3",
+  "result": "'324'",
+  "lines_run": 185,
+  "functions": 4,
+  "words": 473,
+  "checks": [
+   [
+    "0",
+    "'3243f6a8885a30'"
+   ],
+   [
+    "1",
+    "'243f6a8885a308'"
+   ],
+   [
+    "10000",
+    "'68ac8fcfb8016c'"
+   ],
+   [
+    "13",
+    "'08d313198a2e03'"
+   ],
+   [
+    "0, 3",
+    "'324'"
+   ]
+  ]
+ },
+ {
+  "id": "boltons:resolve_path_parts",
+  "pkg": "boltons-26.2.0",
+  "file": "boltons/urlutils.py",
+  "name": "resolve_path_parts",
+  "args": "('', 'b', 'c', '..', '..', '..', '..', 'g')",
+  "result": "['', 'g']",
+  "lines_run": 38,
+  "functions": 1,
+  "words": 98,
+  "checks": [
+   [
+    "('', 'b', 'c', 'g')",
+    "['', 'b', 'c', 'g']"
+   ],
+   [
+    "('', 'b', 'c', '.', 'g')",
+    "['', 'b', 'c', 'g']"
+   ],
+   [
+    "('', 'b', 'c', 'g', '')",
+    "['', 'b', 'c', 'g', '']"
+   ],
+   [
+    "('', 'g')",
+    "['', 'g']"
+   ],
+   [
+    "('', 'b', 'c', ';x')",
+    "['', 'b', 'c', ';x']"
+   ],
+   [
+    "('', 'b', 'c', 'g;x')",
+    "['', 'b', 'c', 'g;x']"
+   ],
+   [
+    "('', 'b', 'c', 'd;p')",
+    "['', 'b', 'c', 'd;p']"
+   ],
+   [
+    "('', 'b', 'c', '.')",
+    "['', 'b', 'c', '']"
+   ],
+   [
+    "('', 'b', 'c', '.', '')",
+    "['', 'b', 'c', '']"
+   ],
+   [
+    "('', 'b', 'c', '..')",
+    "['', 'b', '']"
+   ],
+   [
+    "('', 'b', 'c', '..', '')",
+    "['', 'b', '']"
+   ],
+   [
+    "('', 'b', 'c', '..', 'g')",
+    "['', 'b', 'g']"
+   ],
+   [
+    "('', 'b', 'c', '..', '..')",
+    "['', '']"
+   ],
+   [
+    "('', 'b', 'c', '..', '..', '')",
+    "['', '']"
+   ],
+   [
+    "('', 'b', 'c', '..', '..', 'g')",
+    "['', 'g']"
+   ],
+   [
+    "('', 'b', 'c', '..', '..', '..', 'g')",
+    "['', 'g']"
+   ],
+   [
+    "('', 'b', 'c', '..', '..', '..', '..', 'g')",
+    "['', 'g']"
+   ],
+   [
+    "('', '.', 'g')",
+    "['', 'g']"
+   ],
+   [
+    "('', '..', 'g')",
+    "['', 'g']"
+   ],
+   [
+    "('', 'b', 'c', 'g.')",
+    "['', 'b', 'c', 'g.']"
+   ],
+   [
+    "('', 'b', 'c', '.g')",
+    "['', 'b', 'c', '.g']"
+   ],
+   [
+    "('', 'b', 'c', 'g..')",
+    "['', 'b', 'c', 'g..']"
+   ],
+   [
+    "('', 'b', 'c', '..g')",
+    "['', 'b', 'c', '..g']"
+   ],
+   [
+    "('', 'b', 'c', '.', '..', 'g')",
+    "['', 'b', 'g']"
+   ],
+   [
+    "('', 'b', 'c', '.', 'g', '.')",
+    "['', 'b', 'c', 'g', '']"
+   ],
+   [
+    "('', 'b', 'c', 'g', '.', 'h')",
+    "['', 'b', 'c', 'g', 'h']"
+   ],
+   [
+    "('', 'b', 'c', 'g', '..', 'h')",
+    "['', 'b', 'c', 'h']"
+   ],
+   [
+    "('', 'b', 'c', 'g;x=1', '.', 'y')",
+    "['', 'b', 'c', 'g;x=1', 'y']"
+   ],
+   [
+    "('', 'b', 'c', 'g;x=1', '..', 'y')",
+    "['', 'b', 'c', 'y']"
+   ],
+   [
+    "('', 'c', 'd')",
+    "['', 'c', 'd']"
+   ],
+   [
+    "('', 'c', 'dd')",
+    "['', 'c', 'dd']"
+   ],
+   [
+    "('', 'c', 'dd', '')",
+    "['', 'c', 'dd', '']"
+   ],
+   [
+    "('', 'C')",
+    "['', 'C']"
+   ],
+   [
+    "('a',)",
+    "['a']"
+   ],
+   [
+    "('', 'b')",
+    "['', 'b']"
+   ],
+   [
+    "('b',)",
+    "['b']"
+   ],
+   [
+    "('a', '')",
+    "['a', '']"
+   ],
+   [
+    "('a', 'b')",
+    "['a', 'b']"
+   ],
+   [
+    "('', 'a')",
+    "['', 'a']"
+   ],
+   [
+    "('', 'a', '')",
+    "['', 'a', '']"
+   ],
+   [
+    "('', 'a', 'b')",
+    "['', 'a', 'b']"
+   ],
+   [
+    "('', 'a', '..', '..', 'b')",
+    "['', 'b']"
+   ],
+   [
+    "('', 'b', 'c', '{foo}')",
+    "['', 'b', 'c', '{foo}']"
+   ],
+   [
+    "('', '.', 'b', '..', 'b', 'c', '{foo}')",
+    "['', 'b', 'c', '{foo}']"
+   ]
+  ]
+ },
+ {
+  "id": "netaddr:_compact_ipv6_tokens",
+  "pkg": "netaddr-1.3.0",
+  "file": "netaddr/fbsocket.py",
+  "name": "_compact_ipv6_tokens",
+  "args": "['a', '0', '0', 'a', '0', '0', 'a', '0']",
+  "result": "['a', '', 'a', '0', '0', 'a', '0']",
+  "lines_run": 69,
+  "functions": 1,
+  "words": 207,
+  "checks": [
+   [
+    "['0', '0', '0', '0', '0', '0', '0', '0']",
+    "['', '', '']"
+   ],
+   [
+    "['0', '0', '0', '0', '0', '0', '0', 'a']",
+    "['', '', 'a']"
+   ],
+   [
+    "['a', '0', '0', '0', '0', '0', '0', '0']",
+    "['a', '', '']"
+   ],
+   [
+    "['a', '0', 'a', '0', '0', '0', '0', '0']",
+    "['a', '0', 'a', '', '']"
+   ],
+   [
+    "['a', '0', '0', '0', '0', '0', '0', 'a']",
+    "['a', '', 'a']"
+   ],
+   [
+    "['0', 'a', '0', '0', '0', '0', '0', 'a']",
+    "['0', 'a', '', 'a']"
+   ],
+   [
+    "['a', '0', 'a', '0', '0', '0', '0', 'a']",
+    "['a', '0', 'a', '', 'a']"
+   ],
+   [
+    "['0', '0', '0', 'a', '0', '0', '0', 'a']",
+    "['', '', 'a', '0', '0', '0', 'a']"
+   ],
+   [
+    "['0', '0', '0', '0', 'a', '0', '0', 'a']",
+    "['', '', 'a', '0', '0', 'a']"
+   ],
+   [
+    "['a', '0', '0', '0', '0', 'a', '0', 'a']",
+    "['a', '', 'a', '0', 'a']"
+   ],
+   [
+    "['a', '0', '0', 'a', '0', '0', 'a', '0']",
+    "['a', '', 'a', '0', '0', 'a', '0']"
+   ],
+   [
+    "['a', '0', 'a', '0', 'a', '0', 'a', '0']",
+    "['a', '0', 'a', '0', 'a', '0', 'a', '0']"
+   ],
+   [
+    "['0', 'a', '0', 'a', '0', 'a', '0', 'a']",
+    "['0', 'a', '0', 'a', '0', 'a', '0', 'a']"
+   ],
+   [
+    "['1080', '0', '0', '0', '8', '800', '200c', '417a']",
+    "['1080', '', '8', '800', '200c', '417a']"
+   ]
+  ]
+ }
+]
