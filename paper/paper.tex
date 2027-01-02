@@ -22,7 +22,7 @@ does. We ask how the way code is written changes the second cost. We take 60 rea
 without changing what they return. When a script packs the same operations into fewer statements, %ABSREADERS% spend
 about 45\% more effort predicting the output, though the code has 5\% fewer tokens. We then take
 packing apart. Inlining a value used once saves tokens and has little effect. Crowding
-statements onto fewer lines %ABSLAYOUT%. What costs effort is control flow and assignment
+statements onto fewer lines, with the same syntax tree, costs 7 to 8\%. What costs most is control flow and assignment
 written inside expressions, as in \texttt{f(a) if c else None} used as a statement: 39 to 46\% more, for no
 fewer tokens. Having a model simplify the code lowers effort, by about a tenth for the typical function. %ABSOPEN%
 Token counts do not show any of this. The description length of the code under a small language
@@ -86,7 +86,7 @@ We ask what each does to the tokens that a model spends thinking, which part of
 packing is to blame, and whether a measure of complexity can see it. We find that:
 \begin{itemize}\setlength\itemsep{0pt}
 \item packing as far as a script can go raises effort by almost half, with the same operations executed;
-\item the cost comes from control flow and assignment inside expressions. %INTROLAYOUT%
+\item most of the cost comes from control flow and assignment inside expressions. Crowding as much onto each line without them costs far less;
 \item effort does not follow length. The folds that cost effort save almost no tokens, and the folds that save tokens cost
 little effort;
 \item simplifying lowers effort, whether or not it makes the code shorter;
@@ -246,7 +246,8 @@ Claude's accuracy does not show any of this. It is at least 97\% for every versi
 \centering\footnotesize\setlength\tabcolsep{3pt}
 \renewcommand{\ci}[3]{#1 {\scriptsize[#2, #3]}}
 \caption{Each part of packing alone, as ratios to the code before the change. The median is over functions. \emph{Ordinary} folds
-were an exploration. The effects of \emph{branched} and \emph{named} folds were predicted. %LAYOUTCAPTION%}
+were an exploration. The effects of \emph{branched} and \emph{named} folds were predicted.\emph{Compact} code comes from the layout study,
+where all versions were read again. There, packed code took \ci{1.43}{1.34}{1.53} and \ci{1.33}{1.18}{1.49} times the effort. Its statements are not fewer, but its lines are (0.63).}
 \label{tab:folds}
 \begin{tabular}{llcccccccc}
 \toprule
@@ -254,7 +255,7 @@ were an exploration. The effects of \emph{branched} and \emph{named} folds were 
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Kind & Example & Mean & Median & Mean & Median & ments & Length & Bits & Nesting \\
 \midrule
-%LAYOUTROW%
+Compact & \texttt{if c: f(a); g(b)} & \ci{1.08}{1.04}{1.14} & 1.06 & \ci{1.07}{1.00}{1.15} & 1.02 & 1.00 & 0.96 & %CB% & 1.00 \\
 Ordinary & \texttt{f(a)} for \texttt{x = a; f(x)} & \ci{1.08}{0.96}{1.19} & 1.08 & \ci{1.02}{0.89}{1.15} & 1.01 & 0.84 & 0.94 & 0.98 & 1.10 \\
 Joined & \texttt{x, y = a, b} & \ci{1.06}{1.01}{1.12} & 1.03 & \ci{1.04}{0.98}{1.12} & 1.01 & 0.90 & 1.00 & 1.08 & 1.02 \\
 Named & \texttt{f((x := a))} & \ci{1.22}{1.11}{1.45} & 1.12 & \ci{1.22}{1.09}{1.38} & 1.11 & 0.90 & 0.99 & 1.07 & 1.12 \\
@@ -277,7 +278,15 @@ have to become assignment expressions, as they do in 65 of the 82 versions. With
 inconclusive for Sonnet (\ci{1.25}{0.95}{1.79}), on only 11 functions. \emph{Named} folds, which only add such assignments, also raise effort. \emph{Joined}
 assignments hardly matter. The kinds remove different shares of the statements, so the table does not rank them by cost per fold.
 
-%LAYOUTTEXT%
+\paragraph{Crowded lines or dense expressions?} Packed code puts more on each line, so perhaps any crowded layout would cost as much. To find out, we wrote
+\emph{compact} versions, which put neighbouring statements on one line, and a condition or loop on the same line as its body, as in \texttt{if c: f(a); g(b)}.
+Compact code has the same syntax tree as the code it comes from, even fewer lines than packed code (63\% remain against 69\%), and about as few tokens
+(0.96 against 0.95). If crowding were the problem, it would cost as much as packing.
+
+It does not. In a fresh round where all versions were read side by side, compact code took 1.08 and 1.07 times the effort of the code
+it comes from, and packed code 1.43 and 1.33. As predicted, packed code costs more than compact code: \ci{1.32}{1.22}{1.42} times the effort for Haiku and \ci{1.25}{1.10}{1.41} for Sonnet,
+with a rise in 57 and 46 functions of 60. The round also repeats the main result with new readings. Crowding may still cost a little. Our protocol set a bar of 1.10 for calling its effect small, and
+the intervals reach 1.14 and 1.15.
 
 \subsection{Effort does not follow length}
 
@@ -305,7 +314,42 @@ ones, and Sonnet fixes them all. Harder bugs might show a cost in success as wel
 
 \subsection{What complexity measures see}
 
-%MEASURES%
+\begin{table}[t]
+\centering\footnotesize\setlength\tabcolsep{4pt}
+\renewcommand{\ci}[3]{#1 {\scriptsize[#2, #3]}}
+\caption{Mean rank correlation of each measure with cost, over the six versions of the main study, and over these and the versions with one kind of fold.
+We added the product after seeing the results of the main study.}
+\label{tab:measures}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Main study} & \multicolumn{2}{c}{With single folds} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Measure & Haiku & Sonnet & Haiku & Sonnet \\
+\midrule
+Bits & \ci{0.25}{0.15}{0.36} & \ci{0.45}{0.35}{0.53} & \ci{0.35}{0.24}{0.44} & \ci{0.49}{0.41}{0.57} \\
+Length & \ci{$-$0.07}{$-$0.18}{0.04} & \ci{0.21}{0.09}{0.33} & \ci{$-$0.03}{$-$0.15}{0.08} & \ci{0.22}{0.11}{0.33} \\
+Characters & \ci{$-$0.20}{$-$0.31}{$-$0.08} & \ci{0.10}{$-$0.02}{0.22} & \ci{$-$0.17}{$-$0.28}{$-$0.05} & \ci{0.07}{$-$0.05}{0.20} \\
+Lines & \ci{$-$0.20}{$-$0.30}{$-$0.09} & \ci{0.08}{$-$0.05}{0.20} & \ci{$-$0.21}{$-$0.33}{$-$0.10} & \ci{0.06}{$-$0.06}{0.18} \\
+Gzip size & \ci{$-$0.06}{$-$0.17}{0.06} & \ci{0.21}{0.10}{0.32} & \ci{0.05}{$-$0.07}{0.16} & \ci{0.23}{0.12}{0.34} \\
+Halstead volume & \ci{0.22}{0.11}{0.33} & \ci{0.32}{0.20}{0.44} & \ci{0.23}{0.11}{0.34} & \ci{0.36}{0.26}{0.47} \\
+Cyclomatic complexity & \ci{0.20}{0.10}{0.29} & \ci{0.14}{0.03}{0.24} & \ci{0.19}{0.10}{0.29} & \ci{0.16}{0.06}{0.27} \\
+Nesting & \ci{0.36}{0.26}{0.46} & \ci{0.19}{0.06}{0.32} & \ci{0.35}{0.25}{0.44} & \ci{0.20}{0.08}{0.31} \\
+Length $\times$ nesting & \ci{0.21}{0.09}{0.32} & \ci{0.38}{0.27}{0.49} & \ci{0.23}{0.13}{0.34} & \ci{0.39}{0.28}{0.48} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Could a measure tell in advance which version of a function will cost less? Token counts can't tell for Haiku, and do so only weakly for Sonnet (Table~\ref{tab:measures}).
+Bits do better for both, as predicted. Packing lowers the token count by 5\% and raises the bits by 14\%, and simplifying lowers both.
+Most of this advantage over length in the main study comes from the packed versions. Without them, it is gone
+(\ci{$-$0.06}{$-$0.16}{0.04} and \ci{$-$0.03}{$-$0.10}{0.05}).
+
+Some structural measures also see packing. In the main study, nesting does better than bits for Haiku and worse for Sonnet.
+When we add the versions with one kind of fold, an exploratory analysis, bits are the only measure that is at or near the top for both. They are level with nesting for Haiku and ahead of it for Sonnet (by \ci{0.29}{0.16}{0.43}),
+and ahead of the product of length and nesting for both (by \ci{0.11}{0.03}{0.19} and \ci{0.10}{0.01}{0.20}).
+
+None of this makes bits a reliable guide. They pick the cheaper of two versions 67\% of the time for Haiku and 70\% for Sonnet, where nesting picks it 69\% and 63\% and a coin 50\%.
+And they have blind spots: they rise by 66\% when comments are added and by 8\% when assignments are joined, and neither changes effort much.
 
 \section{Related work}
 
@@ -347,7 +391,8 @@ little.
 \item One model wrote one simplified version of each function, and that model is also a reader. The original versions have no comments or docstrings, so we don't
 know how simplified code compares with documented code.
 \item The tasks are easy for the Claude models, which nearly always answer correctly. %LIMITEASY%
-\item %LIMITWHY%
+\item Packing differs from compact layout in two ways at once: control flow and state move into expressions, and the expressions are unusual in Python. We can't
+tell which matters, as unfamiliar constructs might cost less to a model trained on more of them.
 \item Some functions come from the same package, and eight pairs share code. Resampling packages instead of functions hardly changes the effect of packing.
 \item Bits come from one small model, which scored each function without the rest of its codebase.
 \end{itemize}
