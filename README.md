@@ -19,10 +19,13 @@ had two Claude models work out what each version prints.
 - **Simplify, don't pack.** Both make code shorter, but packed code takes almost half as much
   thinking again. Accuracy hardly changes, so the cost is easy to miss. Simplifying saves a fifth on average,
   and about a tenth for the typical function.
-- **Ordinary shortcuts are cheap.** Comprehensions and inlined values save tokens and cost
-  little thought. Branches written as expressions save no tokens and cost 39% and 46% more thought.
+- **Ordinary shortcuts are cheap.** Inlining a value used once saves tokens and costs little
+  thought.
+- **Dense expressions are not.** An `if` statement rewritten as `f(a) if c else None` saves no tokens and
+  costs 39% and 46% more thought. Crowding the same lines without changing the expressions
+  (`if c: f(a); g(b)`) costs only 8% and 7%.
 - **Bits see what token counts miss.** They rise when code is packed, so they predict cost
-  better than token counts do. Simple measures such as nesting depth see it too.
+  better than token counts do. But they pick the cheaper of two versions only about two times in three.
 
 These are short functions, easy questions and two models from one family. The [paper](paper/paper.pdf) has the
 intervals and limits, and [`paper/`](paper) the data and scripts.

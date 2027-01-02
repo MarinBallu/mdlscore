@@ -8,7 +8,7 @@
 \newcommand{\ci}[3]{#1 {\footnotesize[#2, #3]}}
 \lstset{language=Python,basicstyle=\ttfamily\fontsize{6.6}{8.2}\selectfont,columns=fullflexible,keepspaces,showstringspaces=false,
   breaklines,breakindent=3em,keywordstyle=\bfseries,aboveskip=0pt,belowskip=0pt}
-\title{Simplify, Don't Pack:\\Two Ways to Shorten Code for a Language Model}
+\title{Simplify, Don't Pack:\\How Dense Expressions Make Language Models Think More}
 \author{Marin Ballu}
 \date{January 2027}
 
@@ -238,7 +238,9 @@ Comments make simplified code 39\% longer and do not change effort measurably (\
 Sonnet is inconclusive. So we cannot claim that ordinary code is at a sweet
 spot between two extremes, only that one of the extremes is costly.
 
-Claude's accuracy does not show any of this. It is at least 97\% for every version and both models.
+Claude's accuracy shows almost none of this. It is at least 96\% for every version and both models, and packing does not change it measurably.
+The one change we see goes the other way: Sonnet reads the simplified code slightly less well than the original, by \ci{1.7}{0.0}{4.4} points in this study and
+\ci{2.2}{0.6}{4.4} when we read both again in the layout study. Simplifying saves effort, but it is not free of risk.
 
 \subsection{The cost is in control flow and assignment inside expressions}
 
@@ -246,7 +248,7 @@ Claude's accuracy does not show any of this. It is at least 97\% for every versi
 \centering\footnotesize\setlength\tabcolsep{3pt}
 \renewcommand{\ci}[3]{#1 {\scriptsize[#2, #3]}}
 \caption{Each part of packing alone, as ratios to the code before the change. The median is over functions. \emph{Ordinary} folds
-were an exploration. The effects of \emph{branched} and \emph{named} folds were predicted.\emph{Compact} code comes from the layout study,
+were an exploration. The effects of \emph{branched} and \emph{named} folds were predicted. \emph{Compact} code comes from the layout study,
 where all versions were read again. There, packed code took \ci{1.43}{1.34}{1.53} and \ci{1.33}{1.18}{1.49} times the effort. Its statements are not fewer, but its lines are (0.63).}
 \label{tab:folds}
 \begin{tabular}{llcccccccc}
