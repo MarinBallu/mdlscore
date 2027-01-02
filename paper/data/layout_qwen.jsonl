@@ -1,0 +1,28 @@
+{"id": "sh:_aggregate_keywords-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 576, "input_tokens": 273, "answer": "['--arg=1', '--arg=2', '--arg=3']", "correct": true, "stop": "stop"}
+{"id": "dask:expand_tuple-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 755, "input_tokens": 157, "answer": "(5, 5, 5, 5, 5)", "correct": false, "stop": "stop"}
+{"id": "sh:_aggregate_keywords-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 778, "input_tokens": 245, "answer": "['--arg=1', '--arg=2', '--arg=3']", "correct": true, "stop": "stop"}
+{"id": "dask:expand_tuple-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 835, "input_tokens": 172, "answer": "(5, 5, 5, 5, 5, 5, 5, 5, 5, 5)", "correct": true, "stop": "stop"}
+{"id": "sh:_aggregate_keywords-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 942, "input_tokens": 230, "answer": "['--arg=1', '--arg=2', '--arg=3']", "correct": true, "stop": "stop"}
+{"id": "pypinyin:to_initials-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 336, "input_tokens": 160, "answer": "s", "correct": true, "stop": "stop"}
+{"id": "pypinyin:to_initials-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 656, "input_tokens": 213, "answer": "s", "correct": true, "stop": "stop"}
+{"id": "pypinyin:to_initials-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 659, "input_tokens": 192, "answer": "s", "correct": true, "stop": "stop"}
+{"id": "pdfminer_six:get_bound-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1669, "input_tokens": 195, "answer": "(455, 10, 490, 90)", "correct": true, "stop": "stop"}
+{"id": "sqlglot:flatten_schema-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1546, "input_tokens": 213, "answer": "```python\n['a', 'b', 't1', 'c1', 'a', 'b', 't2', 'c2']\n```", "correct": false, "stop": "stop"}
+{"id": "opt_einsum:convert_to_valid_einsum_chars-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 2630, "input_tokens": 179, "answer": "ecdfa,fegbc>dfgab", "correct": false, "stop": "stop"}
+{"id": "coverage:_line_ranges-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1479, "input_tokens": 236, "answer": "[(1, 2), (5, 11), (13, 99)]", "correct": false, "stop": "stop"}
+{"id": "dask:expand_tuple-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3963, "input_tokens": 159, "answer": "(5, 5, 5, 5, 5, 5, 5, 5, 5, 5)", "correct": true, "stop": "stop"}
+{"id": "coloraide:diag-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 2996, "input_tokens": 649, "answer": "[1]", "correct": true, "stop": "stop"}
+{"id": "opt_einsum:convert_to_valid_einsum_chars-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 5004, "input_tokens": 199, "answer": "ecdfafegcbdf->dfagb", "correct": false, "stop": "stop"}
+{"id": "pdfminer_six:get_bound-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 5357, "input_tokens": 206, "answer": "(455, 10, 490, 90)", "correct": true, "stop": "stop"}
+{"id": "pdfminer_six:get_bound-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 5484, "input_tokens": 196, "answer": "(455, 10, 490, 90)", "correct": true, "stop": "stop"}
+{"id": "coloraide:diag-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3873, "input_tokens": 492, "answer": "[1]", "correct": true, "stop": "stop"}
+{"id": "mistune:_parse_link_href-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 679, "answer": "", "correct": false, "stop": "length"}
+{"id": "empty", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 29, "answer": "", "correct": true, "stop": "length"}
+{"id": "mistune:_parse_link_href-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 731, "answer": "", "correct": false, "stop": "length"}
+{"id": "mistune:_parse_link_href-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 686, "answer": "", "correct": false, "stop": "length"}
+{"id": "opt_einsum:convert_to_valid_einsum_chars-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 210, "answer": "", "correct": false, "stop": "length"}
+{"id": "sqlglot:flatten_schema-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 207, "answer": "", "correct": false, "stop": "length"}
+{"id": "sqlglot:flatten_schema-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 225, "answer": "", "correct": false, "stop": "length"}
+{"id": "coloraide:diag-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 620, "answer": "", "correct": false, "stop": "length"}
+{"id": "coverage:_line_ranges-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 4074, "input_tokens": 246, "answer": "[(1, 1), (5, 5), (11, 11), (13, 13), (99, 99)]", "correct": false, "stop": "stop"}
+{"id": "coverage:_line_ranges-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 233, "answer": "", "correct": false, "stop": "length"}
