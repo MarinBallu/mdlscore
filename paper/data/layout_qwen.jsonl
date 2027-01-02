@@ -26,3 +26,31 @@
 {"id": "coloraide:diag-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 620, "answer": "", "correct": false, "stop": "length"}
 {"id": "coverage:_line_ranges-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 4074, "input_tokens": 246, "answer": "[(1, 1), (5, 5), (11, 11), (13, 13), (99, 99)]", "correct": false, "stop": "stop"}
 {"id": "coverage:_line_ranges-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 233, "answer": "", "correct": false, "stop": "length"}
+{"id": "wasabi:_get_max_widths-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 661, "input_tokens": 181, "answer": "[3, 3, 3, 3, 3]", "correct": false, "stop": "stop"}
+{"id": "wasabi:_get_max_widths-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 946, "input_tokens": 193, "answer": "[5, 5, 6]", "correct": false, "stop": "stop"}
+{"id": "twisted:greedyWrap-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 967, "input_tokens": 198, "answer": "et\n\nphone home.", "correct": false, "stop": "stop"}
+{"id": "jc:_unquoted_problem-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1253, "input_tokens": 272, "answer": "'nounquoted \"@\" found'", "correct": false, "stop": "stop"}
+{"id": "wasabi:_get_max_widths-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1345, "input_tokens": 189, "answer": "[5, 5, 7]", "correct": true, "stop": "stop"}
+{"id": "jc:_unquoted_problem-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1518, "input_tokens": 260, "answer": "no unquoted \"@\" found", "correct": true, "stop": "stop"}
+{"id": "jc:_unquoted_problem-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1666, "input_tokens": 248, "answer": "unclosed quote found", "correct": false, "stop": "stop"}
+{"id": "mistune:_clean_list_item_text-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 949, "input_tokens": 179, "answer": "-baz\n\n\\n\\n\\n\n  bim\n\n\\n", "correct": false, "stop": "stop"}
+{"id": "mistune:_build_list_item_source-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 2421, "input_tokens": 624, "answer": "a\n- b\n- c", "correct": true, "stop": "stop"}
+{"id": "mistune:_build_list_item_source-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 2474, "input_tokens": 254, "answer": "a\n- b\n- c", "correct": true, "stop": "stop"}
+{"id": "chempy:roman-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 895, "input_tokens": 159, "answer": "XX", "correct": true, "stop": "stop"}
+{"id": "chempy:roman-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1310, "input_tokens": 163, "answer": "XX", "correct": true, "stop": "stop"}
+{"id": "chempy:roman-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 711, "input_tokens": 178, "answer": "XX", "correct": true, "stop": "stop"}
+{"id": "mistune:_clean_list_item_text-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 4156, "input_tokens": 519, "answer": "- baz\n\n\n bim", "correct": true, "stop": "stop"}
+{"id": "pypinyin:get_initials-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 552, "input_tokens": 191, "answer": "w", "correct": true, "stop": "stop"}
+{"id": "mistune:_build_list_item_source-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 5879, "input_tokens": 597, "answer": "a\n-\n-", "correct": false, "stop": "stop"}
+{"id": "twisted:greedyWrap-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 293, "answer": "", "correct": false, "stop": "length"}
+{"id": "twisted:greedyWrap-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 281, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:align_nd_chunks-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 719, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:align_nd_chunks-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 573, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:align_nd_chunks-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 705, "answer": "", "correct": false, "stop": "length"}
+{"id": "mistune:_clean_list_item_text-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 499, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:dim_summary_limited-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 758, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:dim_summary_limited-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 734, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:dim_summary_limited-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 327, "answer": "", "correct": false, "stop": "length"}
+{"id": "black:_toggle_fexpr_quotes-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 405, "answer": "", "correct": false, "stop": "length"}
+{"id": "black:_toggle_fexpr_quotes-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 405, "answer": "", "correct": false, "stop": "length"}
+{"id": "black:_toggle_fexpr_quotes-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 391, "answer": "", "correct": false, "stop": "length"}
