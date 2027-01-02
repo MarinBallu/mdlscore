@@ -80,3 +80,27 @@
 {"id": "faker:translit-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 471, "answer": "", "correct": false, "stop": "length"}
 {"id": "faker:translit-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 502, "answer": "", "correct": false, "stop": "length"}
 {"id": "dask:_smooth_chunks-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 4797, "input_tokens": 548, "answer": "[(1, 1, 1, 1, 1, 1, 1, 1, 1), (7,)]", "correct": false, "stop": "stop"}
+{"id": "coloraide:_cross_pad-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 463, "input_tokens": 182, "answer": "```\nNameError: name 'size' is not defined\n```", "correct": false, "stop": "stop"}
+{"id": "faker:calculate_vin_str_weight-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1451, "input_tokens": 204, "answer": "255", "correct": true, "stop": "stop"}
+{"id": "faker:calculate_vin_str_weight-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1468, "input_tokens": 199, "answer": "255", "correct": true, "stop": "stop"}
+{"id": "coloraide:_cross_pad-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1987, "input_tokens": 265, "answer": "[[1, 2], [4, 5]]", "correct": false, "stop": "stop"}
+{"id": "faker:calculate_vin_str_weight-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 2213, "input_tokens": 189, "answer": "255", "correct": true, "stop": "stop"}
+{"id": "falcon:_parse_header_old_stdlib-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3163, "input_tokens": 317, "answer": "('form-data', {'name': 'no file'})", "correct": true, "stop": "stop"}
+{"id": "sqlglot:_alias-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3723, "input_tokens": 176, "answer": "aaaaaaaaaaaab", "correct": false, "stop": "stop"}
+{"id": "pypinyin:_remove_dup_and_empty-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 561, "input_tokens": 180, "answer": "[['da4'], ['che2ng'], ['shi4']]", "correct": true, "stop": "stop"}
+{"id": "coloraide:_pretty_array-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 2311, "input_tokens": 345, "answer": "[ 90., 10.,  0., 100.,  7.]", "correct": false, "stop": "stop"}
+{"id": "coloraide:_cross_pad-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3913, "input_tokens": 261, "answer": "[[1, 2, 0], [4, 5, 0]]", "correct": true, "stop": "stop"}
+{"id": "sqlglot:_alias-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 4140, "input_tokens": 195, "answer": "aaaaaaaaaaaaaaaaab", "correct": false, "stop": "stop"}
+{"id": "pypinyin:_remove_dup_and_empty-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 819, "input_tokens": 169, "answer": "[['da4'], ['che2ng'], ['shi4']]", "correct": true, "stop": "stop"}
+{"id": "xarray:_element_formatter-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 4753, "input_tokens": 347, "answer": "dim1: 8, dim2: 9, dim3: 10, time: 20", "correct": true, "stop": "stop"}
+{"id": "pypinyin:_remove_dup_and_empty-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1378, "input_tokens": 123, "answer": "[['da4'], ['che2ng'], ['shi4']]", "correct": true, "stop": "stop"}
+{"id": "coloraide:_pretty_array-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3449, "input_tokens": 369, "answer": "[90., 10., 0., 100., 7.]", "correct": false, "stop": "stop"}
+{"id": "sqlglot:_alias-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 190, "answer": "", "correct": false, "stop": "length"}
+{"id": "dask:_validate_normalize_axes-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 865, "answer": "", "correct": false, "stop": "length"}
+{"id": "dask:_validate_normalize_axes-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 912, "answer": "", "correct": false, "stop": "length"}
+{"id": "dask:_validate_normalize_axes-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 885, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:_element_formatter-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 718, "answer": "", "correct": false, "stop": "length"}
+{"id": "xarray:_element_formatter-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 700, "answer": "", "correct": false, "stop": "length"}
+{"id": "falcon:_parse_header_old_stdlib-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 298, "answer": "", "correct": false, "stop": "length"}
+{"id": "falcon:_parse_header_old_stdlib-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 301, "answer": "", "correct": false, "stop": "length"}
+{"id": "coloraide:_pretty_array-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 345, "answer": "", "correct": false, "stop": "length"}
