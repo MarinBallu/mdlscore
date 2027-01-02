@@ -17,18 +17,17 @@
 
 \begin{abstract}
 \noindent
-Language models pay to read code and pay again, in thinking tokens, to work out what it does.
-Shorter code saves on the first. We show that its effect on the second depends on how it was
-shortened. We take 60 real Python functions and change how they are written but not what they
-return. A script \emph{packs} the same operations into fewer statements, in the manner of golfed code. This makes code
-5\% shorter and raises the thinking of two Claude models by 45 and 48\%. A model \emph{simplifies} the
-code instead. This makes it 11\% shorter and lowers thinking by 21 and 22\% on average, and by about a tenth for
-the typical function. The kind of packing matters. Ordinary folds, such as comprehensions, save tokens and cost little thought.
-Branches written as expressions save no tokens and raise thinking by 39 and 46\%.
-Packed bugs also take more effort to fix. Since nearly all answers are right, a benchmark that scores answers would miss all
-this. So do token counts: packing lowers them. Description length, the number of bits that a small language
-model needs to encode the code, goes up with packing and down with simplification, and predicts cost
-better than token counts do. But so do older and simpler measures of structure.
+Language models that reason pay twice for code: in tokens to read it, and in thinking tokens to work out what it
+does. We ask how the way code is written changes the second cost. We take 60 real Python functions and rewrite them
+without changing what they return. When a script packs the same operations into fewer statements, %ABSREADERS% spend
+about 45\% more effort predicting the output, though the code has 5\% fewer tokens. We then take
+packing apart. Inlining a value used once saves tokens and has little effect. Crowding
+statements onto fewer lines %ABSLAYOUT%. What costs effort is control flow and assignment
+written inside expressions, as in \texttt{f(a) if c else None} used as a statement: 39 to 46\% more, for no
+fewer tokens. Having a model simplify the code lowers effort, by about a tenth for the typical function. %ABSOPEN%
+Token counts do not show any of this. The description length of the code under a small language
+model tracks total cost more consistently than the eight other measures we tried, though weakly. Our advice is to simplify
+code for models, not to pack it.
 \end{abstract}
 
 \begin{figure}[b!]
@@ -75,51 +74,54 @@ against 285) and more tokens to work out (611 against 528 for Haiku, 218 against
 
 \section{Introduction}
 
-Coding agents spend much of their budget reading code, so it is tempting to make code shorter for
-them. Removing formatting, for instance, saves a quarter of the input tokens of code completion
-at no loss of quality~\citep{pan2025hidden}. But a model that reasons also pays to work out what
-it has read. Anyone who has read golfed code, written to be as short as possible, will
-suspect that the two costs can move in opposite directions.
+Coding agents spend much of their budget reading code, so it is tempting to write shorter code for
+them. Removing formatting saves a quarter of the input tokens of code completion
+at no loss of quality~\citep{pan2025hidden}, and special shorthands save more~\citep{sun2025sugar,liu2026shortcoder}. But a model that reasons also pays to work out what
+it has read, and this cost is easy to overlook: the answers are the same, only the bill changes.
 
-There are two ways to shorten code. One can \emph{simplify} it, and say the same thing in a
-simpler way. Or one can \emph{pack} it, and fold the same steps into fewer, denser statements, as in
-Figure~\ref{fig:example}. Both save tokens. We ask what each does to the tokens that a
-model spends thinking, and whether a measure of complexity can tell them apart.
-
-Our candidate measure is \emph{description length}: the number of bits that a small language
-model needs to encode the code. The intuition is an old one. Good code is code
-that is easy to describe. Shorter is usually better, but past some point, squeezing makes code
-surprising, and complex again.
-
-We compare versions of the \emph{same} function, which return the same results. We find that:
+There are two ways to put the same behaviour in fewer statements. One can \emph{simplify} the code, and say the same thing in a
+simpler way. Or one can \emph{pack} it, and fold the same steps into denser statements, as in
+Figure~\ref{fig:example}. Taken to its limit, packing gives golfed code, which people find hard to read.
+We ask what each does to the tokens that a model spends thinking, which part of
+packing is to blame, and whether a measure of complexity can see it. We find that:
 \begin{itemize}\setlength\itemsep{0pt}
-\item packing as much as possible raises thinking by almost half, though the operations are the same;
-\item the folds that save tokens, such as comprehensions, cost little thought, while those that cost
-thought, such as branches written as expressions, save almost no tokens;
-\item simplifying lowers thinking, and shortens the code more than packing does;
-\item packing costs effort when a model fixes a bug, too;
-\item description length predicts cost better than token counts do when packed code is among the choices, but not
-better than simple measures of structure.
+\item packing as far as a script can go raises effort by almost half, with the same operations executed;
+\item the cost comes from control flow and assignment inside expressions. %INTROLAYOUT%
+\item effort does not follow length. The folds that cost effort save almost no tokens, and the folds that save tokens cost
+little effort;
+\item simplifying lowers effort, whether or not it makes the code shorter;
+\item %INTROOPEN%
+\item description length is the most consistent of nine measures at ranking versions of a function by cost, but no measure is strong.
 \end{itemize}
+
+The constructs that cost models the most are close to those known to confuse people. Conditional operators, assignments
+used as values, and comma operators are all \emph{atoms of confusion}, small patterns
+that programmers misread~\citep{gopstein2017understanding,langhout2021atoms}.
 
 \section{Method}
 
 \paragraph{Functions.} We ran the test suites of open-source packages and recorded calls to
 module-level functions with plain-data arguments and results. Each function was cut out with
-everything it depends on. A fixed rule then selected 60 functions from 32 packages,
-such as \texttt{dask}, \texttt{sqlglot}, \texttt{black} and \texttt{xarray}, with one recorded input for each.
+everything it depends on. From those with 80 to 900 words and symbols that execute 25 to 250 lines, we took the first 60 suitable ones in an arbitrary fixed order,
+with at most four per package. They come from 32 packages,
+such as \texttt{dask}, \texttt{sqlglot}, \texttt{black} and \texttt{xarray}. Each has one recorded input.
 
 \paragraph{Versions.} The \emph{original} is the source without comments, docstrings or
-annotations. A script rewrites it in two ways. To \emph{pack} it, the script folds values into the statement
-that uses them, loops that build a collection into comprehensions, and branches into
-conditional expressions or expression statements, again and again until nothing is left to fold. The result is closer to golf than to what most people would write:
-102 of the 120 packed versions contain assignment expressions (\texttt{:=}) or branches written as expressions that
-the unpacked ones don't. To \emph{spread} it, the script gives each intermediate value its own statement. To
-\emph{simplify} it, we ask Claude Sonnet to rewrite it ``to be as easy to understand as possible'', then
-remove the comments it adds. We also pack the simplified version, and keep the one with
-\emph{comments}. Every version returns the recorded result for every recorded call. Packing
+annotations. Scripts derive the other versions, except one:
+\begin{itemize}\setlength\itemsep{0pt}
+\item \emph{Packed} code folds values into the statement
+that uses them, loops that build a collection into comprehensions, neighbouring assignments into one, and branches into
+conditional expressions, again and again until nothing is left to fold. This is closer to golf than to what most people would write:
+103 of the 120 packed versions gain an assignment expression (\texttt{:=}) or a branch used as an expression statement.
+\item \emph{Spread} code gives each intermediate value its own statement.
+\item \emph{Simplified} code was written by Claude Sonnet, asked to make the function ``as easy to understand as possible''. We remove
+the comments it adds, and also keep a version with them.
+\end{itemize}
+Every version returns the recorded result for every recorded call. Packing
 removes 28\% of the statements in the median function, and executes exactly as many
 operations in 113 of 120 cases. We left out functions where packing removes less than 10\%.
+Simplifying is a looser change. It always renames variables, and often removes branches (in 29 functions, adding some in 4), loops (21 and 6) and levels
+of nesting (25 and 5). Only 8 simplified functions execute the same number of operations as the original.
 
 \paragraph{Tasks.} In the main task, the model is asked: ``What does this Python program print? Reply
 with just what it prints.'' It has no tools, so it must work the answer out, as in output-prediction
@@ -129,36 +131,49 @@ model sees one wrong result and replies with one replacement, which we judge on 
 recorded call. This was possible for 46 functions.
 
 \paragraph{Readers.} Claude Haiku~5.5 read each version five times and Claude Sonnet~5.6 three
-times, through Claude Code without tools, at default settings. We call the tokens of the
+times, through Claude Code without tools, at default settings. The models decide how much to think: Haiku skips hidden thinking in 3\% of readings and Sonnet in 22\%. %OPENREADER%
+We call the tokens of the
 program its \emph{length}, and the output tokens, including hidden thinking, the \emph{effort}. The \emph{cost}
 is $\text{length} + 5 \times \text{effort}$, since a written token costs five times as much as a read one for
-both models.
+both Claude models.
 
 \paragraph{Measures.} Description length, or \emph{bits}, is $-\sum_i \log_2 p(t_i \mid t_{<i})$ under
-Qwen2.5-Coder-0.5B~\citep{hui2024qwen}. We compare it with length, size after gzip, Halstead
+Qwen2.5-Coder-0.5B~\citep{hui2024qwen}. The idea is that good code is easy to describe. We compare it with simpler measures, such as length, Halstead
 volume~\citep{halstead1977}, cyclomatic complexity~\citep{mccabe1976} and the depth of the
 syntax tree (\emph{nesting}). Nothing is fitted.
 
 \paragraph{Analysis.} Effects are geometric means of ratios between two versions of a function.
 Brackets show 95\% bootstrap intervals over functions. A prediction holds only if the interval excludes no
-effect for \emph{both} readers. We committed the five predictions of Table~\ref{tab:predictions}, the programs and the analysis to the
-repository before the first reading. Results outside the table are exploratory, unless we say otherwise. Afterwards, we corrected a scoring rule that could not match
-answers of several lines, which affects accuracy only.
+effect for \emph{every} reader it was made for.
 
-\paragraph{Where the predictions come from.} In a first study, on 40 other
-functions, a model wrote all the versions. Those it wrote to be clear and those it packed had the same amount
-of code (ratio \ci{1.02}{0.96}{1.08}), but the packed ones took \ci{1.66}{1.45}{1.89} times the effort for Haiku and \ci{1.68}{1.45}{1.95}
-for Sonnet. However, the clear ones also had comments, and packing often changed the algorithm.
-The present design removes both problems. We tried it on the same 40 functions with Haiku, which suggested the first
-three predictions, before testing them on new functions. The first study had its own protocol, whose main
-prediction failed: with a written token priced like a read one, bits did not predict cost better than length
-for Sonnet.
+\begin{table}[t]
+\centering\small
+\caption{The studies. Each protocol was committed to the repository with its programs before the first reading.}
+\label{tab:studies}
+\begin{tabular}{llp{0.56\linewidth}}
+\toprule
+Study & Functions & What was predicted \\
+\midrule
+First & 40 others & Bits predict cost better than length, at equal prices. This failed for Sonnet. \\
+Main & 60 & The five predictions of Table~\ref{tab:predictions} \\
+Folds & the same 60 & Branched and named folds raise effort (Table~\ref{tab:folds}) \\
+Layout & the same 60 & Packed code takes more effort than compact code (Table~\ref{tab:folds}) \\
+%OPENROW%
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:studies} lists our studies. In the first, on 40 other functions, a model wrote all the versions. Those it wrote to be clear and those it packed had the same amount
+of code, but the packed ones took \ci{1.66}{1.45}{1.89} times the effort for Haiku and \ci{1.68}{1.45}{1.95}
+for Sonnet. However, the clear ones also had comments, and packing often changed the algorithm, so we moved to scripts. A pilot with Haiku on the same 40 functions suggested the first
+three predictions of the main study. In that study, we later corrected a scoring rule that could not match answers of several lines, which affects accuracy only.
+What we report beyond the predictions is exploratory.
 
 \section{Results}
 
 \begin{table}[t]
 \centering\small
-\caption{The five predictions, fixed in advance. The first three and the last are ratios of effort.
+\caption{The five predictions of the main study. All but the fourth are ratios of effort.
 The fourth is a difference between rank correlations with cost.}
 \label{tab:predictions}
 \begin{tabular}{llccl}
@@ -177,12 +192,10 @@ The fourth is a difference between rank correlations with cost.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{effects.pdf}
-\caption{What each change does to a function. Packing is the only one that moves reading and
-thinking in opposite directions, and bits side with thinking. Bars are 95\% intervals over 60 functions.}
+\caption{What each change does to a function. Packing lowers the tokens to read and raises the tokens to work it
+out. Bars are 95\% intervals over 60 functions.}
 \label{fig:effects}
 \end{figure}
-
-\subsection{Packing costs thought, simplifying saves it}
 
 \begin{table}[t]
 \centering\small
@@ -207,170 +220,141 @@ Pack a bug & Haiku & 1.19 & 1.11 & 1.14 & \ci{1.24}{1.12}{1.39} & \ci{1.14}{1.07
 \end{tabular}
 \end{table}
 
+\subsection{Packing costs effort, simplifying saves it}
+
 Packed code takes \ci{1.45}{1.35}{1.58} times the effort for Haiku and \ci{1.48}{1.30}{1.68} for Sonnet
 (Table~\ref{tab:predictions}, Figure~\ref{fig:effects}). Effort rises in 58 of 60 functions for Haiku and 49 for Sonnet,
-on easier and harder functions alike (Table~\ref{tab:robust}), and whether the
-code was simplified first or not. The program does the same operations either way, so the extra
+on easier and harder functions alike (Table~\ref{tab:robust}). The program does the same operations either way, so the extra
 effort comes from how they are written.
 
-Simplified code goes the other way on both counts. It is 11\% shorter than the original on average and takes \ci{0.79}{0.70}{0.88}
+Simplified code takes \ci{0.79}{0.70}{0.88}
 and \ci{0.78}{0.65}{0.91} times the effort. A few functions weigh on this mean: after the change, the model sometimes answers
-at once instead of thinking. The median function saves 13\% of the effort for Haiku and 8\% for Sonnet. Unlike packing, simplification can change how the result is
-computed, and this may be part of why it works.
+at once instead of thinking. The median function saves 13\% of the effort for Haiku and 8\% for Sonnet, and where the model always
+thinks the ratio is 0.86 for both. The saving is not only due to a cheaper algorithm. It is similar in the 16 functions whose number of operations
+changes by 5\% at most, though less certain (\ci{0.77}{0.55}{0.97} and \ci{0.73}{0.47}{1.09}).
 
 Comments make simplified code 39\% longer and do not change effort measurably (\ci{1.04}{0.96}{1.15} and
 \ci{1.00}{0.87}{1.16}). Spreading code over more statements costs Haiku a little effort, and the evidence for
 Sonnet is inconclusive. So we cannot claim that ordinary code is at a sweet
 spot between two extremes, only that one of the extremes is costly.
 
-None of this shows in accuracy, which is at least 97\% for every version and both models. On tasks this
-easy, a benchmark that only scores answers would not see the cost of packed code.
+Claude's accuracy does not show any of this. It is at least 97\% for every version and both models.
 
-\subsection{Which kind of packing costs effort?}
+\subsection{The cost is in control flow and assignment inside expressions}
 
 \begin{table}[t]
-\centering\footnotesize\setlength\tabcolsep{4pt}
-\caption{Each kind of packing alone. Ratios to the code before packing, and the number of functions
-in which effort rises. The last column is the share of statements that remain.}
+\centering\footnotesize\setlength\tabcolsep{3pt}
+\renewcommand{\ci}[3]{#1 {\scriptsize[#2, #3]}}
+\caption{Each part of packing alone, as ratios to the code before the change. The median is over functions. \emph{Ordinary} folds
+were an exploration. The effects of \emph{branched} and \emph{named} folds were predicted. %LAYOUTCAPTION%}
 \label{tab:folds}
-\begin{tabular}{llccccc}
+\begin{tabular}{llcccccccc}
 \toprule
-& & \multicolumn{2}{c}{Effort} & & & State- \\
-\cmidrule(lr){3-4}
-Kind & Example & Haiku & Sonnet & Length & Bits & ments \\
+& & \multicolumn{2}{c}{Effort, Haiku} & \multicolumn{2}{c}{Effort, Sonnet} & State- \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Kind & Example & Mean & Median & Mean & Median & ments & Length & Bits & Nesting \\
 \midrule
-Ordinary & \texttt{[f(x) for x in y]} & \ci{1.08}{0.96}{1.19} \ 30/44 & \ci{1.02}{0.89}{1.15} \ 24/44 & 0.94 & 0.98 & 0.84 \\
-Joined & \texttt{x, y = a, b} & \ci{1.06}{1.01}{1.12} \ 29/47 & \ci{1.04}{0.98}{1.12} \ 25/47 & 1.00 & 1.08 & 0.90 \\
-Named & \texttt{f((x := a))} & \ci{1.22}{1.11}{1.45} \ 35/41 & \ci{1.22}{1.09}{1.38} \ 32/41 & 0.99 & 1.07 & 0.90 \\
-Branched & \texttt{f(a) if c else None} & \ci{1.39}{1.28}{1.52} \ 47/48 & \ci{1.46}{1.25}{1.74} \ 37/48 & 1.00 & 1.13 & 0.81 \\
+%LAYOUTROW%
+Ordinary & \texttt{f(a)} for \texttt{x = a; f(x)} & \ci{1.08}{0.96}{1.19} & 1.08 & \ci{1.02}{0.89}{1.15} & 1.01 & 0.84 & 0.94 & 0.98 & 1.10 \\
+Joined & \texttt{x, y = a, b} & \ci{1.06}{1.01}{1.12} & 1.03 & \ci{1.04}{0.98}{1.12} & 1.01 & 0.90 & 1.00 & 1.08 & 1.02 \\
+Named & \texttt{f((x := a))} & \ci{1.22}{1.11}{1.45} & 1.12 & \ci{1.22}{1.09}{1.38} & 1.11 & 0.90 & 0.99 & 1.07 & 1.12 \\
+Branched & \texttt{f(a) if c else None} & \ci{1.39}{1.28}{1.52} & 1.25 & \ci{1.46}{1.25}{1.74} & 1.31 & 0.81 & 1.00 & 1.13 & 1.06 \\
+\midrule
+Packed & all of them & \ci{1.45}{1.35}{1.58} & 1.32 & \ci{1.48}{1.30}{1.68} & 1.36 & 0.69 & 0.95 & 1.14 & 1.16 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Packing mixes ordinary folds with unusual ones, so we applied each kind alone, to the original and the simplified versions of
-the same functions (Table~\ref{tab:folds}). \emph{Ordinary} folds inline a value used
-once, return a conditional expression, or replace a loop by a comprehension. We ran them first, as an exploration. We then
-fixed a third protocol, which predicted that \emph{branched} and \emph{named} folds raise effort. Both predictions hold for
-both models, with the earlier readings of the unpacked versions as the baseline. Turning branches into expressions accounts for most of the cost of packing. On the functions that have such branches, it
-costs nearly as much as applying all folds together (\ci{1.46}{1.36}{1.59} for Haiku and \ci{1.53}{1.30}{1.77} for Sonnet).
+Packing mixes familiar folds with unusual ones, so we applied each kind alone (Table~\ref{tab:folds}).
 
-Joining assignments costs little or nothing. Ordinary folds are cheap too. They cost Haiku about 8\% in the median function, and
-effort rises in 30 functions of 44, while Sonnet shows no clear cost. They are also the only ones that save tokens. The folds that cost the most
-thought save none: written as an expression, a branch has fewer statements but just as many tokens.
-Bits put the two ends in the right order, falling slightly with ordinary folds and rising most with branches.
+\emph{Ordinary} folds inline a value used once (41 of 72 versions), write \texttt{return a if c else b} for an \texttt{if} with two
+returns (30), or replace a loop by a comprehension (only 3, too few to say anything about comprehensions). They save 6\% of the tokens and cost little
+effort. Haiku's rises by 8\% in the median function, and the total cost does not change measurably (\ci{1.06}{0.98}{1.13} and \ci{0.97}{0.92}{1.02}).
 
-\subsection{Packed bugs are costlier to fix}
+\emph{Branched} folds turn an \texttt{if} statement, run for what it does, into an expression. They cost the most: effort rises in 47 of 48 functions for Haiku and 37
+for Sonnet. On these functions, they cost nearly as much as all folds together (\ci{1.46}{1.36}{1.59} and \ci{1.53}{1.30}{1.77}). Assignments inside a branch
+have to become assignment expressions, as they do in 65 of the 82 versions. Without any, the effect is \ci{1.32}{1.14}{1.62} for Haiku but
+inconclusive for Sonnet (\ci{1.25}{0.95}{1.79}), on only 11 functions. \emph{Named} folds, which only add such assignments, also raise effort. \emph{Joined}
+assignments hardly matter. The kinds remove different shares of the statements, so the table does not rank them by cost per fold.
+
+%LAYOUTTEXT%
+
+\subsection{Effort does not follow length}
+
+The folds that cost effort save almost no tokens, and the only folds that save more than 1\% cost little effort. Across functions, the tokens that
+packing saves do not predict the effort it adds (rank correlation 0.05 for Haiku and 0.06 for Sonnet).
+Simplifying saves as much effort in the functions that it does not shorten (\ci{0.81}{0.68}{0.92} and \ci{0.76}{0.62}{0.90}) as in the others (\ci{0.77}{0.63}{0.91} and \ci{0.80}{0.58}{1.07}).
+
+Saving many tokens can still pay. In the first study, a model asked for as few tokens as
+possible halved the code. This raised Haiku's effort by \ci{1.13}{0.97}{1.33} and Sonnet's by \ci{1.48}{1.14}{1.89}, but the total cost stayed about the same
+(\ci{1.02}{0.88}{1.17} for Haiku and \ci{0.97}{0.81}{1.14} for Sonnet). Those versions also changed names and algorithms. Our script's packing saves too little
+for that. Even if code is read again from a cache at a tenth of the price, it would take 140 to 680 readings per answer to pay for the
+extra effort.
+
+\subsection{Packed bugs take more effort to fix}
 
 Packing a buggy function raises the effort of fixing it, by \ci{1.19}{1.12}{1.27} for Haiku and
 \ci{1.15}{1.08}{1.22} for Sonnet. The effect is smaller than when predicting output, perhaps because the model
 does not have to follow the whole program, and for Sonnet it is not clear on the harder half of the functions (Table~\ref{tab:robust}).
-Spreading the buggy code also costs Haiku effort (\ci{1.11}{1.04}{1.18}), and is inconclusive for Sonnet (\ci{1.05}{0.99}{1.11}).
+Spreading the buggy code also costs Haiku effort (\ci{1.11}{1.04}{1.18}; Sonnet \ci{1.05}{0.99}{1.11}), so part of Haiku's cost may come from any unusual style.
+Packed bugs take \ci{1.08}{0.99}{1.17} and \ci{1.10}{1.04}{1.16} times the effort of spread ones.
 Haiku fixes 94\% of the original bugs and 96\% of the packed
 ones, and Sonnet fixes them all. Harder bugs might show a cost in success as well.
 
-\subsection{Bits see what token counts miss, and so does structure}
+%OPENSECTION%
 
-\begin{table}[t]
-\centering\footnotesize\setlength\tabcolsep{3pt}\renewcommand{\ci}[3]{#1 {\scriptsize[#2, #3]}}
-\caption{Mean rank correlation of each measure with cost and effort, over the six versions of a
-function. We added the product of length and nesting after seeing the results.}
-\label{tab:measures}
-\begin{tabular}{lcccc}
-\toprule
-& \multicolumn{2}{c}{Cost} & \multicolumn{2}{c}{Effort} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Measure & Haiku & Sonnet & Haiku & Sonnet \\
-\midrule
-Bits & \ci{0.25}{0.15}{0.36} & \ci{0.45}{0.35}{0.53} & \ci{0.10}{0.01}{0.20} & \ci{0.10}{0.01}{0.19} \\
-Length & \ci{$-$0.07}{$-$0.18}{0.04} & \ci{0.21}{0.09}{0.33} & \ci{$-$0.25}{$-$0.35}{$-$0.14} & \ci{$-$0.25}{$-$0.35}{$-$0.15} \\
-Characters & \ci{$-$0.20}{$-$0.31}{$-$0.08} & \ci{0.10}{$-$0.02}{0.22} & \ci{$-$0.37}{$-$0.46}{$-$0.26} & \ci{$-$0.35}{$-$0.44}{$-$0.26} \\
-Lines & \ci{$-$0.20}{$-$0.30}{$-$0.09} & \ci{0.08}{$-$0.05}{0.20} & \ci{$-$0.34}{$-$0.44}{$-$0.23} & \ci{$-$0.31}{$-$0.41}{$-$0.22} \\
-Gzip size & \ci{$-$0.06}{$-$0.17}{0.06} & \ci{0.21}{0.10}{0.32} & \ci{$-$0.23}{$-$0.33}{$-$0.14} & \ci{$-$0.22}{$-$0.32}{$-$0.12} \\
-Halstead volume & \ci{0.22}{0.11}{0.33} & \ci{0.32}{0.20}{0.44} & \ci{0.08}{$-$0.02}{0.20} & \ci{0.07}{$-$0.05}{0.19} \\
-Cyclomatic complexity & \ci{0.20}{0.10}{0.29} & \ci{0.14}{0.03}{0.24} & \ci{0.17}{0.08}{0.26} & \ci{0.12}{0.02}{0.21} \\
-Nesting & \ci{0.36}{0.26}{0.46} & \ci{0.19}{0.06}{0.32} & \ci{0.41}{0.30}{0.51} & \ci{0.41}{0.28}{0.52} \\
-Bits per token & \ci{0.25}{0.14}{0.34} & \ci{0.20}{0.08}{0.31} & \ci{0.29}{0.19}{0.38} & \ci{0.29}{0.20}{0.39} \\
-Length $\times$ nesting & \ci{0.21}{0.09}{0.32} & \ci{0.38}{0.27}{0.49} & \ci{0.06}{$-$0.05}{0.18} & \ci{0.05}{$-$0.06}{0.16} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{What complexity measures see}
 
-Packing makes code 5\% shorter in tokens but 14\% longer in bits. Simplifying makes it shorter in both.
-So among versions of a function, bits predict cost better than length does (Table~\ref{tab:measures}), at any price we tried where a written token costs at least twice as much as a read one. At equal prices, the advantage
-remains for Haiku but vanishes for Sonnet, which writes little, as in our first study. Re-examined at five to one, the first study agrees as well
-(\ci{$+$0.17}{0.08}{0.26} and \ci{$+$0.10}{0.02}{0.19}).
-
-This advantage has a narrow source. It remains when we leave out any one of the six versions, but without the two packed ones
-it is gone (\ci{$-$0.06}{$-$0.16}{0.04} and \ci{$-$0.03}{$-$0.10}{0.05}). What bits see and token counts miss is packing.
-
-Nor does it take a language model to see it. The depth of the syntax tree also rises with packing (by 16\%) and falls with simplification (by 10\%). It predicts effort
-better than bits do, and unlike bits, which rise by 66\% when comments are added, it ignores them. Simply multiplying length by
-nesting predicts cost about as well as bits do (bits are ahead by \ci{0.04}{$-$0.05}{0.13} and \ci{0.06}{$-$0.03}{0.16}), as does Halstead volume for Haiku.
-All are weak. Asked which of two versions of a function is cheaper, bits are right 61\% of the time for Haiku and 67\%
-for Sonnet, against 47\% and 59\% for length, and 59\% and 66\% for the product.
-
-\subsection{When does packing pay?}
-
-A cached token costs a tenth of a fresh one or less, and an agent may read the same code many times for
-each time that it reasons about it. Could the tokens that packing saves pay for the extra thought? At a
-tenth, packed code would have to be read from the cache about 140 to 680 times per answer. Simplified code is
-both shorter and easier, so on average it is cheaper however often it is read.
-
-The answer changes if packing saves more. In the first study, a model asked for as few tokens as
-possible halved the code. It took more effort, clearly so for Sonnet (\ci{1.48}{1.14}{1.89}; Haiku \ci{1.13}{0.97}{1.33}), but cost about as much as the original in
-total (\ci{0.97}{0.81}{1.14} and \ci{1.02}{0.88}{1.17}). These versions also changed names and algorithms. So golf can break even if it saves
-enough, and might pay for code that is read many times.
+%MEASURES%
 
 \section{Related work}
 
-\paragraph{Code for agents.} In the closest study to ours, agents working on clean and messy versions of the
+\paragraph{How code is written and what models spend.} \citet{hu2025nano} report that code smells increase the reasoning tokens of a model, and that refactoring
+lowers them. Agents working on clean and messy versions of the
 same repositories succeed equally often, but use 7 to 8\% fewer tokens on the clean
-ones~\citep{trivedi2026cleanliness}. We ask which kind of edit has this effect, one function at a time. Healthier
+ones~\citep{trivedi2026cleanliness}. Healthier
 code is also associated with cheaper agentic review, an association absorbed by file
-size~\citep{heander2026codehealth}, and with safer refactoring by models~\citep{borg2026code}.
+size~\citep{heander2026codehealth}, and with safer refactoring by models~\citep{borg2026code}. These studies change or compare many things at once. We hold the executed operations
+fixed and find which constructs carry the cost.
+
+\paragraph{Confusing code.} Atoms of confusion make programmers misread code~\citep{gopstein2017understanding,langhout2021atoms}. A
+pilot study of their effect on models' answers finds that it depends on the task~\citep{wetering2026confusing}. In Python, developers find procedural code more readable than
+comprehensions and other functional constructs~\citep{zid2024study}. The length of a model's
+reasoning tracks the difficulty of obfuscated code~\citep{le2026struggle}, and rewriting programs can change models'
+answers~\citep{orvalho2025robust}, as can removing meaningful names~\citep{le2025names}. We look at effort, which moves even when answers do not.
 
 \paragraph{Fewer tokens, higher cost.} Compressing logs cut an agent's input by 17\% but raised the cost of its
 session by 67\%, as the work moved to reasoning~\citep{ustynov2026beyond}. Minifying source code saved
 42\% of input tokens, at a loss of 12 points in resolved issues~\citep{hrubec2026minification}. More generally, reducing
-tokens does not reliably reduce the bill~\citep{weinberger2026token}. Packing shows the same shift
-on ordinary code, with the operations held fixed.
+tokens does not reliably reduce the bill~\citep{weinberger2026token}.
 
 \paragraph{Complexity measures for models.} Classical metrics relate to the accuracy of models in
 some studies~\citep{mohammadi2026complexity} and hardly in others~\citep{machtle2026beyond,xie2026rethinking}. \citet{xie2026rethinking}
 propose a metric based on entropy, and find that rewriting code to lower it improves performance. Across programs, difficulty grows with the
-length of the execution and the complexity of the control flow~\citep{wang2026codeglance}. We vary only how the same execution is written. The length of a model's
-reasoning tracks the difficulty of obfuscated code~\citep{le2026struggle}. Perplexity spikes align with confusion in
+length of the execution and the complexity of the control flow~\citep{wang2026codeglance}. Perplexity spikes align with confusion in
 programmers' brain activity~\citep{abdelsalam2025humans}, though averages do not reliably track how understandable people find
 code~\citep{rong2026perplexity}. Closest to our measure, minimum description length matches the refactorings that
-people prefer~\citep{kovacic2025library}. We find that it also separates packed from simplified code, though it says little about effort in general.
-
-\paragraph{Equivalent programs.} Rewriting a program without changing its behaviour can change a model's
-answers~\citep{orvalho2025robust}, and removing meaningful names hurts even execution
-tasks~\citep{le2025names}. We look at effort, which moves even when answers do not.
+people prefer~\citep{kovacic2025library}.
 
 \section{Limitations}
 
 \begin{itemize}\setlength\itemsep{0pt}
-\item We tested two models from one family. Sonnet also wrote the simplified versions, though Haiku
-benefits from them too.
+\item %LIMITMODELS%
 \item The functions are short, pure Python, and fit in one prompt. In a large codebase, agents also search, navigate and edit, and
 we did not test this.
-\item We selected functions that leave something to pack, and packed them as far as a script could, which is further than most people would
-go.
-\item The tasks are easy for these models. Nearly all answers were right, so we could only see
-effort move.
-\item We do not know why packing costs effort. Dense statements may be hard to unfold, or unusual ones
-unfamiliar.
-\item Some functions come from the same package, and a few share code.
+\item Packing goes as far as a script can, further than most people would. The ordinary folds are closer to common practice, and cost
+little.
+\item One model wrote one simplified version of each function, and that model is also a reader. The original versions have no comments or docstrings, so we don't
+know how simplified code compares with documented code.
+\item The tasks are easy for the Claude models, which nearly always answer correctly. %LIMITEASY%
+\item %LIMITWHY%
+\item Some functions come from the same package, and eight pairs share code. Resampling packages instead of functions hardly changes the effect of packing.
 \item Bits come from one small model, which scored each function without the rest of its codebase.
 \end{itemize}
 
 \section{Conclusion}
 
-Code can be made shorter by simplifying it or by packing it, and a language model feels the difference. Simplified code is cheaper to
-read and to think about. Packed code saves a few tokens and costs many more. Counting tokens
-rewards both. Description length tells them apart, and so does a measure as simple as nesting. For people and agents who write code that models will read, the advice is familiar:
-make it simple, use the ordinary shortcuts of the language, and stop before statements turn into puzzles.
+%CONCLUSION%
 
 \paragraph{Data and code.} The protocols, programs, readings and scripts are at
 \url{https://github.com/MarinBallu/mdlscore}, in \texttt{paper/}. The experiments were run, and this text drafted, with Claude Code.

@@ -35,6 +35,14 @@ def names(source):
     return {n.id for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
 
 
+def by_package(functions, values):
+    """An interval that resamples packages instead of functions."""
+    packages = defaultdict(list)
+    for f, value in zip(functions, values):
+        packages[f.split(":")[0]].append(value)
+    return "{:.2f} [{:.2f}, {:.2f}]".format(*map(exp, interval(list(packages.values()), lambda chosen: mean(sum(chosen, [])))))
+
+
 def main():
     programs = json.load(open("data/twins.json"))
     code = {(p["group"], p["style"]): p["code"] for p in programs if p["code"]}
@@ -67,6 +75,9 @@ def main():
         for style, base in (("simplified", "original"), ("original packed", "original"), ("simplified packed", "simplified")):
             print(f"{style + ' / ' + base + ', always thinking':48}", effect(
                 style, base, lambda f: all(thought[f"{f}-{style}"] + thought[f"{f}-{base}"])))
+        packing = [mean(log(by_name[f][f"{base} packed"]["effort"] / by_name[f][base]["effort"])
+                        for base in ("original", "simplified")) for f in functions]
+        print("packing, resampling packages            ", by_package(functions, packing))
         bugs = json.load(open("data/bugs.json"))
         found = load(bugs, [json.loads(line) for line in open(f"data/bugs_{reader}.jsonl")], {})
         print("repair, packed / spread                ", show([log(f["packed"]["effort"] / f["spread"]["effort"]) for f in found]))
