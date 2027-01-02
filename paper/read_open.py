@@ -1,13 +1,15 @@
 """Ask a local model about each program, and record what it answers and spends.
 
-Usage: read_open.py programs.json readings.jsonl port style [style ...]
-Needs a server with an OpenAI-style interface, such as llama-server. Running it again only adds what is missing.
+Usage: read_open.py programs.json readings.jsonl port minutes style [style ...]
+Needs a server with an OpenAI-style interface, such as llama-server. It starts no reading after the given minutes, but
+finishes those it has started. Running it again only adds what is missing.
 """
 import json
 import os
 import random
 import sys
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import ProxyHandler, Request, build_opener
 
@@ -48,12 +50,15 @@ def shuffled(programs, styles):
     return sorted(chosen, key=lambda p: -1 if p["id"] == "empty" else groups.index(p["group"]))
 
 
-def main(programs, out, port, *styles):
+def main(programs, out, port, minutes, *styles):
+    end = time.time() + 60 * float(minutes)
     done = {json.loads(line)["id"] for line in open(out)} if os.path.exists(out) else set()
     todo = [p for p in shuffled(json.load(open(programs)), styles) if p["id"] not in done]
     lock = threading.Lock()
 
     def read(program):
+        if time.time() > end:
+            return
         try:
             row = record(program, ask(PROMPT.format(**program), port))
         except Exception as error:
@@ -64,7 +69,6 @@ def main(programs, out, port, *styles):
 
     with ThreadPoolExecutor(WORKERS) as pool:
         list(pool.map(read, todo))
-    print("done", len(todo))
 
 
 if __name__ == "__main__":
