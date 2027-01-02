@@ -54,3 +54,29 @@
 {"id": "black:_toggle_fexpr_quotes-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 405, "answer": "", "correct": false, "stop": "length"}
 {"id": "black:_toggle_fexpr_quotes-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 405, "answer": "", "correct": false, "stop": "length"}
 {"id": "black:_toggle_fexpr_quotes-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 391, "answer": "", "correct": false, "stop": "length"}
+{"id": "pypinyin:get_initials-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 380, "input_tokens": 170, "answer": "w", "correct": true, "stop": "stop"}
+{"id": "pypinyin:get_initials-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 464, "input_tokens": 174, "answer": "w", "correct": true, "stop": "stop"}
+{"id": "sqlglot:_redact-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1283, "input_tokens": 397, "answer": "/* . . . . . . . . . . . .", "correct": false, "stop": "stop"}
+{"id": "dnspython:_generate_nibbles-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1372, "input_tokens": 186, "answer": "D.E.0", "correct": false, "stop": "stop"}
+{"id": "dnspython:_escapify-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1917, "input_tokens": 260, "answer": "k\u00f6nigsg\u00e4sschen\\;\\x09text", "correct": false, "stop": "stop"}
+{"id": "passlib:group_string-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 618, "input_tokens": 201, "answer": "L6T4-BNJS-P5PL-IDVY-QYNM-SQFE-KE", "correct": true, "stop": "stop"}
+{"id": "dnspython:_escapify-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3070, "input_tokens": 238, "answer": "k\u00f6nigsg\u00e4sschen\\;\\009text", "correct": true, "stop": "stop"}
+{"id": "prompt_toolkit:_get_closest_ansi_color-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3360, "input_tokens": 555, "answer": "ansiwhite", "correct": true, "stop": "stop"}
+{"id": "twisted:stringyString-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3376, "input_tokens": 394, "answer": "(a,\nb,)", "correct": true, "stop": "stop"}
+{"id": "passlib:group_string-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1136, "input_tokens": 196, "answer": "L6T4-BNJS-P5PL-IDVY-QYNM-SQFE-KE", "correct": true, "stop": "stop"}
+{"id": "passlib:group_string-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 1145, "input_tokens": 170, "answer": "L6T4B-NJSP5-PLIDV-YQYNM-SQFEK-E", "correct": false, "stop": "stop"}
+{"id": "dnspython:_escapify-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 5528, "input_tokens": 247, "answer": "k\u00f6nigsg\u00e4sschen;\\x09text", "correct": false, "stop": "stop"}
+{"id": "twisted:stringyString-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 5806, "input_tokens": 389, "answer": "(a\nb,)", "correct": false, "stop": "stop"}
+{"id": "dnspython:_generate_nibbles-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 188, "answer": "", "correct": false, "stop": "length"}
+{"id": "dnspython:_generate_nibbles-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 197, "answer": "", "correct": false, "stop": "length"}
+{"id": "twisted:stringyString-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 410, "answer": "", "correct": false, "stop": "length"}
+{"id": "prompt_toolkit:_get_closest_ansi_color-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 548, "answer": "", "correct": false, "stop": "length"}
+{"id": "prompt_toolkit:_get_closest_ansi_color-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 552, "answer": "", "correct": false, "stop": "length"}
+{"id": "sqlglot:_redact-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 405, "answer": "", "correct": false, "stop": "length"}
+{"id": "sqlglot:_redact-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 426, "answer": "", "correct": false, "stop": "length"}
+{"id": "faker:translit-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 470, "answer": "", "correct": false, "stop": "length"}
+{"id": "dask:_smooth_chunks-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3241, "input_tokens": 521, "answer": "```python\n[(1, 2, 2, 1, 2), (7,)]\n```", "correct": false, "stop": "stop"}
+{"id": "dask:_smooth_chunks-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 3364, "input_tokens": 489, "answer": "[(1, 1, 1, 1, 1, 1), (7,)]", "correct": false, "stop": "stop"}
+{"id": "faker:translit-original packed", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 471, "answer": "", "correct": false, "stop": "length"}
+{"id": "faker:translit-simplified", "reading": 0, "model": "q4b40.gguf", "output_tokens": 6000, "input_tokens": 502, "answer": "", "correct": false, "stop": "length"}
+{"id": "dask:_smooth_chunks-original", "reading": 0, "model": "q4b40.gguf", "output_tokens": 4797, "input_tokens": 548, "answer": "[(1, 1, 1, 1, 1, 1, 1, 1, 1), (7,)]", "correct": false, "stop": "stop"}
